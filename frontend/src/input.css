@@ -299,6 +299,7 @@
   html {
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    color-scheme: dark;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -333,18 +334,6 @@
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
-  }
-
-  /* Keep browser autofill dark on warm charcoal forms */
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  textarea:-webkit-autofill,
-  select:-webkit-autofill {
-    -webkit-text-fill-color: #f2f0ea;
-    -webkit-box-shadow: 0 0 0 1000px #141513 inset;
-    caret-color: #f2f0ea;
-    transition: background-color 5000s ease-in-out 0s;
   }
 }
 
@@ -906,6 +895,36 @@
     user-select: none;
     overflow: hidden;
   }
+}
+
+/* ============================================================================
+ * Unlayered Browser Autofill Fix (beats @layer components .vs-input:focus
+ * so Chrome NEVER paints white-on-white when autofilling/hovering email!)
+ * ========================================================================== */
+input:autofill,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #f2f0ea !important;
+  color: #f2f0ea !important;
+  caret-color: #f2f0ea !important;
+  box-shadow: 0 0 0 1000px #0d0e0d inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #0d0e0d inset !important;
+  transition: background-color 9999s ease-in-out 0s, color 9999s ease-in-out 0s;
+}
+
+input:autofill:focus,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f2f0ea !important;
+  color: #f2f0ea !important;
+  caret-color: #f2f0ea !important;
+  border-color: #e5a93c !important;
+  box-shadow: 0 0 0 1px #e5a93c, 0 0 0 1000px #0d0e0d inset !important;
+  -webkit-box-shadow: 0 0 0 1px #e5a93c, 0 0 0 1000px #0d0e0d inset !important;
 }
 
 /* Report page kill-switch: zero animations, zero transitions, zero decorations */
