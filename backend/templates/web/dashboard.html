@@ -3,7 +3,13 @@
 {% block title %}Projects — VibeShield AI{% endblock %}
 
 {% block content %}
-<section x-data="newProjectModal" @keydown.escape.window="hide" class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+<section x-data="newProjectModal" @keydown.escape.window="hide" class="relative isolate">
+  <!-- Static warm atmospheric backdrop: faint dot-grid + low-opacity top-left amber wash (no background motion) -->
+  <div class="vs-ambient-layer pointer-events-none select-none overflow-hidden absolute inset-0 z-0" aria-hidden="true">
+    <div class="vs-draft-grid absolute inset-0 opacity-60"></div>
+    <div class="vs-dash-ambient absolute -top-28 -left-24 w-[640px] h-[420px] rounded-full blur-3xl"></div>
+  </div>
+  <div class="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
   <!-- Compact Developer Header -->
   <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-border-hairline pb-5">
     <div class="space-y-1">
@@ -367,6 +373,7 @@
         </div>
       </form>
     </div>
+  </div>
   </div>
 </section>
 {% endblock %}

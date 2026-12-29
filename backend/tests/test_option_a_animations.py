@@ -50,6 +50,13 @@ def test_compiled_css_has_warm_editorial_tokens_and_gpu_only_keyframes():
         "vs-inspect-scanline",
         "vs-inspect-diff-add",
         "vs-scan-beam",
+        "vs-draft-grid",
+        "vs-warm-wash-a",
+        "vs-warm-wash-b",
+        "vs-draft-sheen",
+        "vs-hairline-beam",
+        "vs-dash-ambient",
+        "vs-auth-warm-glow",
         "vs-pill-critical",
         "vs-pill-verified",
         "vs-tab-btn",
@@ -90,7 +97,7 @@ def test_landing_hero_inspection_demo_no_aurora_no_emerald_no_base_opacity0(clie
     html = resp.content.decode("utf-8")
     hero = re.sub(r"<!--[\s\S]*?-->", "", html.split("</section>")[0])
 
-    # Custom editorial elements present
+    # Custom editorial elements + warm natural atmospheric layers present
     assert 'id="vs-inspect-demo"' in hero
     assert 'id="vs-inspect-replay"' in hero
     assert 'id="vs-inspect-fix-toggle"' in hero
@@ -98,7 +105,14 @@ def test_landing_hero_inspection_demo_no_aurora_no_emerald_no_base_opacity0(clie
     assert "sk_live_" in hero
     assert "STRIPE_SECRET_KEY" in hero
     assert "vs-local-dot-grid" in hero
+    assert "vs-draft-grid" in hero
+    assert "vs-warm-wash-a" in hero
+    assert "vs-warm-wash-b" in hero
+    assert "vs-draft-sheen" in hero
+    assert "vs-hairline-beam" in hero
     assert "Example finding" in hero
+    assert "Four steps from commit to launch." in html
+    assert 'id="workflow" class="scroll-mt-16' in html
 
     # No aurora / orbs / emerald literals / inline gradients
     assert "animate-aurora" not in hero
@@ -132,10 +146,13 @@ def test_dashboard_compact_project_rows(client, user):
     assert resp.status_code == 200
     html = resp.content.decode("utf-8")
     assert "vs-project-row" in html
+    assert "vs-dash-ambient" in html
+    assert "vs-draft-grid" in html
     assert "RowApp" in html
     assert "Readiness" in html
     assert "Last scan" in html
     assert "animate-aurora" not in html
+    assert "animate-warm-drift" not in html
     assert "vs-dash-wash" not in html
 
 
@@ -146,6 +163,8 @@ def test_auth_pages_quiet_editorial_layout(client, url_name):
     assert resp.status_code == 200
     html = resp.content.decode("utf-8")
     assert "vs-input" in html
+    assert "vs-auth-warm-glow" in html
+    assert "motion-safe:animate-auth-warm" in html
     assert "animate-auth-halo" not in html
     assert "vs-auth-halo" not in html
     assert "radial-gradient" not in html
@@ -210,6 +229,12 @@ def test_completed_and_failed_scans_remove_beam_and_no_ambient_motion(client, us
     assert "animate-inspect-sweep" not in html
     assert "vs-ambient-layer" not in html
     assert "vs-verify-pop-once" not in html
+    if status == Scan.Status.COMPLETED:
+        assert "Launch-Readiness Score" in html
+        assert "Open Severity Breakdown" in html
+        assert "Readiness Trend" in html
+        assert "overflow-x-auto overflow-y-hidden" in html
+        assert "Filtered FP" in html
 
 
 @pytest.mark.django_db

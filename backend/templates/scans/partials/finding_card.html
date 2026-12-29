@@ -150,8 +150,8 @@
 </article>
 
 {% if oob_stats %}
-  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold tabular-nums {% if oob_score >= 80 %}text-verified{% elif oob_score >= 50 %}text-sev-medium{% else %}text-sev-critical{% endif %}">{{ oob_score }}</span>
-  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-ink tabular-nums">{{ oob_stats.open_count }}</p>
-  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-verified tabular-nums">{{ oob_stats.fixed_count }}</p>
-  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-ink-secondary tabular-nums">{{ oob_stats.suppressed_count }}</p>
+  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-mono text-4xl font-bold tracking-tight tabular-nums {% if oob_score >= 80 %}text-verified{% elif oob_score >= 50 %}text-sev-medium{% else %}text-sev-critical{% endif %}">{{ oob_score }}</span>
+  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink tabular-nums">{{ oob_stats.open_count }}</p>
+  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-verified tabular-nums">{{ oob_stats.fixed_count }}</p>
+  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink-secondary tabular-nums">{{ oob_stats.suppressed_count }}</p>
 {% endif %}

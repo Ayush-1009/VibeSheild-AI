@@ -135,105 +135,73 @@
 
   <!-- Completed Workspace -->
   {% if scan.status == "COMPLETED" %}
-    <!-- Compact Horizontal Readiness Summary Panel (keeps findings above the fold) -->
-    <div class="vs-panel p-4 sm:p-5">
-      <div class="flex flex-col lg:flex-row lg:items-center gap-6">
-        <!-- Understated Circular Gauge + Score -->
-        <div class="flex items-center gap-4 shrink-0">
-          <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
-            <canvas
-              data-vs-gauge
-              data-gauge-style="full"
-              data-score="{{ scan.readiness_score|default:0 }}"
-              data-score-target="vs-score-num"
-              aria-label="Launch-Readiness Score Gauge"
-            ></canvas>
-            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span id="vs-score-num" class="font-mono text-xl font-semibold tabular-nums text-ink">0</span>
-            </div>
-          </div>
-
-          <div class="space-y-0.5">
-            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Readiness</p>
-            <p class="font-display font-bold text-lg text-ink">
+    <!-- Top Analytics Row (3-card layout in warm editorial palette) -->
+    <div class="grid gap-5 lg:grid-cols-3">
+      <!-- Launch-Readiness Half-Doughnut Gauge -->
+      <div class="vs-panel p-5 sm:p-6 flex flex-col items-center justify-between">
+        <div class="w-full flex items-center justify-between mb-2">
+          <h2 class="font-display font-semibold text-sm text-ink">Launch-Readiness Score</h2>
+          <span class="font-mono text-[11px] text-ink-muted">0–100</span>
+        </div>
+        <div class="relative w-56 h-32 flex items-end justify-center">
+          <canvas
+            data-vs-gauge
+            data-score="{{ scan.readiness_score|default:0 }}"
+            data-score-target="vs-score-num"
+            aria-label="Launch-Readiness Score Gauge"
+          ></canvas>
+          <div class="absolute bottom-1 inset-x-0 text-center pointer-events-none">
+            <span id="vs-score-num" class="font-mono text-4xl font-bold tracking-tight tabular-nums text-ink">0</span>
+            <span class="font-mono text-[11px] text-ink-muted block">
               {% if scan.readiness_score is None %}Not scored{% elif scan.readiness_score >= 80 %}Launch ready{% elif scan.readiness_score >= 50 %}Needs review{% else %}High risk{% endif %}
-            </p>
-            <p class="font-mono text-[11px] text-ink-muted tabular-nums">Score out of 100</p>
+            </span>
           </div>
         </div>
-
-        <div class="hidden lg:block w-px h-14 bg-border-hairline" aria-hidden="true"></div>
-
-        <!-- Open / Fixed / Suppressed Counters -->
-        <div class="grid grid-cols-3 gap-5 shrink-0">
+        <div class="w-full grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-border-hairline text-center text-xs">
           <div>
-            <p id="vs-stat-open" class="font-mono text-xl font-semibold text-ink tabular-nums">{{ summary_stats.open_count }}</p>
+            <p id="vs-stat-open" class="font-mono font-semibold text-ink tabular-nums">{{ summary_stats.open_count }}</p>
             <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Open</p>
           </div>
           <div>
-            <p id="vs-stat-fixed" class="font-mono text-xl font-semibold text-verified tabular-nums">{{ summary_stats.fixed_count }}</p>
+            <p id="vs-stat-fixed" class="font-mono font-semibold text-verified tabular-nums">{{ summary_stats.fixed_count }}</p>
             <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Fixed</p>
           </div>
-          <div>
-            <p id="vs-stat-suppressed" class="font-mono text-xl font-semibold text-ink-secondary tabular-nums">{{ summary_stats.suppressed_count }}</p>
+          <div title="Findings hidden as false positives by ML triage or your manual feedback">
+            <p id="vs-stat-suppressed" class="font-mono font-semibold text-ink-secondary tabular-nums">{{ summary_stats.suppressed_count }}</p>
             <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Filtered FP</p>
-          </div>
-        </div>
-
-        <div class="hidden lg:block w-px h-14 bg-border-hairline" aria-hidden="true"></div>
-
-        <!-- Compact Severity Distribution Bar + Breakdown -->
-        <div class="flex-1 min-w-0 space-y-2.5">
-          <div class="flex h-2 w-full overflow-hidden rounded-[3px] bg-canvas border border-border-hairline" role="img" aria-label="Severity distribution bar">
-            {% if summary_stats.open_count > 0 %}
-              {% if summary_stats.by_severity.CRITICAL %}
-                <div class="vs-dist-critical h-full" data-vs-bar-pct="{% widthratio summary_stats.by_severity.CRITICAL summary_stats.open_count 100 %}"></div>
-              {% endif %}
-              {% if summary_stats.by_severity.HIGH %}
-                <div class="vs-dist-high h-full" data-vs-bar-pct="{% widthratio summary_stats.by_severity.HIGH summary_stats.open_count 100 %}"></div>
-              {% endif %}
-              {% if summary_stats.by_severity.MEDIUM %}
-                <div class="vs-dist-medium h-full" data-vs-bar-pct="{% widthratio summary_stats.by_severity.MEDIUM summary_stats.open_count 100 %}"></div>
-              {% endif %}
-              {% if summary_stats.by_severity.LOW %}
-                <div class="vs-dist-low h-full" data-vs-bar-pct="{% widthratio summary_stats.by_severity.LOW summary_stats.open_count 100 %}"></div>
-              {% endif %}
-              {% if summary_stats.by_severity.INFO %}
-                <div class="vs-dist-info h-full" data-vs-bar-pct="{% widthratio summary_stats.by_severity.INFO summary_stats.open_count 100 %}"></div>
-              {% endif %}
-            {% endif %}
-          </div>
-
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums">
-            <span class="inline-flex items-center gap-1.5 text-ink-secondary"><span class="w-1.5 h-1.5 rounded-[1px] bg-sev-critical"></span>Crit <strong class="text-ink">{{ summary_stats.by_severity.CRITICAL|default:0 }}</strong></span>
-            <span class="inline-flex items-center gap-1.5 text-ink-secondary"><span class="w-1.5 h-1.5 rounded-[1px] bg-sev-high"></span>High <strong class="text-ink">{{ summary_stats.by_severity.HIGH|default:0 }}</strong></span>
-            <span class="inline-flex items-center gap-1.5 text-ink-secondary"><span class="w-1.5 h-1.5 rounded-[1px] bg-sev-medium"></span>Med <strong class="text-ink">{{ summary_stats.by_severity.MEDIUM|default:0 }}</strong></span>
-            <span class="inline-flex items-center gap-1.5 text-ink-secondary"><span class="w-1.5 h-1.5 rounded-[1px] bg-sev-low"></span>Low <strong class="text-ink">{{ summary_stats.by_severity.LOW|default:0 }}</strong></span>
           </div>
         </div>
       </div>
 
-      <!-- Collapsible Detailed Charts (keeps findings front and center) -->
-      <details class="vs-disclosure mt-4 pt-3 border-t border-border-hairline">
-        <summary class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted hover:text-ink cursor-pointer select-none">
-          <span>Historical trend &amp; severity chart</span>
-          <i data-lucide="chevron-down" class="w-3.5 h-3.5 vs-chevron"></i>
-        </summary>
-        <div class="grid gap-6 md:grid-cols-2 pt-4">
-          <div class="space-y-2">
-            <h2 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Open findings by severity</h2>
-            <div class="relative h-44">
-              <canvas data-vs-severity-chart data-counts="{{ severity_counts_json }}" aria-label="Severity Breakdown Bar Chart"></canvas>
-            </div>
-          </div>
-          <div class="space-y-2">
-            <h2 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Readiness trend</h2>
-            <div class="relative h-44">
-              <canvas data-vs-history-chart data-points="{{ history_points_json }}" aria-label="Readiness Trend Line Chart"></canvas>
-            </div>
-          </div>
+      <!-- Open Severity Breakdown Bar Chart -->
+      <div class="vs-panel p-5 sm:p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display font-semibold text-sm text-ink">Open Severity Breakdown</h2>
+          <span class="font-mono text-[11px] text-ink-muted tabular-nums">{{ summary_stats.open_count }} open</span>
         </div>
-      </details>
+        <div class="relative flex-1 min-h-[168px]">
+          <canvas
+            data-vs-severity-chart
+            data-counts="{{ severity_counts_json }}"
+            aria-label="Severity Breakdown Bar Chart"
+          ></canvas>
+        </div>
+      </div>
+
+      <!-- Readiness Trend Line Chart -->
+      <div class="vs-panel p-5 sm:p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display font-semibold text-sm text-ink">Readiness Trend</h2>
+          <span class="font-mono text-[11px] text-ink-muted">History</span>
+        </div>
+        <div class="relative flex-1 min-h-[168px]">
+          <canvas
+            data-vs-history-chart
+            data-points="{{ history_points_json }}"
+            aria-label="Readiness Trend Line Chart"
+          ></canvas>
+        </div>
+      </div>
     </div>
 
     <!-- Sticky Filter Tabs & Dropdowns -->
@@ -250,8 +218,8 @@
           <input type="hidden" name="status" value="{{ filters.status }}" />
           <input type="hidden" name="show_suppressed" value="{% if filters.show_suppressed %}1{% endif %}" />
 
-          <!-- Status Tabs with Animated Amber Underline -->
-          <div class="flex items-center gap-5 overflow-x-auto" role="tablist" aria-label="Finding status filter">
+          <!-- Status Tabs with Animated Amber Underline (overflow-y-hidden prevents phantom vertical scrollbar) -->
+          <div class="flex items-center gap-5 overflow-x-auto overflow-y-hidden" role="tablist" aria-label="Finding status filter">
             <button
               type="button"
               role="tab"
@@ -274,10 +242,11 @@
               type="button"
               role="tab"
               data-vs-status-tab="suppressed"
+              title="Findings hidden as false positives by ML triage or marked False positive by you"
               aria-selected="{% if filters.show_suppressed %}true{% else %}false{% endif %}"
               class="vs-tab-btn"
             >
-              Suppressed <span class="font-mono text-[11px] text-ink-muted ml-1 tabular-nums">{{ summary_stats.suppressed_count }}</span>
+              Filtered FP <span class="font-mono text-[11px] text-ink-muted ml-1 tabular-nums">{{ summary_stats.suppressed_count }}</span>
             </button>
           </div>
 

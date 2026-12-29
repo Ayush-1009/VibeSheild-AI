@@ -137,6 +137,11 @@
   --animate-row-enter: vs-row-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pop: vs-verify-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-inspect-sweep: vs-inspect-sweep 1900ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-warm-drift-a: vs-warm-drift-a 24s ease-in-out infinite alternate;
+  --animate-warm-drift-b: vs-warm-drift-b 28s ease-in-out infinite alternate;
+  --animate-draft-sheen: vs-draft-sheen 14s linear infinite;
+  --animate-hairline-beam: vs-hairline-beam 12s ease-in-out infinite;
+  --animate-auth-warm: vs-auth-warm-breathe 9s ease-in-out infinite alternate;
 }
 
 /* ============================================================================
@@ -216,6 +221,74 @@
   }
   to {
     transform: rotate(180deg);
+  }
+}
+
+/* Natural warm atmospheric light shifts (no neon/purple orbs; translate3d & opacity only) */
+@keyframes vs-warm-drift-a {
+  0% {
+    transform: translate3d(-8%, -4%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(10%, 6%, 0) scale(1.06);
+  }
+}
+
+@keyframes vs-warm-drift-b {
+  0% {
+    transform: translate3d(8%, 6%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-10%, -5%, 0) scale(0.95);
+  }
+}
+
+@keyframes vs-draft-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  16% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes vs-hairline-beam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  78% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+@keyframes vs-auth-warm-breathe {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(-50%, -50%, 0) scale(0.97);
+  }
+  100% {
+    opacity: 0.75;
+    transform: translate3d(-50%, -50%, 0) scale(1.04);
   }
 }
 
@@ -442,12 +515,46 @@
     color: var(--color-verified);
   }
 
-  /* Subtle localized dot-grid strictly for hero inspection area */
+  /* Subtle warm architectural dot-grid & natural tungsten light washes
+     (all gradients live in external CSS so strict CSP never blocks them) */
   .vs-local-dot-grid {
     background-image: radial-gradient(rgba(165, 163, 152, 0.16) 1px, transparent 1px);
     background-size: 20px 20px;
     mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 52%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 52%, transparent 100%);
+  }
+
+  .vs-draft-grid {
+    background-image: radial-gradient(rgba(165, 163, 152, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 82% 78% at 50% 24%, #000 42%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 82% 78% at 50% 24%, #000 42%, transparent 100%);
+  }
+
+  .vs-warm-wash-a {
+    background: radial-gradient(circle, rgba(229, 169, 60, 0.16) 0%, rgba(229, 169, 60, 0.05) 38%, rgba(13, 14, 13, 0) 68%);
+  }
+
+  .vs-warm-wash-b {
+    background: radial-gradient(circle, rgba(242, 240, 234, 0.085) 0%, rgba(165, 163, 152, 0.025) 42%, rgba(13, 14, 13, 0) 70%);
+  }
+
+  .vs-draft-sheen {
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 169, 60, 0.075) 48%, rgba(242, 240, 234, 0.035) 56%, transparent 100%);
+  }
+
+  .vs-hairline-beam {
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 169, 60, 0.65) 50%, transparent 100%);
+  }
+
+  .vs-dash-ambient {
+    background: radial-gradient(circle, rgba(229, 169, 60, 0.11) 0%, rgba(229, 169, 60, 0.03) 40%, rgba(13, 14, 13, 0) 70%);
+  }
+
+  .vs-auth-warm-glow {
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0.56;
+    background: radial-gradient(circle, rgba(229, 169, 60, 0.16) 0%, rgba(242, 240, 234, 0.05) 42%, rgba(13, 14, 13, 0) 70%);
   }
 
   /* Severity Badges with readable label + small square marker */
@@ -541,15 +648,17 @@
   .vs-rail-info     { border-left: 2px solid #89c9f5; }
   .vs-rail-verified { border-left: 2px solid #10b981; }
 
-  /* Animated Tab Underline (Animation J) */
+  /* Animated Tab Underline (bottom: 0 avoids triggering vertical overflow scrollbar!) */
   .vs-tab-btn {
     position: relative;
     padding: 0.625rem 0.25rem;
     font-size: 0.8125rem;
     font-weight: 500;
+    line-height: 1.25rem;
     color: var(--color-ink-muted);
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: color 220ms var(--ease-vs);
   }
   .vs-tab-btn:hover {
@@ -560,7 +669,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -1px;
+    bottom: 0;
     height: 2px;
     background-color: var(--color-brand);
     transform: scaleX(0);
