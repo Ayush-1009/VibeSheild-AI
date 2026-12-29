@@ -3,200 +3,439 @@
 {% block title %}VibeShield AI — Code freely. Deploy securely.{% endblock %}
 
 {% block content %}
-<!-- Hero Section: Calm Linear/Vercel Aurora Orbs + Dot-Grid Sweep (STRICTLY NO Emerald, NO floating chips) -->
-<section class="relative isolate overflow-hidden border-b border-border-hairline">
-  <div
-    class="vs-ambient-layer pointer-events-none select-none overflow-hidden absolute inset-0 z-0"
-    aria-hidden="true"
-  >
-    <!-- Faint architectural dot-grid -->
-    <div class="vs-dot-grid absolute inset-0"></div>
+<!-- Hero Section: Asymmetric 2-Column Editorial Layout + Signature Interactive Inspection -->
+<section class="border-b border-border-hairline">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10 items-center">
+      <!-- Left Column (~50%) -->
+      <div class="lg:col-span-6 space-y-6 text-left">
+        <p class="vs-eyebrow vs-hero-enter vs-delay-0 motion-safe:animate-fade-up">
+          Pre-launch security audits
+        </p>
 
-    <!-- Diagonal light shimmer sweep (transform ONLY, external CSS so CSP never blocks it) -->
-    <div class="vs-grid-sweep-beam absolute inset-y-0 -left-1/3 w-2/3 motion-safe:animate-grid-sweep"></div>
+        <h1 class="font-display font-bold text-[40px] sm:text-[56px] lg:text-[68px] leading-[1.03] tracking-[-0.035em] text-ink vs-hero-enter vs-delay-70 motion-safe:animate-fade-up">
+          Code freely<span class="text-brand">.</span>
+          <span class="block mt-1">Deploy securely<span class="text-brand">.</span></span>
+        </h1>
 
-    <!-- Orb 1: Indigo (mobile + desktop) -->
-    <div class="vs-aurora-orb-a absolute -top-28 left-[14%] w-[340px] h-[340px] sm:w-[620px] sm:h-[620px] rounded-full blur-3xl opacity-75 motion-safe:animate-aurora-a"></div>
+        <p class="max-w-[500px] text-[15px] sm:text-[17px] leading-[1.6] text-ink-secondary vs-hero-enter vs-delay-140 motion-safe:animate-fade-up">
+          Find exposed secrets and vulnerable dependencies in your code.
+          Get a fix prompt you can take straight to your editor.
+        </p>
 
-    <!-- Orb 2: Sky (mobile + desktop) -->
-    <div class="vs-aurora-orb-b absolute -top-12 right-[8%] w-[300px] h-[300px] sm:w-[540px] sm:h-[540px] rounded-full blur-3xl opacity-65 motion-safe:animate-aurora-b"></div>
-
-    <!-- Orb 3: Soft Violet (desktop only — max 2 orbs on mobile) -->
-    <div class="vs-aurora-orb-c hidden sm:block absolute top-8 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full blur-3xl opacity-60 motion-safe:animate-aurora-c"></div>
-
-    <!-- Subtle bottom horizon light beam (transform ONLY, NO Emerald) -->
-    <div class="vs-horizon-beam absolute bottom-0 left-0 h-px w-1/3 motion-safe:animate-horizon-sweep"></div>
-  </div>
-
-  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 text-center space-y-8">
-    <div class="inline-flex items-center gap-2 rounded-full border border-brand/35 bg-brand/10 px-3.5 py-1 text-xs font-medium text-indigo-200 vs-hero-enter vs-delay-0 motion-safe:animate-fade-up">
-      <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand"></i>
-      Pre-launch security auditing for AI-generated apps
-    </div>
-
-    <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.08] vs-hero-enter vs-delay-100 motion-safe:animate-fade-up">
-      Code freely.
-      <span class="block text-indigo-400">Deploy securely.</span>
-    </h1>
-
-    <p class="max-w-2xl mx-auto text-base sm:text-lg text-ink-muted leading-relaxed vs-hero-enter vs-delay-200 motion-safe:animate-fade-up">
-      Built for apps shipped with Lovable, Bolt, Replit, v0, Cursor, and Windsurf. Audit live URLs or public GitHub repos offline, filter false positives with ML, and fix issues with OWASP-grounded prompts.
-    </p>
-
-    <!-- Interactive Guest "Try Now" Public GitHub Scan Bar (vanilla JS submit handler) -->
-    <div id="guestScanBar" class="max-w-2xl mx-auto space-y-2.5 vs-hero-enter vs-delay-300 motion-safe:animate-fade-up">
-      <form
-        id="vs-guest-scan-form"
-        action="{% url 'guest_scan_create_api' %}"
-        method="post"
-        novalidate
-        class="vs-glass rounded-xl border border-border-hairline p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-black/40 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/25 transition-all"
-      >
-        {% csrf_token %}
-        <div class="flex-1 flex items-center gap-2.5 px-3">
-          <i data-lucide="git-branch" class="w-4 h-4 text-ink-muted shrink-0"></i>
-          <input
-            id="vs-guest-repo-url"
-            name="github_repo_url"
-            type="text"
-            inputmode="url"
-            autocomplete="url"
-            required
-            placeholder="https://github.com/owner/repo"
-            aria-label="Public GitHub repository URL"
-            class="w-full bg-transparent py-2.5 text-sm font-mono text-ink placeholder:text-slate-500 outline-none"
-          />
-        </div>
-        <button id="vs-guest-scan-btn" type="submit" class="vs-btn-primary px-5 py-2.5 text-sm shrink-0 disabled:opacity-60">
-          <i data-lucide="scan-search" class="w-4 h-4"></i>
-          <span id="vs-guest-scan-label">Scan Free</span>
-        </button>
-      </form>
-      <p id="vs-guest-scan-error" class="hidden text-xs text-red-300 text-left px-2" role="alert"></p>
-      <p class="text-xs text-ink-muted">
-        Guest preview: {{ guest_rate_limit }} scans/IP · max {{ guest_max_mb }} MB · secrets masked · auto-deleted in 24h.
-        <a href="{% url 'account_signup' %}" class="text-indigo-300 hover:text-indigo-200 underline underline-offset-2">Sign up free</a> to save results.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- 4-Pillar Workflow Showcase -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-12">
-  <div class="text-center space-y-2">
-    <p class="text-xs font-semibold uppercase tracking-widest text-brand">How VibeShield AI Works</p>
-    <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink">Four calm steps before you hit deploy</h2>
-  </div>
-
-  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-    <article class="vs-card p-6 space-y-3">
-      <div class="w-10 h-10 rounded-lg bg-brand/15 border border-brand/30 text-brand flex items-center justify-center">
-        <i data-lucide="badge-check" class="w-5 h-5"></i>
-      </div>
-      <h3 class="font-display font-bold text-base text-ink">1. Verify Ownership</h3>
-      <p class="text-sm text-ink-muted leading-relaxed">Prove domain control via HTML meta tag, root `.txt` file, or DNS TXT — guarded against SSRF.</p>
-    </article>
-
-    <article class="vs-card p-6 space-y-3">
-      <div class="w-10 h-10 rounded-lg bg-brand/15 border border-brand/30 text-brand flex items-center justify-center">
-        <i data-lucide="radar" class="w-5 h-5"></i>
-      </div>
-      <h3 class="font-display font-bold text-base text-ink">2. Dual-Mode Scan</h3>
-      <p class="text-sm text-ink-muted leading-relaxed">Live URL headers/CSP/CORS checks plus offline `--network none` Semgrep, Gitleaks &amp; OSV-Scanner.</p>
-    </article>
-
-    <article class="vs-card p-6 space-y-3">
-      <div class="w-10 h-10 rounded-lg bg-brand/15 border border-brand/30 text-brand flex items-center justify-center">
-        <i data-lucide="brain-circuit" class="w-5 h-5"></i>
-      </div>
-      <h3 class="font-display font-bold text-base text-ink">3. ML Triage</h3>
-      <p class="text-sm text-ink-muted leading-relaxed">Trained classifiers filter noisy false positives, catch credential leaks, and flag slopsquatted packages.</p>
-    </article>
-
-    <article class="vs-card p-6 space-y-3">
-      <div class="w-10 h-10 rounded-lg bg-brand/15 border border-brand/30 text-brand flex items-center justify-center">
-        <i data-lucide="wand-2" class="w-5 h-5"></i>
-      </div>
-      <h3 class="font-display font-bold text-base text-ink">4. Guided AI Fix</h3>
-      <p class="text-sm text-ink-muted leading-relaxed">Review full Safe Fix Prompts, dark diffs, and stream OWASP-grounded help, then re-verify in one click.</p>
-    </article>
-  </div>
-</section>
-
-<!-- Real ML Metrics Strip (dynamically loaded from ml/reports/model_metrics.json) -->
-{% if ml_metrics %}
-  <section class="border-y border-border-hairline bg-surface/50 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-brand">Measured Benchmarks</p>
-          <h2 class="font-display text-2xl font-bold text-ink">Real ML triage performance (no fake stats)</h2>
-        </div>
-        <p class="text-xs text-ink-muted font-mono">Source: ml/reports/model_metrics.json</p>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-3">
-        {% for m in ml_metrics %}
-          <div class="vs-card p-6 space-y-4">
-            <div>
-              <p class="text-xs font-mono text-indigo-300">{{ m.dataset }} · {{ m.rows_cleaned }} rows</p>
-              <h3 class="font-display font-bold text-lg text-ink mt-1">{{ m.title }}</h3>
-              <p class="text-xs text-ink-muted">Winner: {{ m.model_name }}</p>
+        <!-- Existing Functional Guest GitHub Scan Form -->
+        <div id="guestScanBar" class="max-w-[520px] space-y-2.5 pt-1 vs-hero-enter vs-delay-210 motion-safe:animate-fade-up">
+          <form
+            id="vs-guest-scan-form"
+            action="{% url 'guest_scan_create_api' %}"
+            method="post"
+            novalidate
+            class="flex flex-col sm:flex-row gap-2 rounded-[8px] border border-border-interactive hover:border-border-hover focus-within:border-brand bg-surface p-1.5 transition-colors"
+          >
+            {% csrf_token %}
+            <div class="flex-1 flex items-center gap-2.5 px-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0 text-ink-muted fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <input
+                id="vs-guest-repo-url"
+                name="github_repo_url"
+                type="text"
+                inputmode="url"
+                autocomplete="url"
+                required
+                placeholder="https://github.com/owner/repo"
+                aria-label="Public GitHub repository URL"
+                class="w-full min-w-0 bg-transparent py-2 text-[13px] font-mono text-ink placeholder:text-ink-muted outline-none"
+              />
             </div>
-            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-border-hairline text-center">
-              <div>
-                <p class="font-display text-xl font-bold text-ink">{{ m.f1_pct }}%</p>
-                <p class="text-[11px] text-ink-muted">Test F1</p>
-              </div>
-              <div>
-                <p class="font-display text-xl font-bold text-ink">{{ m.roc_auc }}</p>
-                <p class="text-[11px] text-ink-muted">ROC-AUC</p>
-              </div>
-              <div>
-                <p class="font-display text-xl font-bold text-ink">{{ m.fp_reduction_pct }}%</p>
-                <p class="text-[11px] text-ink-muted">FP Reduced</p>
-              </div>
+            <button
+              id="vs-guest-scan-btn"
+              type="submit"
+              class="vs-btn-primary px-4 py-2 text-[13px] shrink-0"
+            >
+              <span id="vs-guest-scan-label">Scan free</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
+            </button>
+          </form>
+
+          <p id="vs-guest-scan-error" class="hidden text-xs text-sev-critical px-1" role="alert"></p>
+
+          <p class="font-mono text-[11px] leading-relaxed text-ink-muted">
+            Public GitHub repos only · {{ guest_rate_limit }} per IP · max {{ guest_max_mb }} MB · secrets masked · auto-deleted after 24h.
+            <a href="{% url 'account_signup' %}" class="text-ink-secondary hover:text-ink underline underline-offset-4 decoration-border-interactive hover:decoration-brand transition-colors">Create a free account</a> to save results.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column (~50%): Signature Interactive Security Inspection Panel -->
+      <div class="lg:col-span-6 relative isolate vs-hero-enter vs-delay-280 motion-safe:animate-fade-up">
+        <!-- Localized subtle dotted technical grid strictly behind the panel -->
+        <div class="vs-local-dot-grid vs-ambient-layer absolute -inset-4 sm:-inset-6 z-0" aria-hidden="true"></div>
+
+        <div id="vs-inspect-demo" class="vs-inspect-panel relative z-10">
+          <!-- Example Header Bar -->
+          <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-border-hairline bg-canvas">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-brand border border-brand/35 bg-brand-soft px-2 py-0.5 rounded-[4px] shrink-0">
+                Example finding
+              </span>
+              <span id="vs-inspect-status" class="font-mono text-[11px] text-ink-muted truncate" aria-live="polite">
+                Example ready
+              </span>
+            </div>
+            <button
+              id="vs-inspect-replay"
+              type="button"
+              class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-secondary hover:text-ink border border-border-hairline hover:border-border-interactive rounded-[6px] px-2.5 py-1 transition-colors cursor-pointer shrink-0"
+              aria-label="Replay inspection animation"
+            >
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+              Replay
+            </button>
+          </div>
+
+          <!-- File Path & Branch Bar -->
+          <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-border-hairline bg-surface-elevated/60 font-mono text-[11px] text-ink-secondary">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="file-code-2" class="w-3.5 h-3.5 text-ink-muted shrink-0"></i>
+              <span class="text-ink truncate">src/lib/config.ts</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-ink-muted shrink-0">
+              <i data-lucide="git-branch" class="w-3 h-3"></i>
+              <span>main</span>
             </div>
           </div>
-        {% endfor %}
+
+          <!-- Code Snippet with Controlled Horizontal Amber Inspection Line -->
+          <div id="vs-inspect-code" class="vs-inspect-code-wrap py-3 bg-canvas">
+            <div id="vs-inspect-scanline" class="vs-inspect-scanline" aria-hidden="true"></div>
+
+            <div class="vs-inspect-line">
+              <span class="text-ink-muted select-none tabular-nums text-right">22</span>
+              <span><span class="vs-tok-kw">export const</span> <span class="vs-tok-id">config</span> = {</span>
+            </div>
+            <div class="vs-inspect-line">
+              <span class="text-ink-muted select-none tabular-nums text-right">23</span>
+              <span>  <span class="vs-tok-prop">mode</span>: <span class="vs-tok-str">'live'</span>,</span>
+            </div>
+            <div id="vs-inspect-vuln-line" class="vs-inspect-line vs-inspect-line-vuln" data-flagged="false">
+              <span class="text-ink-muted select-none tabular-nums text-right">24</span>
+              <span>  <span class="vs-tok-prop">apiKey</span>: <span class="vs-tok-red">"sk_live_••••••"</span>,</span>
+            </div>
+            <div id="vs-inspect-fix-line" class="vs-inspect-line vs-inspect-diff-add" hidden data-shown="false">
+              <span class="vs-tok-add select-none text-right font-semibold">+</span>
+              <span>  <span class="vs-tok-prop">apiKey</span>: process.env.<span class="vs-tok-add">STRIPE_SECRET_KEY</span>,</span>
+            </div>
+            <div class="vs-inspect-line">
+              <span class="text-ink-muted select-none tabular-nums text-right">25</span>
+              <span>  <span class="vs-tok-prop">timeout</span>: <span class="vs-tok-num">5000</span></span>
+            </div>
+            <div class="vs-inspect-line">
+              <span class="text-ink-muted select-none tabular-nums text-right">26</span>
+              <span>};</span>
+            </div>
+          </div>
+
+          <!-- Finding Explanation & Controls -->
+          <div id="vs-inspect-finding" class="vs-inspect-reveal border-t border-border-hairline p-4 bg-surface space-y-3" data-shown="false">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="vs-pill-critical">Critical</span>
+                <span class="font-mono text-[11px] text-ink-muted">CWE-798 · Secret</span>
+              </div>
+              <span class="font-mono text-[11px] text-ink-muted tabular-nums">Line 24</span>
+            </div>
+
+            <div class="space-y-1">
+              <p class="font-display font-semibold text-sm text-ink">Hardcoded live API credential in client config</p>
+              <p class="text-[13px] leading-relaxed text-ink-secondary">
+                Keys committed in source files can be read by anyone with repository or bundle access. Move the value to a server-side environment variable and rotate the exposed key.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                id="vs-inspect-fix-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="vs-inspect-fix-line"
+                class="vs-btn-secondary px-3 py-1.5 text-xs"
+              >
+                <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+                <span id="vs-inspect-fix-label">Show fix</span>
+              </button>
+              <button
+                type="button"
+                data-vs-open-example
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-brand hover:text-ink transition-colors cursor-pointer"
+              >
+                View example scan
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-{% endif %}
-
-<!-- Free-Tier Transparency -->
-<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-10">
-  <div class="text-center space-y-2">
-    <p class="text-xs font-semibold uppercase tracking-widest text-brand">Transparent Access</p>
-    <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Try anonymously or unlock the full workspace free</h2>
-  </div>
-
-  <div class="grid gap-6 md:grid-cols-2">
-    <div class="vs-card p-7 space-y-4">
-      <h3 class="font-display font-bold text-xl text-ink">Guest Preview</h3>
-      <p class="text-sm text-ink-muted">No login required. Great for a quick public repo sanity check.</p>
-      <ul class="space-y-2 text-sm text-ink-muted">
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> {{ guest_rate_limit }} scans/day per IP</li>
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Max {{ guest_max_mb }} MB public GitHub repo</li>
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Secrets strictly masked (`sk_live_****`)</li>
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Auto-transfers if you sign up within 24h</li>
-      </ul>
-    </div>
-
-    <div class="vs-card p-7 space-y-4 border-brand/40">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-xl text-ink">Free Account</h3>
-        <span class="rounded-full bg-brand/15 border border-brand/30 px-2.5 py-0.5 text-xs font-semibold text-indigo-200">Free</span>
-      </div>
-      <p class="text-sm text-ink-muted">Everything needed to audit, remediate, and verify before launch.</p>
-      <ul class="space-y-2 text-sm text-ink-muted">
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Multi-project dashboard &amp; history charts</li>
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Domain verification + live URL posture audits</li>
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> `.zip` uploads + full AI Repair Helper streaming chat</li>
-        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand"></i> Printable executive PDF Launch-Readiness reports</li>
-      </ul>
-      <a href="{% url 'account_signup' %}" class="vs-btn-primary w-full py-2.5 text-sm mt-2">Create Free Account</a>
     </div>
   </div>
 </section>
+
+<!-- Workflow Section: Horizontal Numbered Strip (typography & alignment, no decorative cards) -->
+<section id="workflow" class="border-b border-border-hairline">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border-hairline">
+      <div class="lg:pr-8 space-y-2">
+        <p class="font-mono text-xs tracking-wider text-brand tabular-nums">01 <span class="text-ink-muted">/ Scan</span></p>
+        <p class="text-sm leading-relaxed text-ink-secondary">Paste a public repository link, upload a ZIP archive, or verify a live URL.</p>
+      </div>
+      <div class="lg:px-8 space-y-2">
+        <p class="font-mono text-xs tracking-wider text-brand tabular-nums">02 <span class="text-ink-muted">/ Inspect</span></p>
+        <p class="text-sm leading-relaxed text-ink-secondary">Review the flagged lines in context with redacted evidence and clustered rules.</p>
+      </div>
+      <div class="lg:px-8 space-y-2">
+        <p class="font-mono text-xs tracking-wider text-brand tabular-nums">03 <span class="text-ink-muted">/ Fix</span></p>
+        <p class="text-sm leading-relaxed text-ink-secondary">Review and copy a targeted multi-location prompt straight into your editor.</p>
+      </div>
+      <div class="lg:pl-8 space-y-2">
+        <p class="font-mono text-xs tracking-wider text-brand tabular-nums">04 <span class="text-ink-muted">/ Verify</span></p>
+        <p class="text-sm leading-relaxed text-ink-secondary">Run another scan to confirm the issue is gone and track your score change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Detection Benchmarks: Real Metrics from ml/reports/model_metrics.json -->
+{% if ml_metrics %}
+<section id="benchmarks" class="border-b border-border-hairline">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-10">
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7 space-y-3">
+        <p class="vs-eyebrow">Detection benchmarks</p>
+        <h2 class="font-display font-bold text-[26px] sm:text-[34px] leading-tight tracking-[-0.025em] text-ink">
+          Measured on real security datasets.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:text-right space-y-1">
+        <p class="text-sm text-ink-secondary">Every score is read directly from the trained evaluation report.</p>
+        <p class="font-mono text-[11px] text-ink-muted">Source: ml/reports/model_metrics.json</p>
+      </div>
+    </div>
+
+    <div class="border-t border-border-hairline overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[640px]">
+        <thead>
+          <tr class="border-b border-border-hairline font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+            <th class="py-3.5 pr-6 font-medium">Classifier</th>
+            <th class="py-3.5 px-4 font-medium">Dataset</th>
+            <th class="py-3.5 px-4 font-medium">Model</th>
+            <th class="py-3.5 px-4 font-medium text-right">Test F1</th>
+            <th class="py-3.5 px-4 font-medium text-right">ROC-AUC</th>
+            <th class="py-3.5 pl-4 font-medium text-right">FP Reduced</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border-hairline">
+          {% for m in ml_metrics %}
+          <tr class="hover:bg-surface transition-colors">
+            <td class="py-5 pr-6">
+              <p class="font-display font-semibold text-[15px] text-ink">{{ m.title }}</p>
+            </td>
+            <td class="py-5 px-4">
+              <p class="font-mono text-xs text-ink-secondary">{{ m.dataset }}</p>
+              <p class="font-mono text-[11px] text-ink-muted tabular-nums">{{ m.rows_cleaned }} cleaned rows</p>
+            </td>
+            <td class="py-5 px-4 font-mono text-xs text-ink-secondary">{{ m.model_name }}</td>
+            <td class="py-5 px-4 text-right font-mono text-sm font-semibold text-ink tabular-nums">{{ m.f1_pct }}%</td>
+            <td class="py-5 px-4 text-right font-mono text-sm text-ink-secondary tabular-nums">{{ m.roc_auc }}</td>
+            <td class="py-5 pl-4 text-right font-mono text-sm font-semibold text-brand tabular-nums">{{ m.fp_reduction_pct }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Supported Security Checks: Asymmetric Editorial Split -->
+<section id="checks" class="border-b border-border-hairline">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4 space-y-4">
+        <p class="vs-eyebrow">Inspection scope</p>
+        <h2 class="font-display font-bold text-[26px] sm:text-[32px] leading-tight tracking-[-0.025em] text-ink">
+          Code, dependencies, and live posture in one run.
+        </h2>
+        <p class="text-sm leading-relaxed text-ink-secondary">
+          Untrusted repositories run inside an isolated container with no network access and are deleted as soon as JSON reports are collected.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 divide-y divide-border-hairline border-t border-border-hairline lg:border-t-0">
+        <div class="py-5 lg:pt-0 grid gap-2 sm:grid-cols-12 sm:gap-6">
+          <div class="sm:col-span-4 font-mono text-xs text-brand uppercase tracking-wider">Static analysis</div>
+          <div class="sm:col-span-8 space-y-1">
+            <p class="font-display font-semibold text-[15px] text-ink">Semgrep CE with custom app-security rules</p>
+            <p class="text-sm text-ink-secondary">Catches missing ownership checks, unsafe DOM assignments, permissive CORS, and debug defaults with real redacted code excerpts.</p>
+          </div>
+        </div>
+        <div class="py-5 grid gap-2 sm:grid-cols-12 sm:gap-6">
+          <div class="sm:col-span-4 font-mono text-xs text-brand uppercase tracking-wider">Secret detection</div>
+          <div class="sm:col-span-8 space-y-1">
+            <p class="font-display font-semibold text-[15px] text-ink">Gitleaks + credential classifier</p>
+            <p class="text-sm text-ink-secondary">Detects exposed API keys, tokens, and service-role secrets across source files and masks values before storing or sending to AI helpers.</p>
+          </div>
+        </div>
+        <div class="py-5 grid gap-2 sm:grid-cols-12 sm:gap-6">
+          <div class="sm:col-span-4 font-mono text-xs text-brand uppercase tracking-wider">Supply chain</div>
+          <div class="sm:col-span-8 space-y-1">
+            <p class="font-display font-semibold text-[15px] text-ink">Google OSV-Scanner (offline DB)</p>
+            <p class="text-sm text-ink-secondary">Checks lockfiles against locally refreshed PyPI and npm vulnerability databases and scores suspicious package names for slopsquatting.</p>
+          </div>
+        </div>
+        <div class="py-5 pb-0 grid gap-2 sm:grid-cols-12 sm:gap-6">
+          <div class="sm:col-span-4 font-mono text-xs text-brand uppercase tracking-wider">Live URL posture</div>
+          <div class="sm:col-span-8 space-y-1">
+            <p class="font-display font-semibold text-[15px] text-ink">Headers, CSP, CORS &amp; cookie flags</p>
+            <p class="text-sm text-ink-secondary">Verifies domain ownership first, blocks SSRF targets, checks framing and reflected CORS origins, probes exposed config files, and inspects public bundles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guest & Account Access: Clean Hairline Split -->
+<section class="border-b border-border-hairline">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-10">
+    <div class="space-y-3 max-w-xl">
+      <p class="vs-eyebrow">Access</p>
+      <h2 class="font-display font-bold text-[26px] sm:text-[32px] leading-tight tracking-[-0.025em] text-ink">
+        Start without an account. Save work when you need it.
+      </h2>
+    </div>
+
+    <div class="grid gap-0 md:grid-cols-2 border border-border-hairline rounded-[10px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-border-hairline bg-surface">
+      <div class="p-7 sm:p-8 space-y-5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-ink">Guest preview</h3>
+            <span class="font-mono text-[11px] text-ink-muted uppercase tracking-wider">No login</span>
+          </div>
+          <p class="text-sm text-ink-secondary">Quick check for any public GitHub repository.</p>
+          <ul class="space-y-2.5 text-sm text-ink-secondary">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-ink-muted mt-2 shrink-0"></span><span>{{ guest_rate_limit }} scans per IP</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-ink-muted mt-2 shrink-0"></span><span>Max {{ guest_max_mb }} MB public GitHub repository</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-ink-muted mt-2 shrink-0"></span><span>Secrets strictly masked (<code class="font-mono text-xs text-ink">sk_live_****</code>)</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-ink-muted mt-2 shrink-0"></span><span>Auto-deleted in 24h, or transferred on signup</span></li>
+          </ul>
+        </div>
+        <a href="#guestScanBar" class="vs-btn-secondary px-4 py-2 text-xs self-start mt-2">
+          Run guest scan
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="p-7 sm:p-8 space-y-5 bg-surface-elevated/40 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-ink">Free account</h3>
+            <span class="font-mono text-[11px] text-brand uppercase tracking-wider">Included free</span>
+          </div>
+          <p class="text-sm text-ink-secondary">Full workspace to inspect, remediate, and verify launches.</p>
+          <ul class="space-y-2.5 text-sm text-ink-secondary">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-brand mt-2 shrink-0"></span><span>Projects dashboard with readiness history</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-brand mt-2 shrink-0"></span><span>Domain verification and live URL posture audits</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-brand mt-2 shrink-0"></span><span>ZIP uploads, one-click re-verify, and AI repair chat</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-[1px] bg-brand mt-2 shrink-0"></span><span>Printable launch-readiness PDF report</span></li>
+          </ul>
+        </div>
+        <a href="{% url 'account_signup' %}" class="vs-btn-primary px-4 py-2 text-xs self-start mt-2">
+          Create free account
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiet Final Call to Action -->
+<section class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+    <div class="space-y-2 max-w-xl">
+      <h2 class="font-display font-bold text-[28px] sm:text-[36px] leading-tight tracking-[-0.03em] text-ink">
+        Check your app before launch<span class="text-brand">.</span>
+      </h2>
+      <p class="text-sm text-ink-secondary">Run a guest scan in seconds or sign in to track verification and fixes across projects.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <a href="{% url 'account_signup' %}" class="vs-btn-primary px-5 py-2.5 text-sm">
+        Get started free
+        <i data-lucide="arrow-right" class="w-4 h-4 vs-arrow-shift"></i>
+      </a>
+      <a href="{% url 'account_login' %}" class="vs-btn-secondary px-5 py-2.5 text-sm">
+        Sign in
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Read-Only Example Scan Preview Modal (clearly labeled EXAMPLE, zero fake backend route) -->
+<div id="vs-example-scan-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="vs-example-modal-title">
+  <div id="vs-example-scan-card" class="vs-modal-card w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 space-y-5">
+    <div class="flex items-start justify-between gap-3 border-b border-border-hairline pb-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-brand border border-brand/35 bg-brand-soft px-2 py-0.5 rounded-[4px]">
+          Example output
+        </span>
+        <h2 id="vs-example-modal-title" class="font-display font-bold text-lg text-ink">How a finding appears in VibeShield</h2>
+        <p class="font-mono text-xs text-ink-muted">src/lib/config.ts:24 · branch main (illustrative example)</p>
+      </div>
+      <button type="button" data-vs-close-example aria-label="Close example preview" class="p-1.5 rounded-[6px] border border-border-hairline text-ink-muted hover:text-ink hover:border-border-interactive cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="vs-pill-critical">Critical</span>
+        <span class="font-mono text-xs text-ink-secondary">Secret · CWE-798</span>
+      </div>
+
+      <div class="space-y-1">
+        <h3 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Security insight</h3>
+        <p class="text-sm text-ink leading-relaxed">
+          A live payment key is written directly in a source file. Anyone who can read the repository or built bundle can use it against your account. Move it to a server environment variable and rotate the key.
+        </p>
+      </div>
+
+      <div class="space-y-1.5">
+        <h3 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Example fix prompt</h3>
+        <pre class="rounded-[8px] border border-border-hairline bg-canvas p-3.5 whitespace-pre-wrap font-mono text-xs text-ink leading-relaxed">Review `src/lib/config.ts` line 24 and remove the hardcoded API credential.
+- Replace the literal string with `process.env.STRIPE_SECRET_KEY`.
+- Fail loudly at startup if the variable is missing on the server.
+- Keep all other config values and exports unchanged.</pre>
+      </div>
+
+      <div class="rounded-[8px] border border-border-hairline bg-canvas overflow-x-auto py-2">
+        <div class="vs-inspect-line vs-inspect-line-vuln" data-flagged="true">
+          <span class="text-ink-muted select-none text-right">-</span>
+          <span>  <span class="vs-tok-prop">apiKey</span>: <span class="vs-tok-red">"sk_live_••••••"</span>,</span>
+        </div>
+        <div class="vs-inspect-line vs-inspect-diff-add">
+          <span class="vs-tok-add select-none text-right font-semibold">+</span>
+          <span>  <span class="vs-tok-prop">apiKey</span>: process.env.<span class="vs-tok-add">STRIPE_SECRET_KEY</span>,</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-border-hairline">
+      <button type="button" data-vs-close-example class="vs-btn-secondary px-4 py-2 text-xs">Close</button>
+      <a href="#guestScanBar" data-vs-close-example class="vs-btn-primary px-4 py-2 text-xs">
+        Scan your repository
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
+      </a>
+    </div>
+  </div>
+</div>
 {% endblock %}
