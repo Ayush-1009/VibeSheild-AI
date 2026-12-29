@@ -1,0 +1,4562 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2c278-f97b-71da-879f-9010609f8403",
+  "CreatedAt": "2026-12-29T15:43:57.819123695Z",
+  "ArtifactName": "/bins",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "gitleaks",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "github.com/zricethezav/gitleaks/v8",
+          "Name": "github.com/zricethezav/gitleaks/v8",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/zricethezav/gitleaks/v8",
+            "UID": "40bbd00d7bbc2d42"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "dario.cat/mergo@v1.0.1",
+            "github.com/BobuSumisu/aho-corasick@v1.0.3",
+            "github.com/Masterminds/goutils@v1.1.1",
+            "github.com/Masterminds/semver/v3@v3.3.0",
+            "github.com/Masterminds/sprig/v3@v3.3.0",
+            "github.com/STARRY-S/zip@v0.2.1",
+            "github.com/andybalholm/brotli@v1.1.2-0.20250424173009-453214e765f3",
+            "github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+            "github.com/bodgit/plumbing@v1.3.0",
+            "github.com/bodgit/sevenzip@v1.6.0",
+            "github.com/bodgit/windows@v1.0.1",
+            "github.com/charmbracelet/lipgloss@v0.5.0",
+            "github.com/dsnet/compress@v0.0.2-0.20230904184137-39efe44ab707",
+            "github.com/fatih/semgroup@v1.2.0",
+            "github.com/fsnotify/fsnotify@v1.8.0",
+            "github.com/gitleaks/go-gitdiff@v0.9.1",
+            "github.com/google/uuid@v1.6.0",
+            "github.com/h2non/filetype@v1.1.3",
+            "github.com/hashicorp/errwrap@v1.1.0",
+            "github.com/hashicorp/go-multierror@v1.1.1",
+            "github.com/hashicorp/go-version@v1.7.0",
+            "github.com/hashicorp/golang-lru/v2@v2.0.7",
+            "github.com/hashicorp/hcl@v1.0.0",
+            "github.com/huandu/xstrings@v1.5.0",
+            "github.com/klauspost/compress@v1.21.0",
+            "github.com/klauspost/pgzip@v1.2.6",
+            "github.com/lucasb-eyer/go-colorful@v1.2.0",
+            "github.com/magiconair/properties@v1.8.9",
+            "github.com/mattn/go-colorable@v0.1.14",
+            "github.com/mattn/go-isatty@v0.0.20",
+            "github.com/mattn/go-runewidth@v0.0.14",
+            "github.com/mholt/archives@v0.1.2",
+            "github.com/minio/minlz@v1.0.0",
+            "github.com/mitchellh/copystructure@v1.2.0",
+            "github.com/mitchellh/mapstructure@v1.5.0",
+            "github.com/mitchellh/reflectwalk@v1.0.2",
+            "github.com/muesli/reflow@v0.2.1-0.20210115123740-9e1d0d53df68",
+            "github.com/muesli/termenv@v0.15.1",
+            "github.com/nwaples/rardecode/v2@v2.4.7",
+            "github.com/pelletier/go-toml/v2@v2.2.3",
+            "github.com/pierrec/lz4/v4@v4.1.21",
+            "github.com/rivo/uniseg@v0.2.0",
+            "github.com/rs/zerolog@v1.33.0",
+            "github.com/sagikazarmark/slog-shim@v0.1.0",
+            "github.com/shopspring/decimal@v1.4.0",
+            "github.com/sorairolake/lzip-go@v0.3.5",
+            "github.com/spf13/afero@v1.12.0",
+            "github.com/spf13/cast@v1.7.1",
+            "github.com/spf13/cobra@v1.9.1",
+            "github.com/spf13/pflag@v1.0.6",
+            "github.com/spf13/viper@v1.19.0",
+            "github.com/subosito/gotenv@v1.6.0",
+            "github.com/therootcompany/xz@v1.0.1",
+            "github.com/ulikunitz/xz@v0.5.18",
+            "go4.org@v0.0.0-20230225012048-214862532bf5",
+            "golang.org/x/crypto@v0.62.0",
+            "golang.org/x/exp@v0.0.0-20250218142911-aa4b98e5adaa",
+            "golang.org/x/sync@v0.25.0",
+            "golang.org/x/sys@v0.51.0",
+            "golang.org/x/text@v0.45.0",
+            "gopkg.in/ini.v1@v1.67.0",
+            "gopkg.in/yaml.v3@v3.0.1",
+            "stdlib@v1.27.5"
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.5",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.5",
+            "UID": "6086eef0bd9ddd3b"
+          },
+          "Version": "v1.27.5",
+          "Relationship": "direct",
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "dario.cat/mergo@v1.0.1",
+          "Name": "dario.cat/mergo",
+          "Identifier": {
+            "PURL": "pkg:golang/dario.cat/mergo@v1.0.1",
+            "UID": "b1d1f956acf786cc"
+          },
+          "Version": "v1.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:45ae3e6dff37876ced3c841834ff7d47a9be63b29f9c04437c80fe6bebcb978b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/BobuSumisu/aho-corasick@v1.0.3",
+          "Name": "github.com/BobuSumisu/aho-corasick",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/bobusumisu/aho-corasick@v1.0.3",
+            "UID": "56cbca74d0cb61b2"
+          },
+          "Version": "v1.0.3",
+          "Digests": [
+            {
+              "Digest": "sha256:bae7fe247c14f421cfd95c7ec00cba8dc92c253861252f5e851f1afb89cf13d8",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/Masterminds/goutils@v1.1.1",
+          "Name": "github.com/Masterminds/goutils",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/masterminds/goutils@v1.1.1",
+            "UID": "74f23e1708fd6fe8"
+          },
+          "Version": "v1.1.1",
+          "Digests": [
+            {
+              "Digest": "sha256:e6752b8a2dc53132f976253cd2e9c456f35ebf0d671f8f995780d22d524b4982",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/Masterminds/semver/v3@v3.3.0",
+          "Name": "github.com/Masterminds/semver/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/masterminds/semver/v3@v3.3.0",
+            "UID": "bb04e4cc0a775a47"
+          },
+          "Version": "v3.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:07c2c679a8af51eef56b9aa8c7520233f24b97436a6525b9087c8bfa19af612d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/Masterminds/sprig/v3@v3.3.0",
+          "Name": "github.com/Masterminds/sprig/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/masterminds/sprig/v3@v3.3.0",
+            "UID": "4ace992571e3ea00"
+          },
+          "Version": "v3.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:99087462b8355cfa3abe361782d7f93ad8a334028944d71374e38665eded3e1b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/STARRY-S/zip@v0.2.1",
+          "Name": "github.com/STARRY-S/zip",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/starry-s/zip@v0.2.1",
+            "UID": "9a5d1685296d441a"
+          },
+          "Version": "v0.2.1",
+          "Digests": [
+            {
+              "Digest": "sha256:a5605de2db921a6df0b69a2a459676100c0e99c1cae9715fedb53da9c257c858",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/andybalholm/brotli@v1.1.2-0.20250424173009-453214e765f3",
+          "Name": "github.com/andybalholm/brotli",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/andybalholm/brotli@v1.1.2-0.20250424173009-453214e765f3",
+            "UID": "3efd4fceb1c227f1"
+          },
+          "Version": "v1.1.2-0.20250424173009-453214e765f3",
+          "Digests": [
+            {
+              "Digest": "sha256:f0f986a4311997dc83a5c744afa39d7f6ddf782c4adcb35434cc635e0e35a594",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+          "Name": "github.com/aymanbagabas/go-osc52/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+            "UID": "91f93ba6d60ecca1"
+          },
+          "Version": "v2.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:1f0a511db14c7192c456be360f8a7b5c1aa3caec501f948c884ac34f85a42769",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/bodgit/plumbing@v1.3.0",
+          "Name": "github.com/bodgit/plumbing",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/bodgit/plumbing@v1.3.0",
+            "UID": "27a2cd6e0754d339"
+          },
+          "Version": "v1.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:a5ff48b73d49390827eef10e13bbfb9e511f072918aaf5188a80bad53c160855",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/bodgit/sevenzip@v1.6.0",
+          "Name": "github.com/bodgit/sevenzip",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/bodgit/sevenzip@v1.6.0",
+            "UID": "6e4111f97228e268"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6b84745aeebf3f5a35a4fff7555fbe68439cc9e07178eff113663d3524ebafa0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/bodgit/windows@v1.0.1",
+          "Name": "github.com/bodgit/windows",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/bodgit/windows@v1.0.1",
+            "UID": "f61d6f065f71b0aa"
+          },
+          "Version": "v1.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:b45ecae8a3a5b8f6328176b7676e7de33c6591b28f00ebeaafdedeb6b18d233e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/lipgloss@v0.5.0",
+          "Name": "github.com/charmbracelet/lipgloss",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/lipgloss@v0.5.0",
+            "UID": "88796ac35d97d325"
+          },
+          "Version": "v0.5.0",
+          "Digests": [
+            {
+              "Digest": "sha256:96e9501ee55ea1d4a00decfedeb1a2bb194f5574a786d878e360c04d1dbff2df",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/dsnet/compress@v0.0.2-0.20230904184137-39efe44ab707",
+          "Name": "github.com/dsnet/compress",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/dsnet/compress@v0.0.2-0.20230904184137-39efe44ab707",
+            "UID": "464e790959f3706d"
+          },
+          "Version": "v0.0.2-0.20230904184137-39efe44ab707",
+          "Digests": [
+            {
+              "Digest": "sha256:dad57beb2e90f4107e34405ab27aafb3b7b8f5a101148f1e8c2f3d3d29d61fee",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/fatih/semgroup@v1.2.0",
+          "Name": "github.com/fatih/semgroup",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/fatih/semgroup@v1.2.0",
+            "UID": "9e70f1aa4568181b"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:87f38b5f010cfb734dc807591293221f53b37e9954d3d8b6a973d54e1199bf28",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/fsnotify/fsnotify@v1.8.0",
+          "Name": "github.com/fsnotify/fsnotify",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/fsnotify/fsnotify@v1.8.0",
+            "UID": "21313b51ce4752d1"
+          },
+          "Version": "v1.8.0",
+          "Digests": [
+            {
+              "Digest": "sha256:740c2be900530592241bcae841a2631a87f4a69d04785fad355ed804fdc5ffc3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/gitleaks/go-gitdiff@v0.9.1",
+          "Name": "github.com/gitleaks/go-gitdiff",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/gitleaks/go-gitdiff@v0.9.1",
+            "UID": "245bb6c732c2135"
+          },
+          "Version": "v0.9.1",
+          "Digests": [
+            {
+              "Digest": "sha256:9e2eb3ebfde2f4e0d3ebce4e2c24dffacfc4465594356405e31d69be83480b0d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/google/uuid@v1.6.0",
+          "Name": "github.com/google/uuid",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/uuid@v1.6.0",
+            "UID": "de6e4cafb57bbcd"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:348bda24330eb231c0f27d630212d2833ac0cf2d4782bfa136b6f9edefbde05d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/h2non/filetype@v1.1.3",
+          "Name": "github.com/h2non/filetype",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/h2non/filetype@v1.1.3",
+            "UID": "21f20ca940cf124"
+          },
+          "Version": "v1.1.3",
+          "Digests": [
+            {
+              "Digest": "sha256:14a931f506c3ec747fce32b521ae57881b2af7374b8b929fdf31b21530059068",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/hashicorp/errwrap@v1.1.0",
+          "Name": "github.com/hashicorp/errwrap",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hashicorp/errwrap@v1.1.0",
+            "UID": "b899a8ffa91bbb21"
+          },
+          "Version": "v1.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:3b1ace7a1ef91145cc63c4c18da8367f35c6678d0b07a20ac38e587865036362",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/hashicorp/go-multierror@v1.1.1",
+          "Name": "github.com/hashicorp/go-multierror",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hashicorp/go-multierror@v1.1.1",
+            "UID": "b994d2227dd42677"
+          },
+          "Version": "v1.1.1",
+          "Digests": [
+            {
+              "Digest": "sha256:1f90e412d7fa097745a74374126e540b04295cc5a47bc200d3e943e3c6b0318a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/hashicorp/go-version@v1.7.0",
+          "Name": "github.com/hashicorp/go-version",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hashicorp/go-version@v1.7.0",
+            "UID": "1461e3cc16714447"
+          },
+          "Version": "v1.7.0",
+          "Digests": [
+            {
+              "Digest": "sha256:e6da86cb6ecd68e4c1f3224a51910b945012fcb4ca264ae638dc1029e4597e36",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/hashicorp/golang-lru/v2@v2.0.7",
+          "Name": "github.com/hashicorp/golang-lru/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hashicorp/golang-lru/v2@v2.0.7",
+            "UID": "1895631c1074ae64"
+          },
+          "Version": "v2.0.7",
+          "Digests": [
+            {
+              "Digest": "sha256:6be6ec439aef18b8f31eec30ead571a333d91558215da1cec05b3896e2d42b69",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/hashicorp/hcl@v1.0.0",
+          "Name": "github.com/hashicorp/hcl",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hashicorp/hcl@v1.0.0",
+            "UID": "5f05d68fb7feaaa8"
+          },
+          "Version": "v1.0.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d009e5ce3a62e2f11ab1378d167da62c98134b0b74fbab1fb224c6f2a7161b1e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/huandu/xstrings@v1.5.0",
+          "Name": "github.com/huandu/xstrings",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/huandu/xstrings@v1.5.0",
+            "UID": "62a16c5e185dc129"
+          },
+          "Version": "v1.5.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d9a837205abd64300dbed853c138aa49264b8c373e05e76f1cf029e6d272d932",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/klauspost/compress@v1.21.0",
+          "Name": "github.com/klauspost/compress",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/klauspost/compress@v1.21.0",
+            "UID": "4c2df3a7fb56403f"
+          },
+          "Version": "v1.21.0",
+          "Digests": [
+            {
+              "Digest": "sha256:b0693a8f620e55fb72b5fcca4211c5942aa4dbd92736c9f94b8b69e24d2f346c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/klauspost/pgzip@v1.2.6",
+          "Name": "github.com/klauspost/pgzip",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/klauspost/pgzip@v1.2.6",
+            "UID": "75ded5a1d9009241"
+          },
+          "Version": "v1.2.6",
+          "Digests": [
+            {
+              "Digest": "sha256:f115de2f972b8c45059d1dbf4a7e8624d5ad490dc393ca6ae022f78ef743ca35",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/lucasb-eyer/go-colorful@v1.2.0",
+          "Name": "github.com/lucasb-eyer/go-colorful",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.2.0",
+            "UID": "512a64729fbb537d"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d679e918eae1c9966e3727eed508ca89420243be3edc534237af408fa2bb9e46",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/magiconair/properties@v1.8.9",
+          "Name": "github.com/magiconair/properties",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/magiconair/properties@v1.8.9",
+            "UID": "6753c4e8b6af0fb2"
+          },
+          "Version": "v1.8.9",
+          "Digests": [
+            {
+              "Digest": "sha256:9d67026cbab5376bff72936ccb95af437ec56fe60495fab6d1627f6bc464a503",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-colorable@v0.1.14",
+          "Name": "github.com/mattn/go-colorable",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-colorable@v0.1.14",
+            "UID": "674ac407c9a97fcd"
+          },
+          "Version": "v0.1.14",
+          "Digests": [
+            {
+              "Digest": "sha256:f40f4b1d2a85ffb7725555fa83453d7309bda46de43fd812cdcb883c73ec6881",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-isatty@v0.0.20",
+          "Name": "github.com/mattn/go-isatty",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+            "UID": "2bf3f1a1d8d4cc1a"
+          },
+          "Version": "v0.0.20",
+          "Digests": [
+            {
+              "Digest": "sha256:c5f0f4883b842a70e4974deae258a607ebc7f86c4b12d2ff8dbe315494965846",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-runewidth@v0.0.14",
+          "Name": "github.com/mattn/go-runewidth",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-runewidth@v0.0.14",
+            "UID": "ec441e5937f36776"
+          },
+          "Version": "v0.0.14",
+          "Digests": [
+            {
+              "Digest": "sha256:fb19db65211e0db388839fe613a245d30ea7f5db91d65dff5a66e29d657052e5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mholt/archives@v0.1.2",
+          "Name": "github.com/mholt/archives",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mholt/archives@v0.1.2",
+            "UID": "d4c740580d53f0b4"
+          },
+          "Version": "v0.1.2",
+          "Digests": [
+            {
+              "Digest": "sha256:50149ee4d7d8287235b32f92e5d26c12c1bd8ec28a93c3490381c20bec532380",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/minio/minlz@v1.0.0",
+          "Name": "github.com/minio/minlz",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/minio/minlz@v1.0.0",
+            "UID": "8edbab7bceabcf71"
+          },
+          "Version": "v1.0.0",
+          "Digests": [
+            {
+              "Digest": "sha256:2a3eda259d7ffcb9533f50ccf099bb94d2afbc94b69bbe20cb25d79f7fae2564",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mitchellh/copystructure@v1.2.0",
+          "Name": "github.com/mitchellh/copystructure",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mitchellh/copystructure@v1.2.0",
+            "UID": "f1401ad13a382e59"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:be92974cde1ec1c8b4dd596383fabd42f086503b6d04e18121ad795af789246c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mitchellh/mapstructure@v1.5.0",
+          "Name": "github.com/mitchellh/mapstructure",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mitchellh/mapstructure@v1.5.0",
+            "UID": "b72e19997c4d1c4b"
+          },
+          "Version": "v1.5.0",
+          "Digests": [
+            {
+              "Digest": "sha256:8de32c648604ff4f6c58b6b3e373cbec6cba46e3230f6789572b9a73967685d6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mitchellh/reflectwalk@v1.0.2",
+          "Name": "github.com/mitchellh/reflectwalk",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mitchellh/reflectwalk@v1.0.2",
+            "UID": "96f2bd5727694a81"
+          },
+          "Version": "v1.0.2",
+          "Digests": [
+            {
+              "Digest": "sha256:1b62f358a8b9db83d681dde62c757c63993bb3a5d4bd3d0679feb3c5221e5da4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/muesli/reflow@v0.2.1-0.20210115123740-9e1d0d53df68",
+          "Name": "github.com/muesli/reflow",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/muesli/reflow@v0.2.1-0.20210115123740-9e1d0d53df68",
+            "UID": "8e8ec4ca1f3ec9d8"
+          },
+          "Version": "v0.2.1-0.20210115123740-9e1d0d53df68",
+          "Digests": [
+            {
+              "Digest": "sha256:cb5a7fc9c6af5a3193f459e64a375b59494b1af731ad8d11c3701396daf13a19",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/muesli/termenv@v0.15.1",
+          "Name": "github.com/muesli/termenv",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/muesli/termenv@v0.15.1",
+            "UID": "ac92f6337546a3e3"
+          },
+          "Version": "v0.15.1",
+          "Digests": [
+            {
+              "Digest": "sha256:533b936fffa186506e810cf6f2ba737b2e19b8a719d3731e2aca06ec8259231b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/nwaples/rardecode/v2@v2.4.7",
+          "Name": "github.com/nwaples/rardecode/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/nwaples/rardecode/v2@v2.4.7",
+            "UID": "32bc3c1a06b29ce4"
+          },
+          "Version": "v2.4.7",
+          "Digests": [
+            {
+              "Digest": "sha256:adf0a36e24c7123992bb9fb11a90dfc043b241c06d14b056f62e3cd574e0a83f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pelletier/go-toml/v2@v2.2.3",
+          "Name": "github.com/pelletier/go-toml/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.3",
+            "UID": "c6ecb8e7c11a8e5b"
+          },
+          "Version": "v2.2.3",
+          "Digests": [
+            {
+              "Digest": "sha256:626787c8b63c98559b764356c29afea882f66c4a93d28f79592764347bcbd763",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pierrec/lz4/v4@v4.1.21",
+          "Name": "github.com/pierrec/lz4/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pierrec/lz4/v4@v4.1.21",
+            "UID": "7a6c8289b52194f9"
+          },
+          "Version": "v4.1.21",
+          "Digests": [
+            {
+              "Digest": "sha256:c8e54c2dbeaa4880cfebba65ff917b45ea5e298bbf5664f2117bee308e5df664",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/rivo/uniseg@v0.2.0",
+          "Name": "github.com/rivo/uniseg",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/rivo/uniseg@v0.2.0",
+            "UID": "e0d742c19377b03"
+          },
+          "Version": "v0.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:4b5a43f7079906e25d166a303706e98bb049f1335fb725089a3ff45908bbda36",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/rs/zerolog@v1.33.0",
+          "Name": "github.com/rs/zerolog",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/rs/zerolog@v1.33.0",
+            "UID": "e45ee8078c8fe5f9"
+          },
+          "Version": "v1.33.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d5c53629992f3f13727e0126847033ff503d073fa596c758ce4956173829d2bf",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sagikazarmark/slog-shim@v0.1.0",
+          "Name": "github.com/sagikazarmark/slog-shim",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sagikazarmark/slog-shim@v0.1.0",
+            "UID": "121fcbefa1a77ea2"
+          },
+          "Version": "v0.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:7620c19d434af4dff7e783e0af1332c179c0c04af541970eafa82da3eba08d81",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/shopspring/decimal@v1.4.0",
+          "Name": "github.com/shopspring/decimal",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+            "UID": "b5f668ce3284cf68"
+          },
+          "Version": "v1.4.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6f1977ed1c170649664e2d02efd25f5c21010f572aa87b746db801006169f359",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sorairolake/lzip-go@v0.3.5",
+          "Name": "github.com/sorairolake/lzip-go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sorairolake/lzip-go@v0.3.5",
+            "UID": "27cef1db500dee95"
+          },
+          "Version": "v0.3.5",
+          "Digests": [
+            {
+              "Digest": "sha256:9ace57ae2f68d490485af385028ad8b5436293a1c8dc78014e42128aabb40b08",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spf13/afero@v1.12.0",
+          "Name": "github.com/spf13/afero",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spf13/afero@v1.12.0",
+            "UID": "8f8b0f58f8e8fc2f"
+          },
+          "Version": "v1.12.0",
+          "Digests": [
+            {
+              "Digest": "sha256:51c38fc910587339859facafa61c649fd644398eb9729c0629be662f7ea6aeab",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spf13/cast@v1.7.1",
+          "Name": "github.com/spf13/cast",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spf13/cast@v1.7.1",
+            "UID": "24c315e1e271178c"
+          },
+          "Version": "v1.7.1",
+          "Digests": [
+            {
+              "Digest": "sha256:72e3446a005010758dd459db1848c25cbdaccd8117a9f24f6cfd8735469c6bd6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spf13/cobra@v1.9.1",
+          "Name": "github.com/spf13/cobra",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spf13/cobra@v1.9.1",
+            "UID": "3b6f18faff2a7f3c"
+          },
+          "Version": "v1.9.1",
+          "Digests": [
+            {
+              "Digest": "sha256:09749a820ad775b1caf4217ef32c23f0099fecf05198f08e26e807f79e0d9e5a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spf13/pflag@v1.0.6",
+          "Name": "github.com/spf13/pflag",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spf13/pflag@v1.0.6",
+            "UID": "f063075d0f1325cf"
+          },
+          "Version": "v1.0.6",
+          "Digests": [
+            {
+              "Digest": "sha256:8c5cc718b18095bdebbb12c1f0c85b23a03cf80417ff6796e2a7b23595cda76a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spf13/viper@v1.19.0",
+          "Name": "github.com/spf13/viper",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spf13/viper@v1.19.0",
+            "UID": "755ab08d5e11045d"
+          },
+          "Version": "v1.19.0",
+          "Digests": [
+            {
+              "Digest": "sha256:456ab94848edf28db94913b2377cf63ab0c1f65ed13ddde5c13594f0470475c2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/subosito/gotenv@v1.6.0",
+          "Name": "github.com/subosito/gotenv",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/subosito/gotenv@v1.6.0",
+            "UID": "32f9c92f1391be37"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:f4d9530dcd454ece2abb40c3abb004b533cdc3a4959bbb8132c50252300121ff",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/therootcompany/xz@v1.0.1",
+          "Name": "github.com/therootcompany/xz",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/therootcompany/xz@v1.0.1",
+            "UID": "7a729a38227555ba"
+          },
+          "Version": "v1.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:0a63adb27d426ed9b2622bac6df9a19a4a400044e3d300481fa90261a5fec73c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/ulikunitz/xz@v0.5.18",
+          "Name": "github.com/ulikunitz/xz",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/ulikunitz/xz@v0.5.18",
+            "UID": "3d16e714d29e3c6c"
+          },
+          "Version": "v0.5.18",
+          "Digests": [
+            {
+              "Digest": "sha256:37986b48bf2d7b3cd1924269c45b6b3eecb21c8d7cad10ed8cdfe56c386e293d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go4.org@v0.0.0-20230225012048-214862532bf5",
+          "Name": "go4.org",
+          "Identifier": {
+            "PURL": "pkg:golang/go4.org@v0.0.0-20230225012048-214862532bf5",
+            "UID": "647b32762622fa2"
+          },
+          "Version": "v0.0.0-20230225012048-214862532bf5",
+          "Digests": [
+            {
+              "Digest": "sha256:9e27da5037a1fab3da04230f3101d99af25ff907692c59ee40fc31f8bc559ad7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.62.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.62.0",
+            "UID": "a78139a224d214d1"
+          },
+          "Version": "v0.62.0",
+          "Digests": [
+            {
+              "Digest": "sha256:7e77c119e0d333b00b798a28f3c55b024b2829f5ac70e6c23a252f22601bc19a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/exp@v0.0.0-20250218142911-aa4b98e5adaa",
+          "Name": "golang.org/x/exp",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/exp@v0.0.0-20250218142911-aa4b98e5adaa",
+            "UID": "26b6fd799e9d5a22"
+          },
+          "Version": "v0.0.0-20250218142911-aa4b98e5adaa",
+          "Digests": [
+            {
+              "Digest": "sha256:b7641c53a579e7a6c58d882ee0be82fba56b08fc8967e7b246c00150fb359b3e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sync@v0.25.0",
+          "Name": "golang.org/x/sync",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sync@v0.25.0",
+            "UID": "8888bddf5c736053"
+          },
+          "Version": "v0.25.0",
+          "Digests": [
+            {
+              "Digest": "sha256:7499e27ebd27315f3f4819c1bdda387921869eb7373b8145c7a22abed2dc991b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sys@v0.51.0",
+          "Name": "golang.org/x/sys",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sys@v0.51.0",
+            "UID": "e65992b58d1e2d15"
+          },
+          "Version": "v0.51.0",
+          "Digests": [
+            {
+              "Digest": "sha256:1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/text@v0.45.0",
+          "Name": "golang.org/x/text",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/text@v0.45.0",
+            "UID": "2125ce192068d923"
+          },
+          "Version": "v0.45.0",
+          "Digests": [
+            {
+              "Digest": "sha256:72577b6d5065465e74cb73f4c64f2c247c30246ad5f70d4d976741255f521efb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "gopkg.in/ini.v1@v1.67.0",
+          "Name": "gopkg.in/ini.v1",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/ini.v1@v1.67.0",
+            "UID": "1b67cf934885ebb9"
+          },
+          "Version": "v1.67.0",
+          "Digests": [
+            {
+              "Digest": "sha256:0e09f1fbafa77c4f887f38d410848d7b274f261f405cd36c59b18ff4acc2b0e0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "gopkg.in/yaml.v3@v3.0.1",
+          "Name": "gopkg.in/yaml.v3",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+            "UID": "2e1da1efcfcfc60e"
+          },
+          "Version": "v3.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    },
+    {
+      "Target": "osv-scanner",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "github.com/google/osv-scanner/v2",
+          "Name": "github.com/google/osv-scanner/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/osv-scanner/v2",
+            "UID": "3d8a6c0bf75a68cc"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "bitbucket.org/creachadair/stringset@v0.0.14",
+            "charm.land/glamour/v2@v2.1.0",
+            "charm.land/lipgloss/v2@v2.1.1",
+            "cloud.google.com/go/compute/metadata@v0.10.0",
+            "dario.cat/mergo@v1.0.2",
+            "deps.dev/api/v3@v3.0.0-20261124225914-319c5d33029f",
+            "deps.dev/api/v3alpha@v0.0.0-20261124225914-319c5d33029f",
+            "deps.dev/util/maven@v0.0.0-20261124225914-319c5d33029f",
+            "deps.dev/util/pypi@v0.0.0-20261124225914-319c5d33029f",
+            "deps.dev/util/resolve@v0.0.0-20261124225914-319c5d33029f",
+            "deps.dev/util/semver@v0.0.0-20261124225914-319c5d33029f",
+            "filippo.io/edwards25519@v1.1.1",
+            "github.com/BurntSushi/toml@v1.6.0",
+            "github.com/CycloneDX/cyclonedx-go@v0.12.0",
+            "github.com/GehirnInc/crypt@v0.0.0-20230320061759-8cc1b52080c5",
+            "github.com/ProtonMail/go-crypto@v1.4.1",
+            "github.com/Velocidex/json@v0.0.0-20220224052537-92f3c0326e5a",
+            "github.com/Velocidex/ordereddict@v0.0.0-20250821063524-02dc06e46238",
+            "github.com/Velocidex/yaml/v2@v2.2.8",
+            "github.com/aead/serpent@v0.0.0-20160714141033-fba169763ea6",
+            "github.com/agext/levenshtein@v1.2.3",
+            "github.com/alecthomas/chroma/v2@v2.19.0",
+            "github.com/anchore/go-lzo@v0.1.0",
+            "github.com/anchore/go-struct-converter@v0.1.0",
+            "github.com/atotto/clipboard@v0.1.4",
+            "github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+            "github.com/aymerick/douceur@v0.2.0",
+            "github.com/ayoubfaouzi/pkcs7@v0.2.3",
+            "github.com/bazel-contrib/buildtools/v10@v10.2.0",
+            "github.com/bits-and-blooms/bitset@v1.24.6",
+            "github.com/canonical/chisel-manifest@v1.2.0",
+            "github.com/cespare/xxhash/v2@v2.3.0",
+            "github.com/charmbracelet/bubbles@v1.0.0",
+            "github.com/charmbracelet/bubbletea@v1.3.10",
+            "github.com/charmbracelet/colorprofile@v0.4.3",
+            "github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+            "github.com/charmbracelet/ultraviolet@v0.0.0-20260811164956-006e29f97886",
+            "github.com/charmbracelet/x/ansi@v0.11.10",
+            "github.com/charmbracelet/x/cellbuf@v0.0.15",
+            "github.com/charmbracelet/x/exp/slice@v0.0.0-20260803091719-3755ebad01b1",
+            "github.com/charmbracelet/x/term@v0.2.2",
+            "github.com/charmbracelet/x/termios@v0.1.1",
+            "github.com/charmbracelet/x/windows@v0.2.2",
+            "github.com/clipperhouse/displaywidth@v0.11.0",
+            "github.com/clipperhouse/uax29/v2@v2.7.0",
+            "github.com/cloudflare/circl@v1.6.4",
+            "github.com/compose-spec/compose-go/v2@v2.16.1",
+            "github.com/containerd/errdefs/pkg@v0.3.0",
+            "github.com/containerd/errdefs@v1.0.0",
+            "github.com/containerd/typeurl/v2@v2.3.0",
+            "github.com/cyphar/filepath-securejoin@v0.7.0",
+            "github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc",
+            "github.com/deitch/magic@v0.0.0-20240306090643-c67ab88f10cb",
+            "github.com/diskfs/go-diskfs@v1.9.4",
+            "github.com/distribution/reference@v0.6.0",
+            "github.com/djherbis/times@v1.6.0",
+            "github.com/dlclark/regexp2@v1.12.0",
+            "github.com/docker/cli@v29.7.2+incompatible",
+            "github.com/docker/docker-credential-helpers@v0.9.8",
+            "github.com/docker/go-connections@v0.8.2",
+            "github.com/docker/go-units@v0.5.0",
+            "github.com/dsoprea/go-exfat@v0.0.0-20190906070738-5e932fbdb589",
+            "github.com/dsoprea/go-logging@v0.0.0-20200710184922-b02d349568dd",
+            "github.com/dustin/go-humanize@v1.0.1",
+            "github.com/edsrzf/mmap-go@v1.2.0",
+            "github.com/elliotwutingfeng/asciiset@v0.0.0-20260801111138-45c5fff54b41",
+            "github.com/emirpasic/gods@v1.18.1",
+            "github.com/erikvarga/go-rpmdb@v0.0.0-20261001143808-1a11b79cbdd3",
+            "github.com/felixge/httpsnoop@v1.1.0",
+            "github.com/go-errors/errors@v1.5.1",
+            "github.com/go-git/gcfg@v1.5.1-0.20230307220236-3a3c6141e376",
+            "github.com/go-git/go-billy/v5@v5.9.2",
+            "github.com/go-git/go-git/v5@v5.19.4",
+            "github.com/go-logr/logr@v1.4.4",
+            "github.com/go-logr/stdr@v1.2.2",
+            "github.com/go-restruct/restruct@v1.2.0-alpha",
+            "github.com/go-sql-driver/mysql@v1.9.3",
+            "github.com/go-viper/mapstructure/v2@v2.5.0",
+            "github.com/gobwas/glob@v1.1.0",
+            "github.com/golang-sql/civil@v0.0.0-20220223132316-b832511892a9",
+            "github.com/golang-sql/sqlexp@v0.1.0",
+            "github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8",
+            "github.com/google/go-containerregistry@v0.21.8",
+            "github.com/google/jsonschema-go@v0.4.3",
+            "github.com/google/osv-scalibr@v0.5.5-0.20261222031317-49ec7913b240",
+            "github.com/google/uuid@v1.6.0",
+            "github.com/gorilla/css@v1.0.1",
+            "github.com/ianlancetaylor/demangle@v0.0.0-20261130012334-e0087895d102",
+            "github.com/icholy/digest@v1.2.0",
+            "github.com/jbenet/go-context@v0.0.0-20150711004518-d14ea06fba99",
+            "github.com/jedib0t/go-pretty/v6@v6.9.6",
+            "github.com/kevinburke/ssh_config@v1.6.0",
+            "github.com/klauspost/compress@v1.20.2",
+            "github.com/lib/pq@v1.11.2",
+            "github.com/lucasb-eyer/go-colorful@v1.4.1",
+            "github.com/lunixbochs/struc@v0.0.0-20241101090106-8d528fa2c543",
+            "github.com/masahiro331/go-ext4-filesystem@v0.0.0-20260423010602-fe51f5b5e52b",
+            "github.com/mattn/go-isatty@v0.0.24",
+            "github.com/mattn/go-runewidth@v0.0.27",
+            "github.com/mattn/go-shellwords@v1.0.14",
+            "github.com/michaelkedar/xml@v0.0.0-20250626233154-4ec9e090d1cd",
+            "github.com/microcosm-cc/bluemonday@v1.0.27",
+            "github.com/micromdm/plist@v0.3.0",
+            "github.com/microsoft/go-mssqldb@v1.9.6",
+            "github.com/moby/buildkit@v0.33.1",
+            "github.com/moby/docker-image-spec@v1.3.1",
+            "github.com/moby/moby/api@v1.56.1",
+            "github.com/moby/moby/client@v0.6.2",
+            "github.com/modelcontextprotocol/go-sdk@v1.9.1",
+            "github.com/muesli/ansi@v0.0.0-20230316100256-276c6243b2f6",
+            "github.com/muesli/cancelreader@v0.2.2",
+            "github.com/muesli/reflow@v0.3.0",
+            "github.com/muesli/termenv@v0.16.0",
+            "github.com/opencontainers/go-digest@v1.0.0",
+            "github.com/opencontainers/image-spec@v1.1.1",
+            "github.com/ossf/osv-schema/bindings/go@v0.0.0-20261204043741-55b2125a1ad8",
+            "github.com/owenrumney/go-sarif/v3@v3.3.2",
+            "github.com/package-url/packageurl-go@v0.1.7",
+            "github.com/pandatix/go-cvss@v0.6.4",
+            "github.com/pierrec/lz4/v4@v4.1.30",
+            "github.com/pjbgf/sha1cd@v0.8.0",
+            "github.com/pkg/errors@v0.9.1",
+            "github.com/pkg/xattr@v0.4.12",
+            "github.com/planetscale/vtprotobuf@v0.6.1-0.20240319094008-0393e58bdf10",
+            "github.com/rabbitmq/amqp091-go@v1.17.0",
+            "github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+            "github.com/rivo/uniseg@v0.4.7",
+            "github.com/rust-secure-code/go-rustaudit@v0.0.0-20250226111315-e20ec32e963c",
+            "github.com/saferwall/pe@v1.6.5",
+            "github.com/sahilm/fuzzy@v0.1.3",
+            "github.com/santhosh-tekuri/jsonschema/v6@v6.0.2",
+            "github.com/segmentio/asm@v1.2.1",
+            "github.com/segmentio/encoding@v0.5.4",
+            "github.com/sergi/go-diff@v1.4.0",
+            "github.com/shirou/gopsutil/v4@v4.26.11",
+            "github.com/shopspring/decimal@v1.4.0",
+            "github.com/sirupsen/logrus@v1.10.2",
+            "github.com/skeema/knownhosts@v1.3.2",
+            "github.com/spdx/gordf@v0.0.0-20250128162952-000978ccd6fb",
+            "github.com/spdx/tools-golang@v0.5.7",
+            "github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+            "github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+            "github.com/tidwall/gjson@v1.21.3",
+            "github.com/tidwall/jsonc@v0.3.3",
+            "github.com/tidwall/match@v1.2.0",
+            "github.com/tidwall/pretty@v1.3.1",
+            "github.com/tidwall/sjson@v1.2.12",
+            "github.com/tink-crypto/tink-go/v2@v2.9.0",
+            "github.com/tklauser/go-sysconf@v0.4.0",
+            "github.com/tklauser/numcpus@v0.12.0",
+            "github.com/tonistiigi/go-csvvalue@v0.0.0-20240814133006-030d3b2625d0",
+            "github.com/ulikunitz/xz@v0.5.16",
+            "github.com/urfave/cli/v3@v3.15.1",
+            "github.com/xanzy/ssh-agent@v0.3.3",
+            "github.com/xeipuuv/gojsonpointer@v0.0.0-20190905194746-02993c407bfb",
+            "github.com/xeipuuv/gojsonreference@v0.0.0-20180127040603-bd5ef7bd5415",
+            "github.com/xeipuuv/gojsonschema@v1.2.0",
+            "github.com/xhit/go-str2duration/v2@v2.1.0",
+            "github.com/xo/terminfo@v0.0.0-20220910002029-abceb7e1c41e",
+            "github.com/yosida95/uritemplate/v3@v3.0.2",
+            "github.com/yuin/goldmark-emoji@v1.0.6",
+            "github.com/yuin/goldmark@v1.8.5",
+            "go.etcd.io/bbolt@v1.5.0",
+            "go.opentelemetry.io/auto/sdk@v1.2.1",
+            "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+            "go.opentelemetry.io/otel/log@v1.47.0",
+            "go.opentelemetry.io/otel/metric@v1.47.0",
+            "go.opentelemetry.io/otel/trace@v1.47.0",
+            "go.opentelemetry.io/otel@v1.47.0",
+            "go.uber.org/multierr@v1.11.0",
+            "go.uber.org/zap@v1.28.0",
+            "go.yaml.in/yaml/v2@v2.4.4",
+            "go.yaml.in/yaml/v4@v4.0.0",
+            "golang.org/x/crypto@v0.60.0",
+            "golang.org/x/image@v0.45.0",
+            "golang.org/x/mod@v0.42.0",
+            "golang.org/x/net@v0.64.0",
+            "golang.org/x/oauth2@v0.37.0",
+            "golang.org/x/sync@v0.25.0",
+            "golang.org/x/sys@v0.51.0",
+            "golang.org/x/telemetry@v0.0.0-20261009151841-97e8ea77aa2a",
+            "golang.org/x/term@v0.49.0",
+            "golang.org/x/text@v0.44.0",
+            "golang.org/x/time@v0.15.0",
+            "golang.org/x/tools@v0.52.0",
+            "golang.org/x/vuln@v1.6.0",
+            "golang.org/x/xerrors@v0.0.0-20240903120638-7835f813f4da",
+            "google.golang.org/genproto/googleapis/api@v0.0.0-20260921155816-b14227669459",
+            "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459",
+            "google.golang.org/grpc@v1.86.0",
+            "google.golang.org/protobuf@v1.36.12",
+            "gopkg.in/ini.v1@v1.67.3",
+            "gopkg.in/warnings.v0@v0.1.2",
+            "gopkg.in/yaml.v3@v3.0.1",
+            "modernc.org/libc@v1.75.7",
+            "modernc.org/mathutil@v1.7.1",
+            "modernc.org/memory@v1.12.1",
+            "modernc.org/sqlite@v1.59.0",
+            "osv.dev/bindings/go@v0.0.0-20261104004344-f40ffd96500c",
+            "sigs.k8s.io/yaml@v1.6.0",
+            "stdlib@v1.27.5",
+            "www.velocidex.com/golang/go-ntfs@v0.2.1",
+            "www.velocidex.com/golang/regparser@v0.0.0-20250203141505-31e704a67ef7"
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.5",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.5",
+            "UID": "73f14f82a099f433"
+          },
+          "Version": "v1.27.5",
+          "Relationship": "direct",
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "bitbucket.org/creachadair/stringset@v0.0.14",
+          "Name": "bitbucket.org/creachadair/stringset",
+          "Identifier": {
+            "PURL": "pkg:golang/bitbucket.org/creachadair/stringset@v0.0.14",
+            "UID": "551ed29f8d004d8d"
+          },
+          "Version": "v0.0.14",
+          "Digests": [
+            {
+              "Digest": "sha256:b757a34327fcbad4b819957fe1f33ed60bd8b9c8206647e16feb4ca1b0f160e1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "charm.land/glamour/v2@v2.1.0",
+          "Name": "charm.land/glamour/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/charm.land/glamour/v2@v2.1.0",
+            "UID": "92e2d97979b6fbb4"
+          },
+          "Version": "v2.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:47f0db61c0c8e09fa96cf8060834a436cc9c5b81e6772532eee542dd45b3148c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "charm.land/lipgloss/v2@v2.1.1",
+          "Name": "charm.land/lipgloss/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
+            "UID": "1193ea182f1b2a78"
+          },
+          "Version": "v2.1.1",
+          "Digests": [
+            {
+              "Digest": "sha256:17ebca5a2b3d2b3dcc151b1b20248316d4f567054bfbc7fedfa0ed83e3a92b07",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "cloud.google.com/go/compute/metadata@v0.10.0",
+          "Name": "cloud.google.com/go/compute/metadata",
+          "Identifier": {
+            "PURL": "pkg:golang/cloud.google.com/go/compute/metadata@v0.10.0",
+            "UID": "71cb75fd34fdf1cc"
+          },
+          "Version": "v0.10.0",
+          "Digests": [
+            {
+              "Digest": "sha256:a7228c5104b072182420104919d20ba906ecfc13495eac1203b123e8b02fbed6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "dario.cat/mergo@v1.0.2",
+          "Name": "dario.cat/mergo",
+          "Identifier": {
+            "PURL": "pkg:golang/dario.cat/mergo@v1.0.2",
+            "UID": "63d5158d56871ea1"
+          },
+          "Version": "v1.0.2",
+          "Digests": [
+            {
+              "Digest": "sha256:f39fa9885611d6d31b46b2dc0f0475f32e14289dda1f54dbce2db85515b54caf",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "deps.dev/api/v3@v3.0.0-20261124225914-319c5d33029f",
+          "Name": "deps.dev/api/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/deps.dev/api/v3@v3.0.0-20261124225914-319c5d33029f",
+            "UID": "920fb51c83803cba"
+          },
+          "Version": "v3.0.0-20261124225914-319c5d33029f",
+          "Digests": [
+            {
+              "Digest": "sha256:7ff62f620a2059c456f09cd34a3fad9e4cfefd51337924270ee59bf4d7108d9a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "deps.dev/api/v3alpha@v0.0.0-20261124225914-319c5d33029f",
+          "Name": "deps.dev/api/v3alpha",
+          "Identifier": {
+            "PURL": "pkg:golang/deps.dev/api/v3alpha@v0.0.0-20261124225914-319c5d33029f",
+            "UID": "543e52c7b3161c93"
+          },
+          "Version": "v0.0.0-20261124225914-319c5d33029f",
+          "Digests": [
+            {
+              "Digest": "sha256:b1c202e373c6a7d606c0d8368a32d40565a6a77ec57ea838a365b961de43dac6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "deps.dev/util/maven@v0.0.0-20261124225914-319c5d33029f",
+          "Name": "deps.dev/util/maven",
+          "Identifier": {
+            "PURL": "pkg:golang/deps.dev/util/maven@v0.0.0-20261124225914-319c5d33029f",
+            "UID": "d587ecf2a798ee1c"
+          },
+          "Version": "v0.0.0-20261124225914-319c5d33029f",
+          "Digests": [
+            {
+              "Digest": "sha256:8bee33470aefccf2dbe4c12da13d5ae0ac9321cede13bb6fe320ea3f16159954",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "deps.dev/util/pypi@v0.0.0-20261124225914-319c5d33029f",
+          "Name": "deps.dev/util/pypi",
+          "Identifier": {
+            "PURL": "pkg:golang/deps.dev/util/pypi@v0.0.0-20261124225914-319c5d33029f",
+            "UID": "bbacb06548859117"
+          },
+          "Version": "v0.0.0-20261124225914-319c5d33029f",
+          "Digests": [
+            {
+              "Digest": "sha256:adde5a577cadb795b310bd6f667f9435ee20e8c2c1702aaa0fb9bf8e945463c5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "deps.dev/util/resolve@v0.0.0-20261124225914-319c5d33029f",
+          "Name": "deps.dev/util/resolve",
+          "Identifier": {
+            "PURL": "pkg:golang/deps.dev/util/resolve@v0.0.0-20261124225914-319c5d33029f",
+            "UID": "ce2cfdc319f6a682"
+          },
+          "Version": "v0.0.0-20261124225914-319c5d33029f",
+          "Digests": [
+            {
+              "Digest": "sha256:f9df729ce85f8cecba949404c8980dc6d4d0783cc9cb3fa1bbd7ff5bcc8348e3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "deps.dev/util/semver@v0.0.0-20261124225914-319c5d33029f",
+          "Name": "deps.dev/util/semver",
+          "Identifier": {
+            "PURL": "pkg:golang/deps.dev/util/semver@v0.0.0-20261124225914-319c5d33029f",
+            "UID": "c5011ae44f93ac49"
+          },
+          "Version": "v0.0.0-20261124225914-319c5d33029f",
+          "Digests": [
+            {
+              "Digest": "sha256:659690d540f5004d11ae0f2e89609bb6a65a538b0c6b318fd43a0a7e564142a1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "filippo.io/edwards25519@v1.1.1",
+          "Name": "filippo.io/edwards25519",
+          "Identifier": {
+            "PURL": "pkg:golang/filippo.io/edwards25519@v1.1.1",
+            "UID": "5461e9946178cf3d"
+          },
+          "Version": "v1.1.1",
+          "Digests": [
+            {
+              "Digest": "sha256:6298f059694d986203c973a7f332f3aa20fef53c8894f846146f7a3f7f6e069c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/BurntSushi/toml@v1.6.0",
+          "Name": "github.com/BurntSushi/toml",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/burntsushi/toml@v1.6.0",
+            "UID": "41e50824ee283915"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:7516847e96b6548e791309485bbda13111dd5a8b8979117b4cf62123e0144239",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/CycloneDX/cyclonedx-go@v0.12.0",
+          "Name": "github.com/CycloneDX/cyclonedx-go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/cyclonedx/cyclonedx-go@v0.12.0",
+            "UID": "8d28e1ffc2cf70ca"
+          },
+          "Version": "v0.12.0",
+          "Digests": [
+            {
+              "Digest": "sha256:ffb26e9b7e9403a574e37b5067f7c4de37fe35ff609ffab15057dded045e332f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/GehirnInc/crypt@v0.0.0-20230320061759-8cc1b52080c5",
+          "Name": "github.com/GehirnInc/crypt",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/gehirninc/crypt@v0.0.0-20230320061759-8cc1b52080c5",
+            "UID": "443ca8657de7bd11"
+          },
+          "Version": "v0.0.0-20230320061759-8cc1b52080c5",
+          "Digests": [
+            {
+              "Digest": "sha256:2048eaf3c5cee0fb810dcbe68d025c40683ec3e51a69f4b2f06e4a71be6d0612",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/ProtonMail/go-crypto@v1.4.1",
+          "Name": "github.com/ProtonMail/go-crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/protonmail/go-crypto@v1.4.1",
+            "UID": "a2e0b32d5d88849b"
+          },
+          "Version": "v1.4.1",
+          "Digests": [
+            {
+              "Digest": "sha256:f517dc647a84414bcff11cde71611469f9d956d12fac154bf41885ebb21039f3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/Velocidex/json@v0.0.0-20220224052537-92f3c0326e5a",
+          "Name": "github.com/Velocidex/json",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/velocidex/json@v0.0.0-20220224052537-92f3c0326e5a",
+            "UID": "5123ba90d35d9381"
+          },
+          "Version": "v0.0.0-20220224052537-92f3c0326e5a",
+          "Digests": [
+            {
+              "Digest": "sha256:01e5cf533854d328480ffbf9249108923684f390127be561e0abafd5148b2fee",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/Velocidex/ordereddict@v0.0.0-20250821063524-02dc06e46238",
+          "Name": "github.com/Velocidex/ordereddict",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/velocidex/ordereddict@v0.0.0-20250821063524-02dc06e46238",
+            "UID": "ceead06da4798fdf"
+          },
+          "Version": "v0.0.0-20250821063524-02dc06e46238",
+          "Digests": [
+            {
+              "Digest": "sha256:4360c57f57f87e2cf5fd5e1cbb6c288c3285ebf0df8c863b4267d502bfd49c96",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/Velocidex/yaml/v2@v2.2.8",
+          "Name": "github.com/Velocidex/yaml/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/velocidex/yaml/v2@v2.2.8",
+            "UID": "d4fba97de0c2b8c2"
+          },
+          "Version": "v2.2.8",
+          "Digests": [
+            {
+              "Digest": "sha256:194ad2cb848127a4631ade3793a31e04ab70db3ff6ee087803785f166158dcda",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/aead/serpent@v0.0.0-20160714141033-fba169763ea6",
+          "Name": "github.com/aead/serpent",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/aead/serpent@v0.0.0-20160714141033-fba169763ea6",
+            "UID": "1b36310535970109"
+          },
+          "Version": "v0.0.0-20160714141033-fba169763ea6",
+          "Digests": [
+            {
+              "Digest": "sha256:e4bf0c8fd0a8f6c255816dd3a589368311899c38ec62e6e835371199bb46286b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/agext/levenshtein@v1.2.3",
+          "Name": "github.com/agext/levenshtein",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/agext/levenshtein@v1.2.3",
+            "UID": "19d23d18d8696e2c"
+          },
+          "Version": "v1.2.3",
+          "Digests": [
+            {
+              "Digest": "sha256:601d9f1c49f45096a01bc4f5aeb5a49c4dd943358cd3a3bc00c01ab4d9fb966a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/alecthomas/chroma/v2@v2.19.0",
+          "Name": "github.com/alecthomas/chroma/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/alecthomas/chroma/v2@v2.19.0",
+            "UID": "604f9964b217870e"
+          },
+          "Version": "v2.19.0",
+          "Digests": [
+            {
+              "Digest": "sha256:226f922d1813f26680af1bfcd6650b0d637ca0ac64cdba07d3b0877acc4496ae",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/anchore/go-lzo@v0.1.0",
+          "Name": "github.com/anchore/go-lzo",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/anchore/go-lzo@v0.1.0",
+            "UID": "ffd907bee2c917d"
+          },
+          "Version": "v0.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:36001a727cea3de187e3d2b2d7d40a2c1644b8546ab531bd71d6ae71cdd59dcb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/anchore/go-struct-converter@v0.1.0",
+          "Name": "github.com/anchore/go-struct-converter",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/anchore/go-struct-converter@v0.1.0",
+            "UID": "791ab266ccc1b9ad"
+          },
+          "Version": "v0.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:dab0d1b2c025ea680a0522cd89508c003819461a2ab70f5d79d9566b43a10f7d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/atotto/clipboard@v0.1.4",
+          "Name": "github.com/atotto/clipboard",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/atotto/clipboard@v0.1.4",
+            "UID": "92a2f83bf9deb65a"
+          },
+          "Version": "v0.1.4",
+          "Digests": [
+            {
+              "Digest": "sha256:107d334959de64f4ae151d7506547d629a504d50db879fb5e8099c262e20d73e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+          "Name": "github.com/aymanbagabas/go-osc52/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+            "UID": "60f158eb89eea089"
+          },
+          "Version": "v2.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:1f0a511db14c7192c456be360f8a7b5c1aa3caec501f948c884ac34f85a42769",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/aymerick/douceur@v0.2.0",
+          "Name": "github.com/aymerick/douceur",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/aymerick/douceur@v0.2.0",
+            "UID": "5862429b40b54bf"
+          },
+          "Version": "v0.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:32ffa601e1f543e9fd16bfa8c9a98e94091434f58f940f0f3c6474400698b8f9",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/ayoubfaouzi/pkcs7@v0.2.3",
+          "Name": "github.com/ayoubfaouzi/pkcs7",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/ayoubfaouzi/pkcs7@v0.2.3",
+            "UID": "59d059410e5da7a8"
+          },
+          "Version": "v0.2.3",
+          "Digests": [
+            {
+              "Digest": "sha256:5c60981ed79781c9479cd94f74217c685ca850ac0ff5584b429f955fe8416775",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/bazel-contrib/buildtools/v10@v10.2.0",
+          "Name": "github.com/bazel-contrib/buildtools/v10",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/bazel-contrib/buildtools/v10@v10.2.0",
+            "UID": "4a5ed04af3038a97"
+          },
+          "Version": "v10.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:1c6db69d0eaa71fc15e4a7918a37032bcda4ee11f07a2a90453e1dc185a87afa",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/bits-and-blooms/bitset@v1.24.6",
+          "Name": "github.com/bits-and-blooms/bitset",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
+            "UID": "2692b9c4a65787a6"
+          },
+          "Version": "v1.24.6",
+          "Digests": [
+            {
+              "Digest": "sha256:a9cadfb59515048c1fb3e9be9e1a020403d3f993d9663b62f126c76c3410919e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/canonical/chisel-manifest@v1.2.0",
+          "Name": "github.com/canonical/chisel-manifest",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/canonical/chisel-manifest@v1.2.0",
+            "UID": "8c28db237c185f6c"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:90507d7c13f7dc2bc7f912db4d82ee2ad145202a6ad89987e31b58bc1aa98f72",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/cespare/xxhash/v2@v2.3.0",
+          "Name": "github.com/cespare/xxhash/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0",
+            "UID": "c227ff32fd724438"
+          },
+          "Version": "v2.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:50bf35e7153d4aab059626f3ba08338d786883b6cbea85fd05b3599cbd9416fb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/bubbles@v1.0.0",
+          "Name": "github.com/charmbracelet/bubbles",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/bubbles@v1.0.0",
+            "UID": "c6c74411c589c6be"
+          },
+          "Version": "v1.0.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d7627cfda93fb82644310e8a53ba5c7f071eca32e55ac0cb0310797d7a277ef7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/bubbletea@v1.3.10",
+          "Name": "github.com/charmbracelet/bubbletea",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/bubbletea@v1.3.10",
+            "UID": "ba7b9f89e753bfc2"
+          },
+          "Version": "v1.3.10",
+          "Digests": [
+            {
+              "Digest": "sha256:a2d5031d630ccd0481d0f91cf3bae6ebdd4a6774966b829496f17d9d1bc2202c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/colorprofile@v0.4.3",
+          "Name": "github.com/charmbracelet/colorprofile",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
+            "UID": "ec1304b4df6e3d70"
+          },
+          "Version": "v0.4.3",
+          "Digests": [
+            {
+              "Digest": "sha256:40f6b521691823e00e07e7c4fa683fe7fe0744c65c6977b1f6de4a5fbea2db44",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+          "Name": "github.com/charmbracelet/lipgloss",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+            "UID": "ce37d26d8efd9980"
+          },
+          "Version": "v1.1.1-0.20250404203927-76690c660834",
+          "Digests": [
+            {
+              "Digest": "sha256:651eded2ba3e4996622190fb9ac27203e36390234d6afba23c12e07ab6cece21",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/ultraviolet@v0.0.0-20260811164956-006e29f97886",
+          "Name": "github.com/charmbracelet/ultraviolet",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20260811164956-006e29f97886",
+            "UID": "a0d6e9d08ba40834"
+          },
+          "Version": "v0.0.0-20260811164956-006e29f97886",
+          "Digests": [
+            {
+              "Digest": "sha256:add9d558a809a535572ae2ae272c4327e34525d51a52a1afc86cbad4e72f95b0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/x/ansi@v0.11.10",
+          "Name": "github.com/charmbracelet/x/ansi",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
+            "UID": "84e8caaed1159ef9"
+          },
+          "Version": "v0.11.10",
+          "Digests": [
+            {
+              "Digest": "sha256:1a3717dfeac093ef300d7fe36345f0ad9b2dc648d170b9185374efc336568910",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/x/cellbuf@v0.0.15",
+          "Name": "github.com/charmbracelet/x/cellbuf",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
+            "UID": "d7992e3842a5230"
+          },
+          "Version": "v0.0.15",
+          "Digests": [
+            {
+              "Digest": "sha256:babde9672d28eb3fd1ec4ca5113f3bec20716a21354a9d46331a053c0233b4f2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/x/exp/slice@v0.0.0-20260803091719-3755ebad01b1",
+          "Name": "github.com/charmbracelet/x/exp/slice",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20260803091719-3755ebad01b1",
+            "UID": "9e4afbf2c3455705"
+          },
+          "Version": "v0.0.0-20260803091719-3755ebad01b1",
+          "Digests": [
+            {
+              "Digest": "sha256:9a0f34c0f0f9655d300d87590211e2966c06693bfcb8479d5519cd88cd137a10",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/x/term@v0.2.2",
+          "Name": "github.com/charmbracelet/x/term",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
+            "UID": "ecf371656e1657f4"
+          },
+          "Version": "v0.2.2",
+          "Digests": [
+            {
+              "Digest": "sha256:c55453fd2d9970a76184eb923f8b7970b8b9a3e271925b2810e6c14a07e06519",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/x/termios@v0.1.1",
+          "Name": "github.com/charmbracelet/x/termios",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
+            "UID": "44538225e9d3ff81"
+          },
+          "Version": "v0.1.1",
+          "Digests": [
+            {
+              "Digest": "sha256:a374366d3f1eab31a718f39885ea184bc78495e4f9655358372f096b08da3596",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/charmbracelet/x/windows@v0.2.2",
+          "Name": "github.com/charmbracelet/x/windows",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+            "UID": "96bf6edd5c7baf0b"
+          },
+          "Version": "v0.2.2",
+          "Digests": [
+            {
+              "Digest": "sha256:2287da9e6baf6b19ca1ee574e2c0b4781cbfb261ba9082ab586dbf8d89f61ae3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/clipperhouse/displaywidth@v0.11.0",
+          "Name": "github.com/clipperhouse/displaywidth",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+            "UID": "7ec805d8d9c32e12"
+          },
+          "Version": "v0.11.0",
+          "Digests": [
+            {
+              "Digest": "sha256:94173a918e38545c3e4c3c7823ca298bf12d2fd9b6d16484160c08c0ef9454cf",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/clipperhouse/uax29/v2@v2.7.0",
+          "Name": "github.com/clipperhouse/uax29/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+            "UID": "cbb9ebddd09d8991"
+          },
+          "Version": "v2.7.0",
+          "Digests": [
+            {
+              "Digest": "sha256:fa0b38a0167680f7d5aca3ed8706cccd664368014f1982bbd85d0d26fdafed59",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/cloudflare/circl@v1.6.4",
+          "Name": "github.com/cloudflare/circl",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/cloudflare/circl@v1.6.4",
+            "UID": "62c7508cef31bc5"
+          },
+          "Version": "v1.6.4",
+          "Digests": [
+            {
+              "Digest": "sha256:a4e5ee0d3084632cf2760529434090cf72ec8a72a389293a9cd3f92ede4aeb85",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/compose-spec/compose-go/v2@v2.16.1",
+          "Name": "github.com/compose-spec/compose-go/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/compose-spec/compose-go/v2@v2.16.1",
+            "UID": "ea92c8d47229aa3c"
+          },
+          "Version": "v2.16.1",
+          "Digests": [
+            {
+              "Digest": "sha256:c6e110bb7da0841d802b4db705eba69bffcaf1bcfcbb50070bd3f4ccaa7c8e5c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/containerd/errdefs@v1.0.0",
+          "Name": "github.com/containerd/errdefs",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/containerd/errdefs@v1.0.0",
+            "UID": "efbe8e39a98b838b"
+          },
+          "Version": "v1.0.0",
+          "Digests": [
+            {
+              "Digest": "sha256:b60e7221f225408af162dbbd6a3a98e365b79694b5f57a9dc5141e130606f0f2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/containerd/errdefs/pkg@v0.3.0",
+          "Name": "github.com/containerd/errdefs/pkg",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/containerd/errdefs/pkg@v0.3.0",
+            "UID": "cf44cf01c7b66283"
+          },
+          "Version": "v0.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:f48289d3a16fc8d95ec56ebdd035ee40dc76280d9c5095f1d79d57771dd93cf1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/containerd/typeurl/v2@v2.3.0",
+          "Name": "github.com/containerd/typeurl/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/containerd/typeurl/v2@v2.3.0",
+            "UID": "6668b7124f23b0d3"
+          },
+          "Version": "v2.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:1d91cf8515a8e57332dd0190a0fad4cdb5bfd9c9308dfc1e1e63b096422b3c04",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/cyphar/filepath-securejoin@v0.7.0",
+          "Name": "github.com/cyphar/filepath-securejoin",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/cyphar/filepath-securejoin@v0.7.0",
+            "UID": "659e3c15ee529f4a"
+          },
+          "Version": "v0.7.0",
+          "Digests": [
+            {
+              "Digest": "sha256:b346372133f2eac427e71b79e03b98bd317c86ed77e28a182d46f9f035ff1e31",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc",
+          "Name": "github.com/davecgh/go-spew",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc",
+            "UID": "1a73efa5cc87afc0"
+          },
+          "Version": "v1.1.2-0.20180830191138-d8f796af33cc",
+          "Digests": [
+            {
+              "Digest": "sha256:53da8f488d8f216492d55c285d04fd0375b2f4c3375a0bea4b11567a7a8976e3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/deitch/magic@v0.0.0-20240306090643-c67ab88f10cb",
+          "Name": "github.com/deitch/magic",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/deitch/magic@v0.0.0-20240306090643-c67ab88f10cb",
+            "UID": "300adbb9345b7a68"
+          },
+          "Version": "v0.0.0-20240306090643-c67ab88f10cb",
+          "Digests": [
+            {
+              "Digest": "sha256:e16ff6ad0df0cc48a6179b3e27a398dce0e242d259e56d6c168ad28288155e46",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/diskfs/go-diskfs@v1.9.4",
+          "Name": "github.com/diskfs/go-diskfs",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/diskfs/go-diskfs@v1.9.4",
+            "UID": "5a4c566b602e148b"
+          },
+          "Version": "v1.9.4",
+          "Digests": [
+            {
+              "Digest": "sha256:d23d9dede1b8223cb12faf828566c33e871d04217a1d0e070565365836165677",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/distribution/reference@v0.6.0",
+          "Name": "github.com/distribution/reference",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/distribution/reference@v0.6.0",
+            "UID": "57881f8c6e1b3958"
+          },
+          "Version": "v0.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d085c2439838fd03071e46ab63387997ebbc4f7b7bdf333942f7eb0f2220c419",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/djherbis/times@v1.6.0",
+          "Name": "github.com/djherbis/times",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/djherbis/times@v1.6.0",
+            "UID": "94f9090991a86328"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:c3672d27dd89f1f06f58fc6e8265c8bfb373ed0de20cc28dc7dbf9a1c547db47",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/dlclark/regexp2@v1.12.0",
+          "Name": "github.com/dlclark/regexp2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/dlclark/regexp2@v1.12.0",
+            "UID": "bb04c96791645865"
+          },
+          "Version": "v1.12.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d23e1ce6a4269c2e973963633f73c85d4457376816c7beab7772af81d3e40b3f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/docker/cli@v29.7.2+incompatible",
+          "Name": "github.com/docker/cli",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/docker/cli@v29.7.2%2Bincompatible",
+            "UID": "a0863af005f1d4bf"
+          },
+          "Version": "v29.7.2+incompatible",
+          "Digests": [
+            {
+              "Digest": "sha256:7659306a5951f17a9f7959c0d842c485dc2f6f896c4b0b81e0882c1bc43d70b6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/docker/docker-credential-helpers@v0.9.8",
+          "Name": "github.com/docker/docker-credential-helpers",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/docker/docker-credential-helpers@v0.9.8",
+            "UID": "76294c7cfdec7680"
+          },
+          "Version": "v0.9.8",
+          "Digests": [
+            {
+              "Digest": "sha256:6c844444e6fb4a8e8f465aba293b5d4bd30f1230b6f4e411905365bcad8e5fc4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/docker/go-connections@v0.8.2",
+          "Name": "github.com/docker/go-connections",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/docker/go-connections@v0.8.2",
+            "UID": "ed5294a88977d1e6"
+          },
+          "Version": "v0.8.2",
+          "Digests": [
+            {
+              "Digest": "sha256:f5df43128931e56eea96bd2c864157231100efe4d30fe965c3373291297130d7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/docker/go-units@v0.5.0",
+          "Name": "github.com/docker/go-units",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/docker/go-units@v0.5.0",
+            "UID": "c710887131e79fa2"
+          },
+          "Version": "v0.5.0",
+          "Digests": [
+            {
+              "Digest": "sha256:ebdaf15dc064dbb4af49a6b14ed2e1ffc9657070fcbd81d3ed649d459fe3bebe",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/dsoprea/go-exfat@v0.0.0-20190906070738-5e932fbdb589",
+          "Name": "github.com/dsoprea/go-exfat",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/dsoprea/go-exfat@v0.0.0-20190906070738-5e932fbdb589",
+            "UID": "8c1f3d9f8f26d7ff"
+          },
+          "Version": "v0.0.0-20190906070738-5e932fbdb589",
+          "Digests": [
+            {
+              "Digest": "sha256:2f3aca84478be6daa8f22f3afb96bc2602f970424146ca559b816c2912bf8310",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/dsoprea/go-logging@v0.0.0-20200710184922-b02d349568dd",
+          "Name": "github.com/dsoprea/go-logging",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/dsoprea/go-logging@v0.0.0-20200710184922-b02d349568dd",
+            "UID": "5b9ee4a87897ed70"
+          },
+          "Version": "v0.0.0-20200710184922-b02d349568dd",
+          "Digests": [
+            {
+              "Digest": "sha256:97ebcb6eec69b6c0ba550c90b1f0fb367102f0166e169cf8e4f818fa91fc6138",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/dustin/go-humanize@v1.0.1",
+          "Name": "github.com/dustin/go-humanize",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/dustin/go-humanize@v1.0.1",
+            "UID": "989d4f8cdbb889a2"
+          },
+          "Version": "v1.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:1b392163b4f954d8449301f43d52608f3f9f5f5ae106b47ba514f79839297826",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/edsrzf/mmap-go@v1.2.0",
+          "Name": "github.com/edsrzf/mmap-go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/edsrzf/mmap-go@v1.2.0",
+            "UID": "67f1470391d1ab28"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:8572d89646da3f3b7549a424f9a9d8c0a491361b9f20309c8523e4503e9d0fce",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/elliotwutingfeng/asciiset@v0.0.0-20260801111138-45c5fff54b41",
+          "Name": "github.com/elliotwutingfeng/asciiset",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/elliotwutingfeng/asciiset@v0.0.0-20260801111138-45c5fff54b41",
+            "UID": "51c05fc22c598e02"
+          },
+          "Version": "v0.0.0-20260801111138-45c5fff54b41",
+          "Digests": [
+            {
+              "Digest": "sha256:93a2073abea8ac9d2cf274346fc426b8ef11563d0add662bb837107dc76a9bc8",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/emirpasic/gods@v1.18.1",
+          "Name": "github.com/emirpasic/gods",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/emirpasic/gods@v1.18.1",
+            "UID": "7ceb53fd9689ce79"
+          },
+          "Version": "v1.18.1",
+          "Digests": [
+            {
+              "Digest": "sha256:157b621d828318a096d8acf064ac74882d0f426765a2b6207451bd8cf5c9d417",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/erikvarga/go-rpmdb@v0.0.0-20261001143808-1a11b79cbdd3",
+          "Name": "github.com/erikvarga/go-rpmdb",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/erikvarga/go-rpmdb@v0.0.0-20261001143808-1a11b79cbdd3",
+            "UID": "2b6a37af4fcc9b91"
+          },
+          "Version": "v0.0.0-20261001143808-1a11b79cbdd3",
+          "Digests": [
+            {
+              "Digest": "sha256:ad7e619b3f8eaeef131f0f4d269e291763ff54f7a8b2e177de75174b7843d4bc",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/felixge/httpsnoop@v1.1.0",
+          "Name": "github.com/felixge/httpsnoop",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/felixge/httpsnoop@v1.1.0",
+            "UID": "4a39fb0e33a37ff"
+          },
+          "Version": "v1.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:dd8b548f7d99664a99b6ddec659b0296cca6c3f403b957e9361a00df5cde3917",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-errors/errors@v1.5.1",
+          "Name": "github.com/go-errors/errors",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-errors/errors@v1.5.1",
+            "UID": "3c4c369edfdf3d90"
+          },
+          "Version": "v1.5.1",
+          "Digests": [
+            {
+              "Digest": "sha256:67010c48b4426a914b7e54e94fb34a68073bba427c64f123ce5c6df2b3cdf1b9",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-git/gcfg@v1.5.1-0.20230307220236-3a3c6141e376",
+          "Name": "github.com/go-git/gcfg",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-git/gcfg@v1.5.1-0.20230307220236-3a3c6141e376",
+            "UID": "181f45782c081da4"
+          },
+          "Version": "v1.5.1-0.20230307220236-3a3c6141e376",
+          "Digests": [
+            {
+              "Digest": "sha256:fb3b3fb4f9a40e41f1dd4eba0c06f4950149ae94baef7d4e69ad768a473e0e22",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-git/go-billy/v5@v5.9.2",
+          "Name": "github.com/go-git/go-billy/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-git/go-billy/v5@v5.9.2",
+            "UID": "46788535ed64a572"
+          },
+          "Version": "v5.9.2",
+          "Digests": [
+            {
+              "Digest": "sha256:397152472cf8836d2ea6c183260406f416a4d65fd912ff061d5601e763bbd6c1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-git/go-git/v5@v5.19.4",
+          "Name": "github.com/go-git/go-git/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-git/go-git/v5@v5.19.4",
+            "UID": "8cfa66e3021f1b49"
+          },
+          "Version": "v5.19.4",
+          "Digests": [
+            {
+              "Digest": "sha256:24a04df67af50a5595afb7c1dda09446774b169bbd4f538b664700e29dc421f9",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-logr/logr@v1.4.4",
+          "Name": "github.com/go-logr/logr",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-logr/logr@v1.4.4",
+            "UID": "44191f4bfffe74d4"
+          },
+          "Version": "v1.4.4",
+          "Digests": [
+            {
+              "Digest": "sha256:b46e3187dc8cb110808a874b553c72ae4cd267dfa8d0bd4a83ff9c3d571b3fff",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-logr/stdr@v1.2.2",
+          "Name": "github.com/go-logr/stdr",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-logr/stdr@v1.2.2",
+            "UID": "34ff07192332189c"
+          },
+          "Version": "v1.2.2",
+          "Digests": [
+            {
+              "Digest": "sha256:8525b11e8a93816d92daa19cd0b4c0239eb7299e582984614f730529931b8da8",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-restruct/restruct@v1.2.0-alpha",
+          "Name": "github.com/go-restruct/restruct",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-restruct/restruct@v1.2.0-alpha",
+            "UID": "d9b6836d1310ff66"
+          },
+          "Version": "v1.2.0-alpha",
+          "Digests": [
+            {
+              "Digest": "sha256:d8ba78ef84bff7aeb4f92263a55c682ae597d3d26c5c74ab755ecdbf7fe092f7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-sql-driver/mysql@v1.9.3",
+          "Name": "github.com/go-sql-driver/mysql",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-sql-driver/mysql@v1.9.3",
+            "UID": "a83bfdfa50362bb6"
+          },
+          "Version": "v1.9.3",
+          "Digests": [
+            {
+              "Digest": "sha256:53f376e3d8765b32775248fc4a8c1516376d64a7eef6f94b6718cf5d5d5ac1ea",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/go-viper/mapstructure/v2@v2.5.0",
+          "Name": "github.com/go-viper/mapstructure/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-viper/mapstructure/v2@v2.5.0",
+            "UID": "d6b52365939ddbcc"
+          },
+          "Version": "v2.5.0",
+          "Digests": [
+            {
+              "Digest": "sha256:bcce48268500cb777bcd1495b48c108018fb0625ad30f7e63c48005e7be3d51a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/gobwas/glob@v1.1.0",
+          "Name": "github.com/gobwas/glob",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/gobwas/glob@v1.1.0",
+            "UID": "11bc34af174b610e"
+          },
+          "Version": "v1.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:092f2d22befee5fbb9d0dfad2ac432de8b0e5398e68631efd3f8a575c2809f64",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/golang-sql/civil@v0.0.0-20220223132316-b832511892a9",
+          "Name": "github.com/golang-sql/civil",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/golang-sql/civil@v0.0.0-20220223132316-b832511892a9",
+            "UID": "8e4fd29688aab86b"
+          },
+          "Version": "v0.0.0-20220223132316-b832511892a9",
+          "Digests": [
+            {
+              "Digest": "sha256:6aed3ba04b17db137492dc6a23e4a275ad70e38e90ad70512749de7b748d6650",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/golang-sql/sqlexp@v0.1.0",
+          "Name": "github.com/golang-sql/sqlexp",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/golang-sql/sqlexp@v0.1.0",
+            "UID": "b7d479fd0115dc6d"
+          },
+          "Version": "v0.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6420fa301a5cb8e55f195aac126639ff816d6222b3ead4b252ff4b3c40de8ba0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8",
+          "Name": "github.com/golang/groupcache",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8",
+            "UID": "5f7da855c28719d6"
+          },
+          "Version": "v0.0.0-20241129210726-2c02b8208cf8",
+          "Digests": [
+            {
+              "Digest": "sha256:7fea16b0c3a634f73c266107559232702ee10684311c7f6934a40e449368cec4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/google/go-containerregistry@v0.21.8",
+          "Name": "github.com/google/go-containerregistry",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/go-containerregistry@v0.21.8",
+            "UID": "57de1a6b49ea8aff"
+          },
+          "Version": "v0.21.8",
+          "Digests": [
+            {
+              "Digest": "sha256:220ff322c9f3b5d09435a88d35ccc4f8ca0fe7173250c7efa6f7ceaf5c7230b1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/google/jsonschema-go@v0.4.3",
+          "Name": "github.com/google/jsonschema-go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/jsonschema-go@v0.4.3",
+            "UID": "53a997af9d550531"
+          },
+          "Version": "v0.4.3",
+          "Digests": [
+            {
+              "Digest": "sha256:fc304e2d94df0e8c3ba5ed8699a24d865b6e7864ed0ca2028bc57ca7e0d03ddd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/google/osv-scalibr@v0.5.5-0.20261222031317-49ec7913b240",
+          "Name": "github.com/google/osv-scalibr",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/osv-scalibr@v0.5.5-0.20261222031317-49ec7913b240",
+            "UID": "85c2418c9a36020"
+          },
+          "Version": "v0.5.5-0.20261222031317-49ec7913b240",
+          "Digests": [
+            {
+              "Digest": "sha256:4dc3c3cf1f0f7035ce5191a89fffcaf3c3d4cc55e83f962c57c17589bdb325c5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/google/uuid@v1.6.0",
+          "Name": "github.com/google/uuid",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/uuid@v1.6.0",
+            "UID": "cb3f0637161bd4a1"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:348bda24330eb231c0f27d630212d2833ac0cf2d4782bfa136b6f9edefbde05d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/gorilla/css@v1.0.1",
+          "Name": "github.com/gorilla/css",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/gorilla/css@v1.0.1",
+            "UID": "37f64cb65ac5d8b1"
+          },
+          "Version": "v1.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:9ed35a048821a7a266bd69f16d92803682f2b974cf678700325a3a4728656cef",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/ianlancetaylor/demangle@v0.0.0-20261130012334-e0087895d102",
+          "Name": "github.com/ianlancetaylor/demangle",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/ianlancetaylor/demangle@v0.0.0-20261130012334-e0087895d102",
+            "UID": "7ca1d1622beed7a8"
+          },
+          "Version": "v0.0.0-20261130012334-e0087895d102",
+          "Digests": [
+            {
+              "Digest": "sha256:298370c907ff24b9548b9ad667e9d885c690b97f3c9aa32cfd12b0a633455dad",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/icholy/digest@v1.2.0",
+          "Name": "github.com/icholy/digest",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/icholy/digest@v1.2.0",
+            "UID": "9b44a4e323b5393e"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:a136c6e08b0d3a689d27ee36d5e846ed3cbddf2b75ca8b6ad77905306e7af72c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jbenet/go-context@v0.0.0-20150711004518-d14ea06fba99",
+          "Name": "github.com/jbenet/go-context",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jbenet/go-context@v0.0.0-20150711004518-d14ea06fba99",
+            "UID": "46a21a8100b5e7a"
+          },
+          "Version": "v0.0.0-20150711004518-d14ea06fba99",
+          "Digests": [
+            {
+              "Digest": "sha256:05048578f03545624e968707e85c72f0c9b00edfb25506142ca7cdd11a1337c0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jedib0t/go-pretty/v6@v6.9.6",
+          "Name": "github.com/jedib0t/go-pretty/v6",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jedib0t/go-pretty/v6@v6.9.6",
+            "UID": "9f2adc8d3c9835a9"
+          },
+          "Version": "v6.9.6",
+          "Digests": [
+            {
+              "Digest": "sha256:947fd61ba8f76dd9bbdaed8633313b0d1b8170474d6f30a3fabcc3db4a74e374",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/kevinburke/ssh_config@v1.6.0",
+          "Name": "github.com/kevinburke/ssh_config",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/kevinburke/ssh_config@v1.6.0",
+            "UID": "382b1358bc235d0b"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:2751417e6b95a2c3c77f9191765b512e13c9b49a5394c74a4c18d18136900456",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/klauspost/compress@v1.20.2",
+          "Name": "github.com/klauspost/compress",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/klauspost/compress@v1.20.2",
+            "UID": "6a5684439721ec2c"
+          },
+          "Version": "v1.20.2",
+          "Digests": [
+            {
+              "Digest": "sha256:bf9b6266f9b52862f2839779a177577b796c48fadb11488aa171a26bffc8ed0a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/lib/pq@v1.11.2",
+          "Name": "github.com/lib/pq",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/lib/pq@v1.11.2",
+            "UID": "93eb3438a5af007d"
+          },
+          "Version": "v1.11.2",
+          "Digests": [
+            {
+              "Digest": "sha256:c7a83151ebb7f55d011d98ae8167bc2d765867e52d93b8522464e1b3cb1dcdfb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/lucasb-eyer/go-colorful@v1.4.1",
+          "Name": "github.com/lucasb-eyer/go-colorful",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
+            "UID": "f8602a4da55e7482"
+          },
+          "Version": "v1.4.1",
+          "Digests": [
+            {
+              "Digest": "sha256:d443be581ef7f841fc1156f396b1b728b01f132a505951c806a9537feda136cb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/lunixbochs/struc@v0.0.0-20241101090106-8d528fa2c543",
+          "Name": "github.com/lunixbochs/struc",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/lunixbochs/struc@v0.0.0-20241101090106-8d528fa2c543",
+            "UID": "89657fd86b6ed20e"
+          },
+          "Version": "v0.0.0-20241101090106-8d528fa2c543",
+          "Digests": [
+            {
+              "Digest": "sha256:1b132e55bf6d25a8c2d50a5b43060d635640a3510813c23e51c9418ce7e3cff3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/masahiro331/go-ext4-filesystem@v0.0.0-20260423010602-fe51f5b5e52b",
+          "Name": "github.com/masahiro331/go-ext4-filesystem",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/masahiro331/go-ext4-filesystem@v0.0.0-20260423010602-fe51f5b5e52b",
+            "UID": "ab7f6d0b7334f193"
+          },
+          "Version": "v0.0.0-20260423010602-fe51f5b5e52b",
+          "Digests": [
+            {
+              "Digest": "sha256:20062e890aba0558b33de5d3281a18dc97229f78069fc368ee1df596f1f468aa",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-isatty@v0.0.24",
+          "Name": "github.com/mattn/go-isatty",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
+            "UID": "e523986f3db0413f"
+          },
+          "Version": "v0.0.24",
+          "Digests": [
+            {
+              "Digest": "sha256:b46659a15813fca8aa2b573ca1c54b7834bc05258c45de3b2772dbcfbbec45e2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-runewidth@v0.0.27",
+          "Name": "github.com/mattn/go-runewidth",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-runewidth@v0.0.27",
+            "UID": "c4619e9e68b276ec"
+          },
+          "Version": "v0.0.27",
+          "Digests": [
+            {
+              "Digest": "sha256:15e83f3a8bb9cc8ff09e980317aa26214d0ea240bd1b12c2fd64649e1565211d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/mattn/go-shellwords@v1.0.14",
+          "Name": "github.com/mattn/go-shellwords",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-shellwords@v1.0.14",
+            "UID": "73e03746219b1eb7"
+          },
+          "Version": "v1.0.14",
+          "Digests": [
+            {
+              "Digest": "sha256:c942b3220b029e8b2774e01263afde9e5cb5100b9a5de15243b71dc80dceb988",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/michaelkedar/xml@v0.0.0-20250626233154-4ec9e090d1cd",
+          "Name": "github.com/michaelkedar/xml",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/michaelkedar/xml@v0.0.0-20250626233154-4ec9e090d1cd",
+            "UID": "7985d47932864d5c"
+          },
+          "Version": "v0.0.0-20250626233154-4ec9e090d1cd",
+          "Digests": [
+            {
+              "Digest": "sha256:1ce3619f2c74dd73393d39e5acbe1d733d104890bf41d8bf607db22449a9a8a7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/microcosm-cc/bluemonday@v1.0.27",
+          "Name": "github.com/microcosm-cc/bluemonday",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
+            "UID": "da93ebfe0e6bc57e"
+          },
+          "Version": "v1.0.27",
+          "Digests": [
+            {
+              "Digest": "sha256:329114a2d9259300922de1fe41dc7554980da8b969636297c1714cd3cca065f9",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/micromdm/plist@v0.3.0",
+          "Name": "github.com/micromdm/plist",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/micromdm/plist@v0.3.0",
+            "UID": "1fcaf319c0686917"
+          },
+          "Version": "v0.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6bb1bd2bdda3067638936d364ea953ae8a535eb6132c910657d2ace403742e95",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/microsoft/go-mssqldb@v1.9.6",
+          "Name": "github.com/microsoft/go-mssqldb",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/microsoft/go-mssqldb@v1.9.6",
+            "UID": "67e813cedfd2e52"
+          },
+          "Version": "v1.9.6",
+          "Digests": [
+            {
+              "Digest": "sha256:d4c3508395224aca2488fcf7fbe2b628fc789a82abc08aa5cb5c2ff91c82293c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/moby/buildkit@v0.33.1",
+          "Name": "github.com/moby/buildkit",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/moby/buildkit@v0.33.1",
+            "UID": "82b1a2e0c85ff17c"
+          },
+          "Version": "v0.33.1",
+          "Digests": [
+            {
+              "Digest": "sha256:514add89f99175169dca43be7f997c053d42b1e517b2ddac24757b0269238f11",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/moby/docker-image-spec@v1.3.1",
+          "Name": "github.com/moby/docker-image-spec",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/moby/docker-image-spec@v1.3.1",
+            "UID": "3e1ccffb6b42966b"
+          },
+          "Version": "v1.3.1",
+          "Digests": [
+            {
+              "Digest": "sha256:8cc29f7f7c3a3e06df49aebd19f360fb337f5cb85f5c91a7131dcd97612c14fd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/moby/moby/api@v1.56.1",
+          "Name": "github.com/moby/moby/api",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/moby/moby/api@v1.56.1",
+            "UID": "7e3c4e266e4df1e3"
+          },
+          "Version": "v1.56.1",
+          "Digests": [
+            {
+              "Digest": "sha256:3e95a4bd53c1ec5aff368f30f937f227f23aad667660f6614f7268ac883ed3a7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/moby/moby/client@v0.6.2",
+          "Name": "github.com/moby/moby/client",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/moby/moby/client@v0.6.2",
+            "UID": "3e1a758914dfec55"
+          },
+          "Version": "v0.6.2",
+          "Digests": [
+            {
+              "Digest": "sha256:7a448f94c71cad919cc3a49c6fc4fd0f7f6a134981f97ba953fc92d33370f4de",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/modelcontextprotocol/go-sdk@v1.9.1",
+          "Name": "github.com/modelcontextprotocol/go-sdk",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/modelcontextprotocol/go-sdk@v1.9.1",
+            "UID": "3c827a9eccf50671"
+          },
+          "Version": "v1.9.1",
+          "Digests": [
+            {
+              "Digest": "sha256:acd215eff73434b219a649c79b199d42c97c00fa09394a47fcbfaf7f434286f2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/muesli/ansi@v0.0.0-20230316100256-276c6243b2f6",
+          "Name": "github.com/muesli/ansi",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/muesli/ansi@v0.0.0-20230316100256-276c6243b2f6",
+            "UID": "1c9021bfaad356eb"
+          },
+          "Version": "v0.0.0-20230316100256-276c6243b2f6",
+          "Digests": [
+            {
+              "Digest": "sha256:64af331ed4473a46c7cba326af90f6eb88b2a774e25f93a635c2397080118902",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/muesli/cancelreader@v0.2.2",
+          "Name": "github.com/muesli/cancelreader",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
+            "UID": "98d9f4cc9f9cb274"
+          },
+          "Version": "v0.2.2",
+          "Digests": [
+            {
+              "Digest": "sha256:dc8e0ab780508ce479e0d6afaa70e8831fcc22858115ad12b4f03c10b5171e60",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/muesli/reflow@v0.3.0",
+          "Name": "github.com/muesli/reflow",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/muesli/reflow@v0.3.0",
+            "UID": "5bdce21cf47775cc"
+          },
+          "Version": "v0.3.0",
+          "Digests": [
+            {
+              "Digest": "sha256:205b0de8af4d7c6b637a08053feebc2387212d9576c882ac5c914d67e79687ab",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/muesli/termenv@v0.16.0",
+          "Name": "github.com/muesli/termenv",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/muesli/termenv@v0.16.0",
+            "UID": "a7cee2551e31cc7"
+          },
+          "Version": "v0.16.0",
+          "Digests": [
+            {
+              "Digest": "sha256:4b902550df5d10d079eebb1b9e43f27dd1ae5889649b32636c57f44dfe455947",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/opencontainers/go-digest@v1.0.0",
+          "Name": "github.com/opencontainers/go-digest",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0",
+            "UID": "342610bb9cf3fcf1"
+          },
+          "Version": "v1.0.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6a93945ace755b93e586ec86cb3f4509e78120e50303fea75bc3a2ff23a18795",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/opencontainers/image-spec@v1.1.1",
+          "Name": "github.com/opencontainers/image-spec",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/opencontainers/image-spec@v1.1.1",
+            "UID": "77b100608a9cc3aa"
+          },
+          "Version": "v1.1.1",
+          "Digests": [
+            {
+              "Digest": "sha256:cb47d49457c86613c5d56e77ed738b834fdf731eb3707089c28a02db1240d38d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/ossf/osv-schema/bindings/go@v0.0.0-20261204043741-55b2125a1ad8",
+          "Name": "github.com/ossf/osv-schema/bindings/go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/ossf/osv-schema/bindings/go@v0.0.0-20261204043741-55b2125a1ad8",
+            "UID": "72fcd603b40ecf91"
+          },
+          "Version": "v0.0.0-20261204043741-55b2125a1ad8",
+          "Digests": [
+            {
+              "Digest": "sha256:e84917eb07f828cc3da1076c82f2053352ac2a7beac335fc00076455ea9bbfca",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/owenrumney/go-sarif/v3@v3.3.2",
+          "Name": "github.com/owenrumney/go-sarif/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/owenrumney/go-sarif/v3@v3.3.2",
+            "UID": "31aa787733dec5d"
+          },
+          "Version": "v3.3.2",
+          "Digests": [
+            {
+              "Digest": "sha256:8689e1a733becd294a215a33a3717f7b141faa98c779b50f6cfccb0797336e5a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/package-url/packageurl-go@v0.1.7",
+          "Name": "github.com/package-url/packageurl-go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/package-url/packageurl-go@v0.1.7",
+            "UID": "1a37a5b93dac4f37"
+          },
+          "Version": "v0.1.7",
+          "Digests": [
+            {
+              "Digest": "sha256:8855a0eadcc08cb03a17fa97dcce6765a88c1c981cfa9db3c55cabfdf63eb196",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pandatix/go-cvss@v0.6.4",
+          "Name": "github.com/pandatix/go-cvss",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pandatix/go-cvss@v0.6.4",
+            "UID": "3d70ed14eb4e0e4b"
+          },
+          "Version": "v0.6.4",
+          "Digests": [
+            {
+              "Digest": "sha256:f70d9108efd0e144e2272120a421d189573a09faec1449e4a17f8eb404ea2a2a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pierrec/lz4/v4@v4.1.30",
+          "Name": "github.com/pierrec/lz4/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pierrec/lz4/v4@v4.1.30",
+            "UID": "da29976279194f05"
+          },
+          "Version": "v4.1.30",
+          "Digests": [
+            {
+              "Digest": "sha256:71c857f0dd8354febaf16904948f50330572a0d69b2e4ab52e87c31c5788add8",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pjbgf/sha1cd@v0.8.0",
+          "Name": "github.com/pjbgf/sha1cd",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pjbgf/sha1cd@v0.8.0",
+            "UID": "89a3c4398f7a6d82"
+          },
+          "Version": "v0.8.0",
+          "Digests": [
+            {
+              "Digest": "sha256:0da32a5778f985e94bdfe2b97af3fed16b8073f145af364984e9122a316b9015",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pkg/errors@v0.9.1",
+          "Name": "github.com/pkg/errors",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pkg/errors@v0.9.1",
+            "UID": "13feb6769f8ac378"
+          },
+          "Version": "v0.9.1",
+          "Digests": [
+            {
+              "Digest": "sha256:14404bc75cd2db5e28c298f2eeab017a2c5b51192e850030acae54c0b193c2de",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/pkg/xattr@v0.4.12",
+          "Name": "github.com/pkg/xattr",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pkg/xattr@v0.4.12",
+            "UID": "527fd8ad0e7a8351"
+          },
+          "Version": "v0.4.12",
+          "Digests": [
+            {
+              "Digest": "sha256:ad14e44b214d4d1125bfaa64037ce98c7a50f74a7f39d1d00b51a61a1d5a4e33",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/planetscale/vtprotobuf@v0.6.1-0.20240319094008-0393e58bdf10",
+          "Name": "github.com/planetscale/vtprotobuf",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/planetscale/vtprotobuf@v0.6.1-0.20240319094008-0393e58bdf10",
+            "UID": "4e19e2d142a21119"
+          },
+          "Version": "v0.6.1-0.20240319094008-0393e58bdf10",
+          "Digests": [
+            {
+              "Digest": "sha256:18508a826a74b5e714274b09bafe29cd80aa4bdf911929f9d8cdc55303ecfaea",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/rabbitmq/amqp091-go@v1.17.0",
+          "Name": "github.com/rabbitmq/amqp091-go",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/rabbitmq/amqp091-go@v1.17.0",
+            "UID": "62fe072d7655518e"
+          },
+          "Version": "v1.17.0",
+          "Digests": [
+            {
+              "Digest": "sha256:e8a993aab9c9abdddc1881374375275e0b2ac3a36d2eef0c35f16821b7c10084",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+          "Name": "github.com/remyoudompheng/bigfft",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+            "UID": "a53575b6824cdc9a"
+          },
+          "Version": "v0.0.0-20230129092748-24d4a6f8daec",
+          "Digests": [
+            {
+              "Digest": "sha256:5b4f4854973de2272ae0d8d8ddc95becb93c3b5a89f01741105f33d226d4d2b1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/rivo/uniseg@v0.4.7",
+          "Name": "github.com/rivo/uniseg",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/rivo/uniseg@v0.4.7",
+            "UID": "ea7b9da6c50830ee"
+          },
+          "Version": "v0.4.7",
+          "Digests": [
+            {
+              "Digest": "sha256:59476f916f2e121ad87cb0b8673769236cedc4fd48e7cdbee3d39ce4cabae154",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/rust-secure-code/go-rustaudit@v0.0.0-20250226111315-e20ec32e963c",
+          "Name": "github.com/rust-secure-code/go-rustaudit",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/rust-secure-code/go-rustaudit@v0.0.0-20250226111315-e20ec32e963c",
+            "UID": "c3e4930d2f91d3b9"
+          },
+          "Version": "v0.0.0-20250226111315-e20ec32e963c",
+          "Digests": [
+            {
+              "Digest": "sha256:f2038bb18c1a636270953313e1bad2e7ff5725dadd21b9a4da86ef43be3c082d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/saferwall/pe@v1.6.5",
+          "Name": "github.com/saferwall/pe",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/saferwall/pe@v1.6.5",
+            "UID": "984f5eb44bade32c"
+          },
+          "Version": "v1.6.5",
+          "Digests": [
+            {
+              "Digest": "sha256:0b1803be291da7d9a72dbda41ca572c911db2bf25232bb6c9426af797c4843c3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sahilm/fuzzy@v0.1.3",
+          "Name": "github.com/sahilm/fuzzy",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
+            "UID": "d935d5226cdf1c52"
+          },
+          "Version": "v0.1.3",
+          "Digests": [
+            {
+              "Digest": "sha256:8ee072112492df69d50fcd6fafab4798a980ffccdd7bb804fb1e422f1af35cf5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/santhosh-tekuri/jsonschema/v6@v6.0.2",
+          "Name": "github.com/santhosh-tekuri/jsonschema/v6",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/santhosh-tekuri/jsonschema/v6@v6.0.2",
+            "UID": "d35d084127a69b87"
+          },
+          "Version": "v6.0.2",
+          "Digests": [
+            {
+              "Digest": "sha256:291cc56f69bb62d765742124cece8aaa6270e27a8455918aec83769099234ee4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/segmentio/asm@v1.2.1",
+          "Name": "github.com/segmentio/asm",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/segmentio/asm@v1.2.1",
+            "UID": "1c3a161f8e373f3c"
+          },
+          "Version": "v1.2.1",
+          "Digests": [
+            {
+              "Digest": "sha256:0d335b06ab39ee2a31003e0fac0aea7ed832a46e3fa8da57a09c7c4d55f13d1d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/segmentio/encoding@v0.5.4",
+          "Name": "github.com/segmentio/encoding",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/segmentio/encoding@v0.5.4",
+            "UID": "fe4913ed37d1e818"
+          },
+          "Version": "v0.5.4",
+          "Digests": [
+            {
+              "Digest": "sha256:396d5545eae7f0dc3a21302dc1267b21dae5dcc5c21705c73e0a844987ef36dd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sergi/go-diff@v1.4.0",
+          "Name": "github.com/sergi/go-diff",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sergi/go-diff@v1.4.0",
+            "UID": "2bd34ed162fd8893"
+          },
+          "Version": "v1.4.0",
+          "Digests": [
+            {
+              "Digest": "sha256:9ff48ff43e5a7757ce465fa5956c8df83eaaa141135cd64044a8f2636fca542c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/shirou/gopsutil/v4@v4.26.11",
+          "Name": "github.com/shirou/gopsutil/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/shirou/gopsutil/v4@v4.26.11",
+            "UID": "15a7b1e941c03c87"
+          },
+          "Version": "v4.26.11",
+          "Digests": [
+            {
+              "Digest": "sha256:a3566a2065034dcdcbd2ddb8e48127408dd8b28f04545ba737f29bd83a6a4ec7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/shopspring/decimal@v1.4.0",
+          "Name": "github.com/shopspring/decimal",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+            "UID": "edf0215c1ea62764"
+          },
+          "Version": "v1.4.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6f1977ed1c170649664e2d02efd25f5c21010f572aa87b746db801006169f359",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/sirupsen/logrus@v1.10.2",
+          "Name": "github.com/sirupsen/logrus",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
+            "UID": "ffe3899dfd22c99c"
+          },
+          "Version": "v1.10.2",
+          "Digests": [
+            {
+              "Digest": "sha256:1b64840fbdffaab02ee98c1b771383ea978b902048df3ecbfb29091535c9041a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/skeema/knownhosts@v1.3.2",
+          "Name": "github.com/skeema/knownhosts",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/skeema/knownhosts@v1.3.2",
+            "UID": "f9c07c0b69919023"
+          },
+          "Version": "v1.3.2",
+          "Digests": [
+            {
+              "Digest": "sha256:1032fd9a07f8373c0c5c24df6b1483fe8fdae5fc43c3fc4bf67914dbc2637418",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spdx/gordf@v0.0.0-20250128162952-000978ccd6fb",
+          "Name": "github.com/spdx/gordf",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spdx/gordf@v0.0.0-20250128162952-000978ccd6fb",
+            "UID": "5f9834ab359f9110"
+          },
+          "Version": "v0.0.0-20250128162952-000978ccd6fb",
+          "Digests": [
+            {
+              "Digest": "sha256:ec6d82ceaf7b54e44ce71351ac3f2d490761a173d1b3cb3e3ad95ceecb7d4d2d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/spdx/tools-golang@v0.5.7",
+          "Name": "github.com/spdx/tools-golang",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/spdx/tools-golang@v0.5.7",
+            "UID": "2a1e502e73b78821"
+          },
+          "Version": "v0.5.7",
+          "Digests": [
+            {
+              "Digest": "sha256:fac59c2869e1c29def2dd32a3dc2dd03a40aebbf6f77ce9c2bd850587dc0c028",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+          "Name": "github.com/srwiley/oksvg",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+            "UID": "b5fde252dc963dc0"
+          },
+          "Version": "v0.0.0-20221011165216-be6e8873101c",
+          "Digests": [
+            {
+              "Digest": "sha256:926f06a6842eb74e5e6371a261611e75b4d3d2a9d2c6b0a3b156dbef2298d4a1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+          "Name": "github.com/srwiley/rasterx",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+            "UID": "f3d1e9a90130c467"
+          },
+          "Version": "v0.0.0-20220730225603-2ab79fcdd4ef",
+          "Digests": [
+            {
+              "Digest": "sha256:0a1e90f80654c4304256a76423c152a45c990ed09505cd9599e8dd36b9b9ad14",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tidwall/gjson@v1.21.3",
+          "Name": "github.com/tidwall/gjson",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tidwall/gjson@v1.21.3",
+            "UID": "85a40f773b29025a"
+          },
+          "Version": "v1.21.3",
+          "Digests": [
+            {
+              "Digest": "sha256:6d829fcdc3426d82724025f8e02fd496cc8e5a3286e2b83d85887dd53edc8b29",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tidwall/jsonc@v0.3.3",
+          "Name": "github.com/tidwall/jsonc",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tidwall/jsonc@v0.3.3",
+            "UID": "fef48b116f0af216"
+          },
+          "Version": "v0.3.3",
+          "Digests": [
+            {
+              "Digest": "sha256:45542a2f7c457c390a297203b2b062550884a41b71a0a6e631738d6f61ffcb6c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tidwall/match@v1.2.0",
+          "Name": "github.com/tidwall/match",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tidwall/match@v1.2.0",
+            "UID": "fd5b18ccaa282ea7"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:d29b7c16590ec233767cfb786c89780683716fdf2018737639b1440e4adf6673",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tidwall/pretty@v1.3.1",
+          "Name": "github.com/tidwall/pretty",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tidwall/pretty@v1.3.1",
+            "UID": "99d8e198667aa0a1"
+          },
+          "Version": "v1.3.1",
+          "Digests": [
+            {
+              "Digest": "sha256:4c1b995cd994f43b03b97ac0882e9bae8e5c1f27cd4e47049322526d7eedb31b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tidwall/sjson@v1.2.12",
+          "Name": "github.com/tidwall/sjson",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tidwall/sjson@v1.2.12",
+            "UID": "7faad16f7c00f59d"
+          },
+          "Version": "v1.2.12",
+          "Digests": [
+            {
+              "Digest": "sha256:75572dd9758c0d82b54e0a8f660cddd464736398f553b091a6b91f37f4b79a90",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tink-crypto/tink-go/v2@v2.9.0",
+          "Name": "github.com/tink-crypto/tink-go/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tink-crypto/tink-go/v2@v2.9.0",
+            "UID": "bfe661c4f0004815"
+          },
+          "Version": "v2.9.0",
+          "Digests": [
+            {
+              "Digest": "sha256:baf8e04b52180c1e338432b4668c3c64507bdc88f3300a12a96d099059ef92b7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tklauser/go-sysconf@v0.4.0",
+          "Name": "github.com/tklauser/go-sysconf",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tklauser/go-sysconf@v0.4.0",
+            "UID": "faa45c6b014660b3"
+          },
+          "Version": "v0.4.0",
+          "Digests": [
+            {
+              "Digest": "sha256:ec7d2e00dfbb464c1645ac616170cba9ae55dcb3eb25e57cc260fd7515203d05",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tklauser/numcpus@v0.12.0",
+          "Name": "github.com/tklauser/numcpus",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tklauser/numcpus@v0.12.0",
+            "UID": "3cd535f204f30548"
+          },
+          "Version": "v0.12.0",
+          "Digests": [
+            {
+              "Digest": "sha256:351f39a9dbc703da45b1edf1df0795674af4493f11ea5e511db66b9516aaa1be",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/tonistiigi/go-csvvalue@v0.0.0-20240814133006-030d3b2625d0",
+          "Name": "github.com/tonistiigi/go-csvvalue",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/tonistiigi/go-csvvalue@v0.0.0-20240814133006-030d3b2625d0",
+            "UID": "a2974d231f042897"
+          },
+          "Version": "v0.0.0-20240814133006-030d3b2625d0",
+          "Digests": [
+            {
+              "Digest": "sha256:d9fdf4e01d742da65d07c9245446a85ef00c55a9f6b65f4088ae06d2876342d1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/ulikunitz/xz@v0.5.16",
+          "Name": "github.com/ulikunitz/xz",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/ulikunitz/xz@v0.5.16",
+            "UID": "763f66ff872b34ac"
+          },
+          "Version": "v0.5.16",
+          "Digests": [
+            {
+              "Digest": "sha256:95de8dcb24a3c79968c152b026f3112e75b99f1297ff19e94a215867f2f1babd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/urfave/cli/v3@v3.15.1",
+          "Name": "github.com/urfave/cli/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/urfave/cli/v3@v3.15.1",
+            "UID": "334428ba93161940"
+          },
+          "Version": "v3.15.1",
+          "Digests": [
+            {
+              "Digest": "sha256:883ec787b998fa6fda3fd58c5b0693315d07b6c2376c4b29822ac25bdb1c093e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/xanzy/ssh-agent@v0.3.3",
+          "Name": "github.com/xanzy/ssh-agent",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/xanzy/ssh-agent@v0.3.3",
+            "UID": "2006d56a1f109c6e"
+          },
+          "Version": "v0.3.3",
+          "Digests": [
+            {
+              "Digest": "sha256:fbfd79a497e0fd1b13c6a61c5fa7c7a8e5d9c3030ffb657261625e58cdaa4053",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/xeipuuv/gojsonpointer@v0.0.0-20190905194746-02993c407bfb",
+          "Name": "github.com/xeipuuv/gojsonpointer",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/xeipuuv/gojsonpointer@v0.0.0-20190905194746-02993c407bfb",
+            "UID": "b191acf984ede77c"
+          },
+          "Version": "v0.0.0-20190905194746-02993c407bfb",
+          "Digests": [
+            {
+              "Digest": "sha256:cc658502d88c732af2507a148d4257d3f96dd47dbe8b629ada7f83dc322648da",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/xeipuuv/gojsonreference@v0.0.0-20180127040603-bd5ef7bd5415",
+          "Name": "github.com/xeipuuv/gojsonreference",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/xeipuuv/gojsonreference@v0.0.0-20180127040603-bd5ef7bd5415",
+            "UID": "b1284402e64b6720"
+          },
+          "Version": "v0.0.0-20180127040603-bd5ef7bd5415",
+          "Digests": [
+            {
+              "Digest": "sha256:133256807a2fa27b7b36c723a40c57b0303c4bc04c62f7bc639fbb72e444ed1d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/xeipuuv/gojsonschema@v1.2.0",
+          "Name": "github.com/xeipuuv/gojsonschema",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/xeipuuv/gojsonschema@v1.2.0",
+            "UID": "a957fd81b7ae8f7d"
+          },
+          "Version": "v1.2.0",
+          "Digests": [
+            {
+              "Digest": "sha256:2e160946cf8be1f06d8d951fb92648286795bb4411cbc7b95e2ec3d7b53167be",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/xhit/go-str2duration/v2@v2.1.0",
+          "Name": "github.com/xhit/go-str2duration/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/xhit/go-str2duration/v2@v2.1.0",
+            "UID": "6bee5ea3bd363745"
+          },
+          "Version": "v2.1.0",
+          "Digests": [
+            {
+              "Digest": "sha256:971925734d83ae1eb29ea5fe0dd3f2a79a4228b510a514fc6e9f1876ed81b2d7",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/xo/terminfo@v0.0.0-20220910002029-abceb7e1c41e",
+          "Name": "github.com/xo/terminfo",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/xo/terminfo@v0.0.0-20220910002029-abceb7e1c41e",
+            "UID": "b959627a69e8c4a7"
+          },
+          "Version": "v0.0.0-20220910002029-abceb7e1c41e",
+          "Digests": [
+            {
+              "Digest": "sha256:2551b8e11b32681f53d8a2076af305fe9a4964d1bd669ca286f09dd30d74d67a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/yosida95/uritemplate/v3@v3.0.2",
+          "Name": "github.com/yosida95/uritemplate/v3",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/yosida95/uritemplate/v3@v3.0.2",
+            "UID": "106cf51f7a0b6589"
+          },
+          "Version": "v3.0.2",
+          "Digests": [
+            {
+              "Digest": "sha256:11ddceca3f72ae68bdd3cefe35ccee2f9070908738c2f4dbe7320cf9424f1b3e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/yuin/goldmark@v1.8.5",
+          "Name": "github.com/yuin/goldmark",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/yuin/goldmark@v1.8.5",
+            "UID": "75844b87106d37d6"
+          },
+          "Version": "v1.8.5",
+          "Digests": [
+            {
+              "Digest": "sha256:afa37969f579aa3ff94b8513721f1a8191c9f14c4d08cc17ed68e49096a6d8d0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/yuin/goldmark-emoji@v1.0.6",
+          "Name": "github.com/yuin/goldmark-emoji",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.6",
+            "UID": "f42072cdbba91e43"
+          },
+          "Version": "v1.0.6",
+          "Digests": [
+            {
+              "Digest": "sha256:4167c5d8561a5f02fbe2d7c6396e62cde8997a9503ae80c97d6b9b408f474c7b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.etcd.io/bbolt@v1.5.0",
+          "Name": "go.etcd.io/bbolt",
+          "Identifier": {
+            "PURL": "pkg:golang/go.etcd.io/bbolt@v1.5.0",
+            "UID": "a9ebfc4a4fb20373"
+          },
+          "Version": "v1.5.0",
+          "Digests": [
+            {
+              "Digest": "sha256:4bb18097b171bf5db2a216f015f21b40218359b41bb4318f113e0ffdb0f89715",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.opentelemetry.io/auto/sdk@v1.2.1",
+          "Name": "go.opentelemetry.io/auto/sdk",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1",
+            "UID": "2ee4fadcc07dac85"
+          },
+          "Version": "v1.2.1",
+          "Digests": [
+            {
+              "Digest": "sha256:8d7b272782e69ea775d64c24055d8b80ba053192a2cdb0a2e5f359fe2a5a67ae",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+          "Name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+            "UID": "4660a204f8c1921c"
+          },
+          "Version": "v0.71.0",
+          "Digests": [
+            {
+              "Digest": "sha256:de0ec1f74533065b480caab5ff99ab4c6c539ce1435742023a12e8c6267c8e58",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel@v1.47.0",
+          "Name": "go.opentelemetry.io/otel",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel@v1.47.0",
+            "UID": "9dd1c993bbf59c20"
+          },
+          "Version": "v1.47.0",
+          "Digests": [
+            {
+              "Digest": "sha256:8fb00b27fce0912ed9e9a7895b4f69f150bdf34e1b0be3e97937c20f85cf9ce3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/log@v1.47.0",
+          "Name": "go.opentelemetry.io/otel/log",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/log@v1.47.0",
+            "UID": "bbed5bb7e6881261"
+          },
+          "Version": "v1.47.0",
+          "Digests": [
+            {
+              "Digest": "sha256:70e4d2d4270b6d241e64a6a7189fb426917ffade0f10b8b73b76db97696a09c2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/metric@v1.47.0",
+          "Name": "go.opentelemetry.io/otel/metric",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/metric@v1.47.0",
+            "UID": "61b237bbd0c26f6"
+          },
+          "Version": "v1.47.0",
+          "Digests": [
+            {
+              "Digest": "sha256:e0fa6d6a5757c7711ab755e3319ebca4f244b39c2b8657a672d644f5add47566",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.opentelemetry.io/otel/trace@v1.47.0",
+          "Name": "go.opentelemetry.io/otel/trace",
+          "Identifier": {
+            "PURL": "pkg:golang/go.opentelemetry.io/otel/trace@v1.47.0",
+            "UID": "fc580b36b30f6c8c"
+          },
+          "Version": "v1.47.0",
+          "Digests": [
+            {
+              "Digest": "sha256:24e8d7fce722f0af7840775da3e6db7f26bf022fe77fafddb7d65fac53564ab3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.uber.org/multierr@v1.11.0",
+          "Name": "go.uber.org/multierr",
+          "Identifier": {
+            "PURL": "pkg:golang/go.uber.org/multierr@v1.11.0",
+            "UID": "16c7aad0bcfda20d"
+          },
+          "Version": "v1.11.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6e55d72644b14927c1541942efaa71a9e3be2cddda0df2d0a3edf4f7126cb4ed",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.uber.org/zap@v1.28.0",
+          "Name": "go.uber.org/zap",
+          "Identifier": {
+            "PURL": "pkg:golang/go.uber.org/zap@v1.28.0",
+            "UID": "5e6d0d448b23041b"
+          },
+          "Version": "v1.28.0",
+          "Digests": [
+            {
+              "Digest": "sha256:219cda3f516fef7fd3fe904c2e4e15bad3e5dfab8d0be392521dc92c6dc5223a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.yaml.in/yaml/v2@v2.4.4",
+          "Name": "go.yaml.in/yaml/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/go.yaml.in/yaml/v2@v2.4.4",
+            "UID": "16b0f02601ba0ef6"
+          },
+          "Version": "v2.4.4",
+          "Digests": [
+            {
+              "Digest": "sha256:b6ec9dd0ffb63a7b7f77a7b6ae5ddb7baee0a152b847a75e5710945f9bf23da4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.yaml.in/yaml/v4@v4.0.0",
+          "Name": "go.yaml.in/yaml/v4",
+          "Identifier": {
+            "PURL": "pkg:golang/go.yaml.in/yaml/v4@v4.0.0",
+            "UID": "b655482fccc0e2c"
+          },
+          "Version": "v4.0.0",
+          "Digests": [
+            {
+              "Digest": "sha256:fcb1b5a4d3bce19e25eb4de3ff1327ebd09c4b939884c43f7fb9762e84141aec",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.60.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.60.0",
+            "UID": "1892b55778cd3b0c"
+          },
+          "Version": "v0.60.0",
+          "Digests": [
+            {
+              "Digest": "sha256:65930a7384c94c1ef75d4e87ddc7c0948e5b3964e79f8ec3530028a79d95bff2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/image@v0.45.0",
+          "Name": "golang.org/x/image",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/image@v0.45.0",
+            "UID": "a1d6e6a42565005f"
+          },
+          "Version": "v0.45.0",
+          "Digests": [
+            {
+              "Digest": "sha256:14c6f59d36c7e47f6f179e52ae2407805c391a734bf4983a2f6e41c172b3841d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/mod@v0.42.0",
+          "Name": "golang.org/x/mod",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/mod@v0.42.0",
+            "UID": "9928650edb0df7e3"
+          },
+          "Version": "v0.42.0",
+          "Digests": [
+            {
+              "Digest": "sha256:20278bdedd8bdf496348f1c7c439d1e1fa95701b7fcd1db32406fd8ee6af9908",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/net@v0.64.0",
+          "Name": "golang.org/x/net",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/net@v0.64.0",
+            "UID": "139b1cbe2be742b6"
+          },
+          "Version": "v0.64.0",
+          "Digests": [
+            {
+              "Digest": "sha256:e7789fae1133a7e38d2b7d2c9010a98ecd2e719ca7fde22959486a4108eb14d3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/oauth2@v0.37.0",
+          "Name": "golang.org/x/oauth2",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/oauth2@v0.37.0",
+            "UID": "75979b8dce785790"
+          },
+          "Version": "v0.37.0",
+          "Digests": [
+            {
+              "Digest": "sha256:25495cc40f2802d6ae2df887f055f6fc590058701d8b442d18219cfa1a1f13df",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sync@v0.25.0",
+          "Name": "golang.org/x/sync",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sync@v0.25.0",
+            "UID": "b99b3e2ed2c85687"
+          },
+          "Version": "v0.25.0",
+          "Digests": [
+            {
+              "Digest": "sha256:7499e27ebd27315f3f4819c1bdda387921869eb7373b8145c7a22abed2dc991b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sys@v0.51.0",
+          "Name": "golang.org/x/sys",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sys@v0.51.0",
+            "UID": "978045a6b8e3c38d"
+          },
+          "Version": "v0.51.0",
+          "Digests": [
+            {
+              "Digest": "sha256:1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/telemetry@v0.0.0-20261009151841-97e8ea77aa2a",
+          "Name": "golang.org/x/telemetry",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/telemetry@v0.0.0-20261009151841-97e8ea77aa2a",
+            "UID": "af8bbb2f699f0f75"
+          },
+          "Version": "v0.0.0-20261009151841-97e8ea77aa2a",
+          "Digests": [
+            {
+              "Digest": "sha256:c27bde301287c31f3f9c86fc5984f93fdbed79f7573af216c73c9c0a47399fa4",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/term@v0.49.0",
+          "Name": "golang.org/x/term",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/term@v0.49.0",
+            "UID": "87870332594bb303"
+          },
+          "Version": "v0.49.0",
+          "Digests": [
+            {
+              "Digest": "sha256:a16dca56500d8a3757102e796e0a1a35d51e3f94703e3dd695f73e238d6adfe5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/text@v0.44.0",
+          "Name": "golang.org/x/text",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/text@v0.44.0",
+            "UID": "5b76282d3cfcdd77"
+          },
+          "Version": "v0.44.0",
+          "Digests": [
+            {
+              "Digest": "sha256:608b5da7f9903469ec9ab82971d039c90ddb9d1c427e8fd38ff881c865bd186a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/time@v0.15.0",
+          "Name": "golang.org/x/time",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/time@v0.15.0",
+            "UID": "32ba78cf7f25f233"
+          },
+          "Version": "v0.15.0",
+          "Digests": [
+            {
+              "Digest": "sha256:6dbae9f2dddb1947853b1d3ca6fb0c6114c2552324f3dbb8b4a6cd3996e9f3c5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/tools@v0.52.0",
+          "Name": "golang.org/x/tools",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/tools@v0.52.0",
+            "UID": "5ae7cf67d834bb5"
+          },
+          "Version": "v0.52.0",
+          "Digests": [
+            {
+              "Digest": "sha256:af2c60e14eb7a1a51893bb8e2d3177ee7e377f8aa0b46bea5782288add41684b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/vuln@v1.6.0",
+          "Name": "golang.org/x/vuln",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/vuln@v1.6.0",
+            "UID": "ddaa29ac6b056c48"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:15e30ef519bf1f0c9db8eced6ef29c3b0fb3bc310faf82386903527debc570a6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/xerrors@v0.0.0-20240903120638-7835f813f4da",
+          "Name": "golang.org/x/xerrors",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/xerrors@v0.0.0-20240903120638-7835f813f4da",
+            "UID": "40c065977c4f03a"
+          },
+          "Version": "v0.0.0-20240903120638-7835f813f4da",
+          "Digests": [
+            {
+              "Digest": "sha256:9e82161d798f1f120bb6ab4238f2214add00070b249192a30f76d71a7646a4d6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "google.golang.org/genproto/googleapis/api@v0.0.0-20260921155816-b14227669459",
+          "Name": "google.golang.org/genproto/googleapis/api",
+          "Identifier": {
+            "PURL": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260921155816-b14227669459",
+            "UID": "14c8246d48e7d492"
+          },
+          "Version": "v0.0.0-20260921155816-b14227669459",
+          "Digests": [
+            {
+              "Digest": "sha256:192f4e22dfe3edcf1bbc18d83609ca432b157e657b7b88ccd07f192bde46e2df",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459",
+          "Name": "google.golang.org/genproto/googleapis/rpc",
+          "Identifier": {
+            "PURL": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459",
+            "UID": "d8b5acf827b97549"
+          },
+          "Version": "v0.0.0-20260921155816-b14227669459",
+          "Digests": [
+            {
+              "Digest": "sha256:6f4c426a17f714ada6d82bf4a78bd3a3318f5a7702bcb7f057ce94360f31594f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "google.golang.org/grpc@v1.86.0",
+          "Name": "google.golang.org/grpc",
+          "Identifier": {
+            "PURL": "pkg:golang/google.golang.org/grpc@v1.86.0",
+            "UID": "9c173e0bd471ac01"
+          },
+          "Version": "v1.86.0",
+          "Digests": [
+            {
+              "Digest": "sha256:e9f8d0d9d3fbd2bd6d044d21bbef49c13a894053380edc163ff9e1db5cadf7b9",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "google.golang.org/protobuf@v1.36.12",
+          "Name": "google.golang.org/protobuf",
+          "Identifier": {
+            "PURL": "pkg:golang/google.golang.org/protobuf@v1.36.12",
+            "UID": "552e9c589449d256"
+          },
+          "Version": "v1.36.12",
+          "Digests": [
+            {
+              "Digest": "sha256:a4938a0c33b279712b52ba028a11407792d0bb05c14a9567286ae3e68fdfc317",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "gopkg.in/ini.v1@v1.67.3",
+          "Name": "gopkg.in/ini.v1",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/ini.v1@v1.67.3",
+            "UID": "ebbcb19af5e90c84"
+          },
+          "Version": "v1.67.3",
+          "Digests": [
+            {
+              "Digest": "sha256:88cf4b873e4c4521a11d5186c02bb31bd28ef0fa22ac25e3fe6fea4e6389250c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "gopkg.in/warnings.v0@v0.1.2",
+          "Name": "gopkg.in/warnings.v0",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/warnings.v0@v0.1.2",
+            "UID": "b077e48671ffe7d7"
+          },
+          "Version": "v0.1.2",
+          "Digests": [
+            {
+              "Digest": "sha256:c055d56c563c0d8e7fc4e7b510289674a0b3665c60b2171854d9011ecb4044c1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "gopkg.in/yaml.v3@v3.0.1",
+          "Name": "gopkg.in/yaml.v3",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+            "UID": "8c933f075e7572e6"
+          },
+          "Version": "v3.0.1",
+          "Digests": [
+            {
+              "Digest": "sha256:7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "modernc.org/libc@v1.75.7",
+          "Name": "modernc.org/libc",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/libc@v1.75.7",
+            "UID": "20dc9498479fd119"
+          },
+          "Version": "v1.75.7",
+          "Digests": [
+            {
+              "Digest": "sha256:a370d33fdff4a7da4a998d9608a41ac925bac0889984d33bc1cda5528ca17dec",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "modernc.org/mathutil@v1.7.1",
+          "Name": "modernc.org/mathutil",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/mathutil@v1.7.1",
+            "UID": "7911077e89b3a552"
+          },
+          "Version": "v1.7.1",
+          "Digests": [
+            {
+              "Digest": "sha256:18265519775a37c813a81d4c7ffbaca7563f852aa0236bc01863f88d9302c4e5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "modernc.org/memory@v1.12.1",
+          "Name": "modernc.org/memory",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/memory@v1.12.1",
+            "UID": "12544f90ba8fd3f2"
+          },
+          "Version": "v1.12.1",
+          "Digests": [
+            {
+              "Digest": "sha256:9c53225aba52b6065cccd97a5c8f469c893fad68582321c651a474e2919ba7d8",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "modernc.org/sqlite@v1.59.0",
+          "Name": "modernc.org/sqlite",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/sqlite@v1.59.0",
+            "UID": "1089c96d8260a436"
+          },
+          "Version": "v1.59.0",
+          "Digests": [
+            {
+              "Digest": "sha256:5f57acd46a6a0654bfe53faf6cce072d475a6bc3ad431e3af03176bebc7edfc0",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "osv.dev/bindings/go@v0.0.0-20261104004344-f40ffd96500c",
+          "Name": "osv.dev/bindings/go",
+          "Identifier": {
+            "PURL": "pkg:golang/osv.dev/bindings/go@v0.0.0-20261104004344-f40ffd96500c",
+            "UID": "f10b58bf1741d7e1"
+          },
+          "Version": "v0.0.0-20261104004344-f40ffd96500c",
+          "Digests": [
+            {
+              "Digest": "sha256:3ac3d74257f6e316a77d820f9c7da774158d8a1a0dc7dd34f52673a0e9851329",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "sigs.k8s.io/yaml@v1.6.0",
+          "Name": "sigs.k8s.io/yaml",
+          "Identifier": {
+            "PURL": "pkg:golang/sigs.k8s.io/yaml@v1.6.0",
+            "UID": "9bb87145e259dc47"
+          },
+          "Version": "v1.6.0",
+          "Digests": [
+            {
+              "Digest": "sha256:1bc7e46cc48016a8041608786f5c26b730e78a8c4509481366195b8f93fd418b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "www.velocidex.com/golang/go-ntfs@v0.2.1",
+          "Name": "www.velocidex.com/golang/go-ntfs",
+          "Identifier": {
+            "PURL": "pkg:golang/www.velocidex.com/golang/go-ntfs@v0.2.1",
+            "UID": "6d6a3bed8d225ecd"
+          },
+          "Version": "v0.2.1",
+          "Digests": [
+            {
+              "Digest": "sha256:f6848dd02a4165398cef9178704a5474088e5b9e5a7e3d1900ba6f46df1c059c",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "www.velocidex.com/golang/regparser@v0.0.0-20250203141505-31e704a67ef7",
+          "Name": "www.velocidex.com/golang/regparser",
+          "Identifier": {
+            "PURL": "pkg:golang/www.velocidex.com/golang/regparser@v0.0.0-20250203141505-31e704a67ef7",
+            "UID": "d91e6f33956525f1"
+          },
+          "Version": "v0.0.0-20250203141505-31e704a67ef7",
+          "Digests": [
+            {
+              "Digest": "sha256:04c5ffdfbb18c17fbc2611edf9835b3df6f1edd5c6d70d4bd665e89cd06d8edd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    }
+  ]
+}

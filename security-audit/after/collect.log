@@ -1,0 +1,61 @@
+web 55
+celery_worker 55
+celery_beat 55
+ai_service 99
+scanner_broker 7
+osv_refresh 68
+backend-local 60
+ml-local 86
+Scanning dir /inventory
+Starting filesystem walk for root: /
+Scanned /inventory/ai_service/requirements.txt file and found 99 packages
+Scanned /inventory/backend-local/requirements.txt file and found 60 packages
+Scanned /inventory/cdn/package-lock.json file and found 8 packages
+Scanned /inventory/celery_beat/requirements.txt file and found 55 packages
+Scanned /inventory/celery_worker/requirements.txt file and found 55 packages
+Scanned /inventory/frontend/package-lock.json file and found 65 packages
+Scanned /inventory/ml-local/requirements.txt file and found 86 packages
+Scanned /inventory/osv_refresh/requirements.txt file and found 68 packages
+Scanned /inventory/scanner_broker/requirements.txt file and found 7 packages
+Scanned /inventory/web/requirements.txt file and found 55 packages
+End status: 45 dirs visited, 79 inodes visited, 10 Extract calls, 197.032861ms elapsed, 197.033219ms wall time
+Loaded npm local db from /home/scanner/.cache/osv-scalibr/npm/all.zip
+Loaded PyPI local db from /home/scanner/.cache/osv-scalibr/PyPI/all.zip
+2026-12-29T14:45:20Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:21Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:21Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-29T14:45:21Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:22Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:22Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:22Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-29T14:45:22Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:23Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:23Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:23Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-29T14:45:23Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:24Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:24Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:24Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=88
+2026-12-29T14:45:24Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:26Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:26Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:26Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-29T14:45:26Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:27Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:27Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:27Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=121
+2026-12-29T14:45:27Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:28Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:28Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T14:45:28Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=145
+2026-12-29T14:45:28Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T14:45:30Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:30Z	INFO	Detected OS	family="alpine" version="3.22.8"
+2026-12-29T14:45:30Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.22" repository="" pkg_num=20
+ vibeshiledai-osv_refresh-1 Copying vibeshiledai-osv_refresh-1:/usr/local/bin/gitleaks to C:\Users\Ayush Shah\Desktop\vibeshiled AI\security-audit\after\tmp2iu2ob7v
+ vibeshiledai-osv_refresh-1 Copied vibeshiledai-osv_refresh-1:/usr/local/bin/gitleaks to C:\Users\Ayush Shah\Desktop\vibeshiled AI\security-audit\after\tmp2iu2ob7v
+ vibeshiledai-osv_refresh-1 Copying vibeshiledai-osv_refresh-1:/usr/local/bin/osv-scanner to C:\Users\Ayush Shah\Desktop\vibeshiled AI\security-audit\after\tmp2iu2ob7v
+ vibeshiledai-osv_refresh-1 Copied vibeshiledai-osv_refresh-1:/usr/local/bin/osv-scanner to C:\Users\Ayush Shah\Desktop\vibeshiled AI\security-audit\after\tmp2iu2ob7v
+2026-12-29T14:45:31Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:45:31Z	INFO	Number of language-specific files	num=2
+2026-12-29T14:45:31Z	INFO	[gobinary] Detecting vulnerabilities...

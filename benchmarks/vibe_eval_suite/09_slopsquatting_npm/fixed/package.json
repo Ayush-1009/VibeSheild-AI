@@ -1,0 +1,9 @@
+{
+  "name": "vibe-eval-npm-fixed",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^4.21.2",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  }
+}

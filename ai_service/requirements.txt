@@ -1,0 +1,25 @@
+# Web & Validation
+fastapi>=0.170.2,<1
+starlette>=1.6,<2
+uvicorn[standard]>=0.34,<0.35
+pydantic>=2.10,<3.0
+httpx>=0.28,<0.29
+python-dotenv>=1.0,<2.0
+
+# Database & Vector RAG
+psycopg[binary]>=3.2,<4.0
+pgvector>=0.3,<0.4
+
+# ML Inference & Embeddings
+numpy>=1.26,<3.0
+pandas>=2.2,<3.0
+scikit-learn>=1.5,<1.7
+xgboost-cpu==2.1.4; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==2.1.4; sys_platform != "linux" or platform_machine != "x86_64"
+joblib>=1.4,<2.0
+sentence-transformers>=6.3,<7
+transformers>=5.27.1,<6
+torch>=2.16,<3
+
+# LLM Gateway (Gemini -> Groq -> Ollama failover)
+litellm>=1.55,<2.0

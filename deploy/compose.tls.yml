@@ -1,0 +1,9 @@
+# Supply a trusted cert.pem (full chain) and key.pem. No development fallback.
+services:
+  web:
+    environment:
+      LOCAL_TLS: "0"
+    volumes:
+      - ${TLS_CERT_DIR:?Provide a certificate directory}:/tls:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket, ssl; s=ssl.create_default_context().wrap_socket(socket.create_connection(('127.0.0.1',8000)),server_hostname='${TLS_HOST:?Provide the certificate hostname}'); s.sendall(b'GET /healthz/ HTTP/1.0\\r\\nHost: ${TLS_HOST}\\r\\n\\r\\n'); assert b' 200 ' in s.recv(100)"]

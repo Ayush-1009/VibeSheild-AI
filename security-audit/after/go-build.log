@@ -1,0 +1,777 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.05kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [downloads 1/4] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#4 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 207B done
+#5 DONE 0.0s
+
+#6 [tools 2/5] RUN python -c "import urllib.request; urllib.request.urlretrieve('https://go.dev/dl/go1.27.5.linux-amd64.tar.gz','/tmp/go.tgz')"     && case "amd64" in       amd64) SHA=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91 ;;       arm64) SHA=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb ;;       *) exit 1 ;; esac     && echo "$SHA  /tmp/go.tgz" | sha256sum -c -     && tar -C /usr/local -xzf /tmp/go.tgz
+#6 ...
+
+#7 [stage-1  2/11] RUN apt-get update && apt-get install -y --no-install-recommends git jq && rm -rf /var/lib/apt/lists/*
+#7 1.297 Hit:1 http://deb.debian.org/debian trixie InRelease
+#7 1.604 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#7 1.987 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#7 2.072 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#7 6.489 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#7 6.526 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [328 kB]
+#7 7.081 Fetched 10.1 MB in 6s (1611 kB/s)
+#7 7.081 Reading package lists...
+#7 7.557 Reading package lists...
+#7 8.034 Building dependency tree...
+#7 8.149 Reading state information...
+#7 8.298 The following additional packages will be installed:
+#7 8.298   git-man libbrotli1 libcom-err2 libcurl3t64-gnutls liberror-perl libexpat1
+#7 8.298   libgdbm-compat4t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0 libjq1
+#7 8.298   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2 libnghttp2-14
+#7 8.298   libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8 libonig5 libp11-kit0
+#7 8.298   libperl5.40 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64
+#7 8.299   libtasn1-6 libunistring5 perl perl-modules-5.40
+#7 8.300 Suggested packages:
+#7 8.300   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#7 8.300   git-svn gnutls-bin krb5-doc krb5-user sensible-utils perl-doc
+#7 8.300   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#7 8.300   libtap-harness-archive-perl
+#7 8.300 Recommended packages:
+#7 8.300   patch less ssh-client krb5-locales libldap-common publicsuffix
+#7 8.300   libsasl2-modules
+#7 8.446 The following NEW packages will be installed:
+#7 8.446   git git-man jq libbrotli1 libcom-err2 libcurl3t64-gnutls liberror-perl
+#7 8.446   libexpat1 libgdbm-compat4t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0
+#7 8.446   libjq1 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2
+#7 8.446   libnghttp2-14 libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8 libonig5
+#7 8.447   libp11-kit0 libperl5.40 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db
+#7 8.447   libssh2-1t64 libtasn1-6 libunistring5 perl perl-modules-5.40
+#7 8.645 0 upgraded, 34 newly installed, 0 to remove and 0 not upgraded.
+#7 8.645 Need to get 24.1 MB of archives.
+#7 8.645 After this operation, 120 MB of additional disk space will be used.
+#7 8.645 Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+#7 8.925 Get:2 http://deb.debian.org/debian trixie/main amd64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+#7 12.50 Get:3 http://deb.debian.org/debian trixie/main amd64 libgdbm-compat4t64 amd64 1.24-2 [50.3 kB]
+#7 12.56 Get:4 http://deb.debian.org/debian trixie/main amd64 libperl5.40 amd64 5.40.1-6+deb13u1 [4326 kB]
+#7 16.71 Get:5 http://deb.debian.org/debian trixie/main amd64 perl amd64 5.40.1-6+deb13u1 [268 kB]
+#7 17.06 Get:6 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+#7 17.20 Get:7 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+#7 17.86 Get:8 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+#7 17.93 Get:9 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+#7 18.84 Get:10 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+#7 18.96 Get:11 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+#7 20.67 Get:12 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+#7 20.73 Get:13 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+#7 20.80 Get:14 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+#7 20.84 Get:15 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+#7 20.84 Get:16 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+#7 20.99 Get:17 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+#7 21.11 Get:18 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+#7 21.11 Get:19 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+#7 21.17 Get:20 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+#7 21.28 Get:21 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+#7 21.29 Get:22 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+#7 21.31 Get:23 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+#7 21.35 Get:24 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+#7 21.35 Get:25 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+#7 21.37 Get:26 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+#7 21.40 Get:27 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+#7 21.57 Get:28 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+#7 21.68 Get:29 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+#7 21.70 Get:30 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#7 22.23 Get:31 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+#7 26.59 Get:32 http://deb.debian.org/debian trixie/main amd64 libonig5 amd64 6.9.9-1+b1 [189 kB]
+#7 26.70 Get:33 http://deb.debian.org/debian trixie/main amd64 libjq1 amd64 1.7.1-6+deb13u4 [168 kB]
+#7 26.82 Get:34 http://deb.debian.org/debian trixie/main amd64 jq amd64 1.7.1-6+deb13u4 [78.9 kB]
+#7 27.02 debconf: unable to initialize frontend: Dialog
+#7 27.02 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#7 27.02 debconf: falling back to frontend: Readline
+#7 27.02 debconf: unable to initialize frontend: Readline
+#7 27.02 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 34.)
+#7 27.02 debconf: falling back to frontend: Teletype
+#7 27.02 debconf: unable to initialize frontend: Teletype
+#7 27.02 debconf: (This frontend requires a controlling tty.)
+#7 27.02 debconf: falling back to frontend: Noninteractive
+#7 28.01 Fetched 24.1 MB in 18s (1308 kB/s)
+#7 28.05 Selecting previously unselected package libexpat1:amd64.
+#7 28.05 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5657 files and directories currently installed.)
+#7 28.07 Preparing to unpack .../00-libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+#7 28.08 Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#7 28.14 Selecting previously unselected package perl-modules-5.40.
+#7 28.14 Preparing to unpack .../01-perl-modules-5.40_5.40.1-6+deb13u1_all.deb ...
+#7 28.14 Unpacking perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#7 28.36 Selecting previously unselected package libgdbm-compat4t64:amd64.
+#7 28.36 Preparing to unpack .../02-libgdbm-compat4t64_1.24-2_amd64.deb ...
+#7 28.36 Unpacking libgdbm-compat4t64:amd64 (1.24-2) ...
+#7 28.43 Selecting previously unselected package libperl5.40:amd64.
+#7 28.43 Preparing to unpack .../03-libperl5.40_5.40.1-6+deb13u1_amd64.deb ...
+#7 28.44 Unpacking libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+#7 28.66 Selecting previously unselected package perl.
+#7 28.66 Preparing to unpack .../04-perl_5.40.1-6+deb13u1_amd64.deb ...
+#7 28.67 Unpacking perl (5.40.1-6+deb13u1) ...
+#7 28.73 Selecting previously unselected package libbrotli1:amd64.
+#7 28.73 Preparing to unpack .../05-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+#7 28.74 Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#7 28.83 Selecting previously unselected package libunistring5:amd64.
+#7 28.83 Preparing to unpack .../06-libunistring5_1.3-2_amd64.deb ...
+#7 28.84 Unpacking libunistring5:amd64 (1.3-2) ...
+#7 28.94 Selecting previously unselected package libidn2-0:amd64.
+#7 28.94 Preparing to unpack .../07-libidn2-0_2.3.8-2_amd64.deb ...
+#7 28.95 Unpacking libidn2-0:amd64 (2.3.8-2) ...
+#7 29.02 Selecting previously unselected package libp11-kit0:amd64.
+#7 29.02 Preparing to unpack .../08-libp11-kit0_0.25.5-3_amd64.deb ...
+#7 29.02 Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+#7 29.12 Selecting previously unselected package libtasn1-6:amd64.
+#7 29.13 Preparing to unpack .../09-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+#7 29.13 Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+#7 29.20 Selecting previously unselected package libgnutls30t64:amd64.
+#7 29.20 Preparing to unpack .../10-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+#7 29.21 Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+#7 29.30 Selecting previously unselected package libkrb5support0:amd64.
+#7 29.30 Preparing to unpack .../11-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+#7 29.31 Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+#7 29.37 Selecting previously unselected package libcom-err2:amd64.
+#7 29.37 Preparing to unpack .../12-libcom-err2_1.47.2-3+b12_amd64.deb ...
+#7 29.38 Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+#7 29.44 Selecting previously unselected package libk5crypto3:amd64.
+#7 29.44 Preparing to unpack .../13-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+#7 29.45 Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+#7 29.51 Selecting previously unselected package libkeyutils1:amd64.
+#7 29.51 Preparing to unpack .../14-libkeyutils1_1.6.3-6_amd64.deb ...
+#7 29.52 Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+#7 29.59 Selecting previously unselected package libkrb5-3:amd64.
+#7 29.59 Preparing to unpack .../15-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+#7 29.59 Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+#7 29.68 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#7 29.68 Preparing to unpack .../16-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+#7 29.69 Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+#7 29.74 Selecting previously unselected package libsasl2-modules-db:amd64.
+#7 29.74 Preparing to unpack .../17-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+#7 29.75 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#7 29.82 Selecting previously unselected package libsasl2-2:amd64.
+#7 29.82 Preparing to unpack .../18-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+#7 29.82 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#7 29.89 Selecting previously unselected package libldap2:amd64.
+#7 29.89 Preparing to unpack .../19-libldap2_2.6.10+dfsg-1_amd64.deb ...
+#7 29.90 Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+#7 29.97 Selecting previously unselected package libnghttp2-14:amd64.
+#7 29.97 Preparing to unpack .../20-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+#7 29.98 Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+#7 30.04 Selecting previously unselected package libnghttp3-9:amd64.
+#7 30.04 Preparing to unpack .../21-libnghttp3-9_1.8.0-1_amd64.deb ...
+#7 30.05 Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+#7 30.11 Selecting previously unselected package libngtcp2-16:amd64.
+#7 30.11 Preparing to unpack .../22-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+#7 30.12 Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#7 30.19 Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+#7 30.19 Preparing to unpack .../23-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+#7 30.20 Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#7 30.27 Selecting previously unselected package libpsl5t64:amd64.
+#7 30.27 Preparing to unpack .../24-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+#7 30.28 Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#7 30.34 Selecting previously unselected package librtmp1:amd64.
+#7 30.34 Preparing to unpack .../25-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+#7 30.35 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#7 30.41 Selecting previously unselected package libssh2-1t64:amd64.
+#7 30.41 Preparing to unpack .../26-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+#7 30.43 Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#7 30.49 Selecting previously unselected package libcurl3t64-gnutls:amd64.
+#7 30.49 Preparing to unpack .../27-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+#7 30.50 Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#7 30.56 Selecting previously unselected package liberror-perl.
+#7 30.56 Preparing to unpack .../28-liberror-perl_0.17030-1_all.deb ...
+#7 30.57 Unpacking liberror-perl (0.17030-1) ...
+#7 30.62 Selecting previously unselected package git-man.
+#7 30.62 Preparing to unpack .../29-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#7 30.63 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#7 30.75 Selecting previously unselected package git.
+#7 30.75 Preparing to unpack .../30-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+#7 30.76 Unpacking git (1:2.47.3-0+deb13u1) ...
+#7 31.06 Selecting previously unselected package libonig5:amd64.
+#7 31.06 Preparing to unpack .../31-libonig5_6.9.9-1+b1_amd64.deb ...
+#7 31.07 Unpacking libonig5:amd64 (6.9.9-1+b1) ...
+#7 31.13 Selecting previously unselected package libjq1:amd64.
+#7 31.13 Preparing to unpack .../32-libjq1_1.7.1-6+deb13u4_amd64.deb ...
+#7 31.14 Unpacking libjq1:amd64 (1.7.1-6+deb13u4) ...
+#7 31.20 Selecting previously unselected package jq.
+#7 31.20 Preparing to unpack .../33-jq_1.7.1-6+deb13u4_amd64.deb ...
+#7 31.21 Unpacking jq (1.7.1-6+deb13u4) ...
+#7 31.27 Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#7 31.30 Setting up libkeyutils1:amd64 (1.6.3-6) ...
+#7 31.32 Setting up libgdbm-compat4t64:amd64 (1.24-2) ...
+#7 31.35 Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#7 31.38 Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+#7 31.41 Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+#7 31.43 Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+#7 31.46 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#7 31.49 Setting up libp11-kit0:amd64 (0.25.5-3) ...
+#7 31.51 Setting up libunistring5:amd64 (1.3-2) ...
+#7 31.54 Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+#7 31.56 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#7 31.59 Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+#7 31.61 Setting up perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#7 31.64 Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+#7 31.67 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#7 31.70 Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#7 31.73 Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+#7 31.76 Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#7 31.78 Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+#7 31.81 Setting up libonig5:amd64 (6.9.9-1+b1) ...
+#7 31.84 Setting up libjq1:amd64 (1.7.1-6+deb13u4) ...
+#7 31.86 Setting up libidn2-0:amd64 (2.3.8-2) ...
+#7 31.90 Setting up libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+#7 31.93 Setting up perl (5.40.1-6+deb13u1) ...
+#7 31.96 Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+#7 31.99 Setting up jq (1.7.1-6+deb13u4) ...
+#7 32.02 Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+#7 32.04 Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#7 32.07 Setting up liberror-perl (0.17030-1) ...
+#7 32.09 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#7 32.12 Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#7 32.15 Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#7 32.18 Setting up git (1:2.47.3-0+deb13u1) ...
+#7 32.21 Processing triggers for libc-bin (2.41-12+deb13u6) ...
+#7 DONE 32.6s
+
+#6 [tools 2/5] RUN python -c "import urllib.request; urllib.request.urlretrieve('https://go.dev/dl/go1.27.5.linux-amd64.tar.gz','/tmp/go.tgz')"     && case "amd64" in       amd64) SHA=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91 ;;       arm64) SHA=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb ;;       *) exit 1 ;; esac     && echo "$SHA  /tmp/go.tgz" | sha256sum -c -     && tar -C /usr/local -xzf /tmp/go.tgz
+#6 ...
+
+#8 [stage-1  3/11] COPY requirements.lock /tmp/requirements.lock
+#8 DONE 0.1s
+
+#9 [stage-1  4/11] RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+#9 1.501 Collecting pip==26.3.1
+#9 1.792   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+#9 1.842 Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+#9 3.780    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.2 MB/s eta 0:00:00
+#9 3.793 Installing collected packages: pip
+#9 3.793   Attempting uninstall: pip
+#9 3.795     Found existing installation: pip 25.0.1
+#9 3.813     Uninstalling pip-25.0.1:
+#9 3.904       Successfully uninstalled pip-25.0.1
+#9 4.531 Successfully installed pip-26.3.1
+#9 4.531 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 6.836 Collecting annotated-types==0.9.0 (from -r /tmp/requirements.lock (line 1))
+#9 7.073   Downloading annotated_types-0.9.0-py3-none-any.whl (13 kB)
+#9 7.265 Collecting anyio==4.16.0 (from -r /tmp/requirements.lock (line 4))
+#9 7.309   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 7.696 Collecting attrs==26.1.0 (from -r /tmp/requirements.lock (line 7))
+#9 7.782   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#9 8.186 Collecting boltons==21.0.0 (from -r /tmp/requirements.lock (line 10))
+#9 8.240   Downloading boltons-21.0.0-py2.py3-none-any.whl (193 kB)
+#9 8.797 Collecting bracex==3.4 (from -r /tmp/requirements.lock (line 13))
+#9 8.958   Downloading bracex-3.4-py3-none-any.whl (15 kB)
+#9 9.324 Collecting certifi==2026.11.20 (from -r /tmp/requirements.lock (line 16))
+#9 9.801   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 10.54 Collecting cffi==2.1.1 (from -r /tmp/requirements.lock (line 19))
+#9 10.64   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#9 12.32 Collecting charset-normalizer==3.5.3 (from -r /tmp/requirements.lock (line 120))
+#9 12.75   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#9 13.72 Collecting click==8.4.2 (from -r /tmp/requirements.lock (line 293))
+#9 13.87   Downloading click-8.4.2-py3-none-any.whl (119 kB)
+#9 14.88 Collecting click-option-group==0.5.10 (from -r /tmp/requirements.lock (line 296))
+#9 15.14   Downloading click_option_group-0.5.10-py3-none-any.whl (11 kB)
+#9 15.37 Collecting colorama==0.4.6 (from -r /tmp/requirements.lock (line 299))
+#9 15.67   Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#9 16.53 Collecting cryptography==51.0.1 (from -r /tmp/requirements.lock (line 302))
+#9 16.79   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#9 21.64      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 1.0 MB/s  0:00:04
+#9 22.63 Collecting exceptiongroup==1.2.2 (from -r /tmp/requirements.lock (line 365))
+#9 22.69   Downloading exceptiongroup-1.2.2-py3-none-any.whl (16 kB)
+#9 23.22 Collecting face==26.0.1 (from -r /tmp/requirements.lock (line 368))
+#9 23.35   Downloading face-26.0.1-py3-none-any.whl (57 kB)
+#9 23.71 Collecting glom==25.12.0 (from -r /tmp/requirements.lock (line 371))
+#9 23.75   Downloading glom-25.12.0-py3-none-any.whl (103 kB)
+#9 24.24 Collecting googleapis-common-protos==1.76.0 (from -r /tmp/requirements.lock (line 374))
+#9 24.50   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#9 25.07 Collecting h11==0.16.0 (from -r /tmp/requirements.lock (line 377))
+#9 25.17   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 25.29 Collecting httpcore==1.0.9 (from -r /tmp/requirements.lock (line 380))
+#9 25.38   Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 25.53 Collecting httpx==0.29.0 (from -r /tmp/requirements.lock (line 383))
+#9 25.61   Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#9 25.76 Collecting httpx-sse==0.4.3 (from -r /tmp/requirements.lock (line 386))
+#9 25.86   Downloading httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+#9 26.09 Collecting idna==3.22 (from -r /tmp/requirements.lock (line 389))
+#9 26.29   Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 26.53 Collecting jsonschema==4.25.1 (from -r /tmp/requirements.lock (line 392))
+#9 26.63   Downloading jsonschema-4.25.1-py3-none-any.whl (90 kB)
+#9 26.78 Collecting jsonschema-specifications==2025.9.1 (from -r /tmp/requirements.lock (line 395))
+#9 26.98   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#9 27.13 Collecting markdown-it-py==4.4.0 (from -r /tmp/requirements.lock (line 398))
+#9 27.33   Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+#9 27.56 Collecting mcp==1.29.0 (from -r /tmp/requirements.lock (line 401))
+#9 27.74   Downloading mcp-1.29.0-py3-none-any.whl (223 kB)
+#9 28.10 Collecting mdurl==0.1.2 (from -r /tmp/requirements.lock (line 404))
+#9 28.19   Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#9 28.31 Collecting opentelemetry-api==1.45.3 (from -r /tmp/requirements.lock (line 407))
+#9 28.48   Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#9 28.87 Collecting opentelemetry-exporter-http-transport==0.66b3 (from -r /tmp/requirements.lock (line 410))
+#9 28.95   Downloading opentelemetry_exporter_http_transport-0.66b3-py3-none-any.whl (12 kB)
+#9 29.33 Collecting opentelemetry-exporter-otlp-common==0.66b3 (from -r /tmp/requirements.lock (line 413))
+#9 29.47   Downloading opentelemetry_exporter_otlp_common-0.66b3-py3-none-any.whl (12 kB)
+#9 29.79 Collecting opentelemetry-exporter-otlp-proto-common==1.45.3 (from -r /tmp/requirements.lock (line 416))
+#9 29.84   Downloading opentelemetry_exporter_otlp_proto_common-1.45.3-py3-none-any.whl (15 kB)
+#9 30.20 Collecting opentelemetry-exporter-otlp-proto-http==1.45.3 (from -r /tmp/requirements.lock (line 419))
+#9 30.29   Downloading opentelemetry_exporter_otlp_proto_http-1.45.3-py3-none-any.whl (22 kB)
+#9 30.70 Collecting opentelemetry-instrumentation==0.66b3 (from -r /tmp/requirements.lock (line 422))
+#9 30.75   Downloading opentelemetry_instrumentation-0.66b3-py3-none-any.whl (36 kB)
+#9 31.14 Collecting opentelemetry-instrumentation-logging==0.66b3 (from -r /tmp/requirements.lock (line 425))
+#9 31.20   Downloading opentelemetry_instrumentation_logging-0.66b3-py3-none-any.whl (15 kB)
+#9 ...
+
+#6 [tools 2/5] RUN python -c "import urllib.request; urllib.request.urlretrieve('https://go.dev/dl/go1.27.5.linux-amd64.tar.gz','/tmp/go.tgz')"     && case "amd64" in       amd64) SHA=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91 ;;       arm64) SHA=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb ;;       *) exit 1 ;; esac     && echo "$SHA  /tmp/go.tgz" | sha256sum -c -     && tar -C /usr/local -xzf /tmp/go.tgz
+#6 63.95 /tmp/go.tgz: OK
+#6 DONE 66.0s
+
+#9 [stage-1  4/11] RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+#9 31.57 Collecting opentelemetry-instrumentation-requests==0.66b3 (from -r /tmp/requirements.lock (line 428))
+#9 31.63   Downloading opentelemetry_instrumentation_requests-0.66b3-py3-none-any.whl (13 kB)
+#9 32.63 Collecting opentelemetry-instrumentation-threading==0.66b3 (from -r /tmp/requirements.lock (line 431))
+#9 32.67   Downloading opentelemetry_instrumentation_threading-0.66b3-py3-none-any.whl (8.5 kB)
+#9 33.15 Collecting opentelemetry-proto==1.45.3 (from -r /tmp/requirements.lock (line 434))
+#9 33.22   Downloading opentelemetry_proto-1.45.3-py3-none-any.whl (72 kB)
+#9 ...
+
+#10 [tools 3/5] WORKDIR /build
+#10 DONE 0.1s
+
+#9 [stage-1  4/11] RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+#9 33.35 Collecting opentelemetry-sdk==1.45.3 (from -r /tmp/requirements.lock (line 437))
+#9 33.44   Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl (141 kB)
+#9 33.89 Collecting opentelemetry-semantic-conventions==0.66b3 (from -r /tmp/requirements.lock (line 440))
+#9 34.01   Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl (206 kB)
+#9 34.73 Collecting opentelemetry-util-http==0.66b3 (from -r /tmp/requirements.lock (line 443))
+#9 34.81   Downloading opentelemetry_util_http-0.66b3-py3-none-any.whl (8.9 kB)
+#9 34.92 Collecting packaging==26.4 (from -r /tmp/requirements.lock (line 446))
+#9 34.98   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 35.54 Collecting peewee==3.19.0 (from -r /tmp/requirements.lock (line 449))
+#9 35.62   Downloading peewee-3.19.0-py3-none-any.whl (411 kB)
+#9 36.36 Collecting protobuf==7.37.1 (from -r /tmp/requirements.lock (line 452))
+#9 36.40   Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+#9 36.84 Collecting pycparser==3.12 (from -r /tmp/requirements.lock (line 461))
+#9 36.89   Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#9 37.27 Collecting pydantic==2.14.4 (from -r /tmp/requirements.lock (line 464))
+#9 37.40   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 41.99 Collecting pydantic-core==2.50.5 (from -r /tmp/requirements.lock (line 467))
+#9 42.07   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#9 ...
+
+#11 [tools 4/5] RUN --mount=type=cache,target=/root/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go mod download github.com/zricethezav/gitleaks/v8@v8.30.1     && cp -R /root/go/pkg/mod/github.com/zricethezav/gitleaks/v8@v8.30.1 ./gitleaks     && cd gitleaks && chmod u+w go.mod go.sum     && go get golang.org/x/crypto@v0.62.0 golang.org/x/sys@v0.51.0 golang.org/x/text@v0.45.0         github.com/klauspost/compress@v1.21.0 github.com/ulikunitz/xz@v0.5.18 github.com/nwaples/rardecode/v2@v2.4.7     && go build -trimpath -ldflags="-s -w -X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" -o /out/gitleaks .     && go mod verify
+#11 ...
+
+#9 [stage-1  4/11] RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+#9 43.92      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 1.3 MB/s  0:00:01
+#9 44.10 Collecting pydantic-settings==2.16.4 (from -r /tmp/requirements.lock (line 608))
+#9 44.15   Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#9 44.41 Collecting pygments==2.21.1 (from -r /tmp/requirements.lock (line 611))
+#9 44.51   Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#9 45.58      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.1 MB/s  0:00:01
+#9 45.69 Collecting pyjwt==2.15.1 (from -r /tmp/requirements.lock (line 614))
+#9 45.80   Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#9 46.04 Collecting python-dotenv==1.2.5 (from -r /tmp/requirements.lock (line 617))
+#9 46.19   Downloading python_dotenv-1.2.5-py3-none-any.whl (25 kB)
+#9 46.38 Collecting python-multipart==0.0.37 (from -r /tmp/requirements.lock (line 620))
+#9 46.55   Downloading python_multipart-0.0.37-py3-none-any.whl (33 kB)
+#9 46.75 Collecting referencing==0.37.0 (from -r /tmp/requirements.lock (line 623))
+#9 46.86   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#9 47.06 Collecting requests==2.34.2 (from -r /tmp/requirements.lock (line 626))
+#9 47.16   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#9 47.85 Collecting rich==15.0.0 (from -r /tmp/requirements.lock (line 629))
+#9 47.96   Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#9 49.27 Collecting rpds-py==2026.12.2 (from -r /tmp/requirements.lock (line 632))
+#9 49.38   Downloading rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (370 kB)
+#9 50.50 Collecting ruamel-yaml==0.19.1 (from -r /tmp/requirements.lock (line 737))
+#9 50.59   Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+#9 51.10 Collecting semantic-version==2.10.0 (from -r /tmp/requirements.lock (line 740))
+#9 51.23   Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+#9 51.96 Collecting semgrep==1.190.0 (from -r /tmp/requirements.lock (line 743))
+#9 52.06   Downloading semgrep-1.190.0-cp310.cp311.cp312.cp313.cp314.cp315.py310.py311.py312.py313.py314.py315-none-manylinux_2_34_x86_64.whl (74.5 MB)
+#9 ...
+
+#11 [tools 4/5] RUN --mount=type=cache,target=/root/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go mod download github.com/zricethezav/gitleaks/v8@v8.30.1     && cp -R /root/go/pkg/mod/github.com/zricethezav/gitleaks/v8@v8.30.1 ./gitleaks     && cd gitleaks && chmod u+w go.mod go.sum     && go get golang.org/x/crypto@v0.62.0 golang.org/x/sys@v0.51.0 golang.org/x/text@v0.45.0         github.com/klauspost/compress@v1.21.0 github.com/ulikunitz/xz@v0.5.18 github.com/nwaples/rardecode/v2@v2.4.7     && go build -trimpath -ldflags="-s -w -X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" -o /out/gitleaks .     && go mod verify
+#11 22.96 go: downloading golang.org/x/text v0.45.0
+#11 22.98 go: downloading golang.org/x/sys v0.51.0
+#11 22.98 go: downloading golang.org/x/crypto v0.62.0
+#11 22.98 go: downloading github.com/klauspost/compress v1.21.0
+#11 37.24 go: downloading github.com/ulikunitz/xz v0.5.18
+#11 37.27 go: downloading github.com/nwaples/rardecode/v2 v2.4.7
+#11 154.1 go: downloading golang.org/x/sync v0.25.0
+#11 154.3 go: upgraded go 1.24.11 => 1.26.0
+#11 154.3 go: upgraded github.com/klauspost/compress v1.17.11 => v1.21.0
+#11 154.3 go: upgraded github.com/nwaples/rardecode/v2 v2.1.0 => v2.4.7
+#11 154.3 go: upgraded github.com/ulikunitz/xz v0.5.12 => v0.5.18
+#11 154.3 go: upgraded golang.org/x/crypto v0.35.0 => v0.62.0
+#11 154.3 go: upgraded golang.org/x/sync v0.11.0 => v0.25.0
+#11 154.3 go: upgraded golang.org/x/sys v0.30.0 => v0.51.0
+#11 154.3 go: upgraded golang.org/x/text v0.22.0 => v0.45.0
+#11 154.3 go: downloading github.com/rs/zerolog v1.33.0
+#11 154.3 go: downloading github.com/spf13/cobra v1.9.1
+#11 154.3 go: downloading github.com/spf13/viper v1.19.0
+#11 155.6 go: downloading github.com/fsnotify/fsnotify v1.8.0
+#11 155.8 go: downloading github.com/mitchellh/mapstructure v1.5.0
+#11 156.3 go: downloading github.com/sagikazarmark/slog-shim v0.1.0
+#11 156.3 go: downloading github.com/spf13/afero v1.12.0
+#11 156.6 go: downloading github.com/spf13/cast v1.7.1
+#11 156.7 go: downloading github.com/spf13/pflag v1.0.6
+#11 156.7 go: downloading github.com/BobuSumisu/aho-corasick v1.0.3
+#11 157.2 go: downloading github.com/hashicorp/go-version v1.7.0
+#11 157.3 go: downloading golang.org/x/exp v0.0.0-20250218142911-aa4b98e5adaa
+#11 157.6 go: downloading github.com/charmbracelet/lipgloss v0.5.0
+#11 160.9 go: downloading github.com/fatih/semgroup v1.2.0
+#11 161.0 go: downloading github.com/Masterminds/sprig/v3 v3.3.0
+#11 165.0 go: downloading github.com/gitleaks/go-gitdiff v0.9.1
+#11 165.4 go: downloading github.com/h2non/filetype v1.1.3
+#11 165.5 go: downloading github.com/mholt/archives v0.1.2
+#11 166.6 go: downloading github.com/mattn/go-colorable v0.1.14
+#11 166.9 go: downloading github.com/subosito/gotenv v1.6.0
+#11 167.1 go: downloading github.com/hashicorp/hcl v1.0.0
+#11 168.3 go: downloading gopkg.in/ini.v1 v1.67.0
+#11 168.6 go: downloading github.com/magiconair/properties v1.8.9
+#11 168.6 go: downloading github.com/pelletier/go-toml/v2 v2.2.3
+#11 170.0 go: downloading gopkg.in/yaml.v3 v3.0.1
+#11 171.2 go: downloading github.com/lucasb-eyer/go-colorful v1.2.0
+#11 171.7 go: downloading github.com/mattn/go-runewidth v0.0.14
+#11 171.7 go: downloading github.com/muesli/reflow v0.2.1-0.20210115123740-9e1d0d53df68
+#11 173.4 go: downloading github.com/muesli/termenv v0.15.1
+#11 173.4 go: downloading dario.cat/mergo v1.0.1
+#11 174.5 go: downloading github.com/Masterminds/goutils v1.1.1
+#11 174.8 go: downloading github.com/Masterminds/semver/v3 v3.3.0
+#11 175.3 go: downloading github.com/google/uuid v1.6.0
+#11 175.5 go: downloading github.com/huandu/xstrings v1.5.0
+#11 175.5 go: downloading github.com/mitchellh/copystructure v1.2.0
+#11 175.5 go: downloading github.com/shopspring/decimal v1.4.0
+#11 175.6 go: downloading github.com/STARRY-S/zip v0.2.1
+#11 175.7 go: downloading github.com/andybalholm/brotli v1.1.2-0.20250424173009-453214e765f3
+#11 175.7 go: downloading github.com/bodgit/sevenzip v1.6.0
+#11 175.8 go: downloading github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707
+#11 176.6 go: downloading github.com/klauspost/pgzip v1.2.6
+#11 178.8 go: downloading github.com/minio/minlz v1.0.0
+#11 178.8 go: downloading github.com/pierrec/lz4/v4 v4.1.21
+#11 180.1 go: downloading github.com/sorairolake/lzip-go v0.3.5
+#11 181.8 go: downloading github.com/therootcompany/xz v1.0.1
+#11 185.0 go: downloading github.com/mattn/go-isatty v0.0.20
+#11 186.9 go: downloading github.com/rivo/uniseg v0.2.0
+#11 187.1 go: downloading github.com/aymanbagabas/go-osc52/v2 v2.0.1
+#11 187.3 go: downloading github.com/mitchellh/reflectwalk v1.0.2
+#11 187.3 go: downloading github.com/bodgit/plumbing v1.3.0
+#11 187.4 go: downloading github.com/bodgit/windows v1.0.1
+#11 187.4 go: downloading github.com/hashicorp/go-multierror v1.1.1
+#11 187.5 go: downloading go4.org v0.0.0-20230225012048-214862532bf5
+#11 187.5 go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+#11 187.9 go: downloading github.com/hashicorp/errwrap v1.1.0
+#11 ...
+
+#9 [stage-1  4/11] RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+#9 266.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.5/74.5 MB 221.5 kB/s  0:03:34
+#9 266.3 Collecting sse-starlette==5.0.0 (from -r /tmp/requirements.lock (line 751))
+#9 266.4   Downloading sse_starlette-5.0.0-py3-none-any.whl (26 kB)
+#9 266.7 Collecting starlette==1.11.2 (from -r /tmp/requirements.lock (line 754))
+#9 266.9   Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+#9 267.5 Collecting structlog==26.1.0 (from -r /tmp/requirements.lock (line 757))
+#9 267.6   Downloading structlog-26.1.0-py3-none-any.whl (73 kB)
+#9 267.9 Collecting tomli==2.4.1 (from -r /tmp/requirements.lock (line 760))
+#9 268.0   Downloading tomli-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (253 kB)
+#9 268.3 Collecting typing-extensions==4.16.0 (from -r /tmp/requirements.lock (line 808))
+#9 268.5   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 268.6 Collecting typing-inspection==0.4.5 (from -r /tmp/requirements.lock (line 811))
+#9 268.7   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 268.8 Collecting urllib3==2.8.1 (from -r /tmp/requirements.lock (line 814))
+#9 268.9   Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#9 269.4 Collecting uvicorn==0.58.0 (from -r /tmp/requirements.lock (line 817))
+#9 269.6   Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#9 270.1 Collecting wcmatch==8.5.2 (from -r /tmp/requirements.lock (line 820))
+#9 270.2   Downloading wcmatch-8.5.2-py3-none-any.whl (39 kB)
+#9 271.3 Collecting wrapt==2.5.2 (from -r /tmp/requirements.lock (line 823))
+#9 271.4   Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (250 kB)
+#9 271.8 Installing collected packages: peewee, glom, boltons, wrapt, wcmatch, uvicorn, urllib3, typing-inspection, typing-extensions, tomli, structlog, starlette, sse-starlette, semgrep, semantic-version, ruamel-yaml, rpds-py, rich, requests, referencing, python-multipart, python-dotenv, pyjwt, pygments, pydantic-settings, pydantic-core, pydantic, pycparser, protobuf, packaging, opentelemetry-util-http, opentelemetry-semantic-conventions, opentelemetry-sdk, opentelemetry-proto, opentelemetry-instrumentation-threading, opentelemetry-instrumentation-requests, opentelemetry-instrumentation-logging, opentelemetry-instrumentation, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-otlp-common, opentelemetry-exporter-http-transport, opentelemetry-api, mdurl, mcp, markdown-it-py, jsonschema-specifications, jsonschema, idna, httpx-sse, httpx, httpcore, h11, googleapis-common-protos, face, exceptiongroup, cryptography, colorama, click-option-group, click, charset-normalizer, cffi, certifi, bracex, attrs, anyio, annotated-types
+#9 279.2 
+#9 279.2 Successfully installed annotated-types-0.9.0 anyio-4.16.0 attrs-26.1.0 boltons-21.0.0 bracex-3.4 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.4.2 click-option-group-0.5.10 colorama-0.4.6 cryptography-51.0.1 exceptiongroup-1.2.2 face-26.0.1 glom-25.12.0 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 httpx-sse-0.4.3 idna-3.22 jsonschema-4.25.1 jsonschema-specifications-2025.9.1 markdown-it-py-4.4.0 mcp-1.29.0 mdurl-0.1.2 opentelemetry-api-1.45.3 opentelemetry-exporter-http-transport-0.66b3 opentelemetry-exporter-otlp-common-0.66b3 opentelemetry-exporter-otlp-proto-common-1.45.3 opentelemetry-exporter-otlp-proto-http-1.45.3 opentelemetry-instrumentation-0.66b3 opentelemetry-instrumentation-logging-0.66b3 opentelemetry-instrumentation-requests-0.66b3 opentelemetry-instrumentation-threading-0.66b3 opentelemetry-proto-1.45.3 opentelemetry-sdk-1.45.3 opentelemetry-semantic-conventions-0.66b3 opentelemetry-util-http-0.66b3 packaging-26.4 peewee-3.19.0 protobuf-7.37.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.1 pyjwt-2.15.1 python-dotenv-1.2.5 python-multipart-0.0.37 referencing-0.37.0 requests-2.34.2 rich-15.0.0 rpds-py-2026.12.2 ruamel-yaml-0.19.1 semantic-version-2.10.0 semgrep-1.190.0 sse-starlette-5.0.0 starlette-1.11.2 structlog-26.1.0 tomli-2.4.1 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uvicorn-0.58.0 wcmatch-8.5.2 wrapt-2.5.2
+#9 279.2 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 280.3 No broken requirements found.
+#9 DONE 280.5s
+
+#11 [tools 4/5] RUN --mount=type=cache,target=/root/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go mod download github.com/zricethezav/gitleaks/v8@v8.30.1     && cp -R /root/go/pkg/mod/github.com/zricethezav/gitleaks/v8@v8.30.1 ./gitleaks     && cd gitleaks && chmod u+w go.mod go.sum     && go get golang.org/x/crypto@v0.62.0 golang.org/x/sys@v0.51.0 golang.org/x/text@v0.45.0         github.com/klauspost/compress@v1.21.0 github.com/ulikunitz/xz@v0.5.18 github.com/nwaples/rardecode/v2@v2.4.7     && go build -trimpath -ldflags="-s -w -X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" -o /out/gitleaks .     && go mod verify
+#11 250.9 all modules verified
+#11 DONE 251.0s
+
+#12 [tools 5/5] RUN --mount=type=cache,target=/root/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go mod download github.com/google/osv-scanner/v2@v2.8.1     && cd /root/go/pkg/mod/github.com/google/osv-scanner/v2@v2.8.1     && go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/osv-scanner ./cmd/osv-scanner     && go mod verify
+#12 8.156 go: downloading github.com/google/osv-scalibr v0.5.5-0.20261222031317-49ec7913b240
+#12 8.156 go: downloading github.com/urfave/cli/v3 v3.15.1
+#12 111.4 go: downloading charm.land/glamour/v2 v2.1.0
+#12 111.4 go: downloading charm.land/lipgloss/v2 v2.1.1
+#12 111.9 go: downloading golang.org/x/term v0.49.0
+#12 112.1 go: downloading github.com/jedib0t/go-pretty/v6 v6.9.6
+#12 112.5 go: downloading github.com/modelcontextprotocol/go-sdk v1.9.1
+#12 112.5 go: downloading github.com/tidwall/pretty v1.3.1
+#12 112.5 go: downloading github.com/ossf/osv-schema/bindings/go v0.0.0-20261204043741-55b2125a1ad8
+#12 115.1 go: downloading google.golang.org/protobuf v1.36.12
+#12 115.1 go: downloading osv.dev/bindings/go v0.0.0-20261104004344-f40ffd96500c
+#12 116.9 go: downloading golang.org/x/oauth2 v0.37.0
+#12 116.9 go: downloading google.golang.org/grpc v1.86.0
+#12 117.1 go: downloading deps.dev/util/resolve v0.0.0-20261124225914-319c5d33029f
+#12 117.2 go: downloading github.com/charmbracelet/bubbletea v1.3.10
+#12 117.4 go: downloading deps.dev/util/semver v0.0.0-20261124225914-319c5d33029f
+#12 119.7 go: downloading deps.dev/api/v3 v3.0.0-20261124225914-319c5d33029f
+#12 119.7 go: downloading deps.dev/util/maven v0.0.0-20261124225914-319c5d33029f
+#12 119.7 go: downloading github.com/tidwall/gjson v1.21.3
+#12 120.5 go: downloading gopkg.in/ini.v1 v1.67.3
+#12 120.7 go: downloading github.com/gobwas/glob v1.1.0
+#12 120.9 go: downloading deps.dev/util/pypi v0.0.0-20261124225914-319c5d33029f
+#12 120.9 go: downloading github.com/charmbracelet/colorprofile v0.4.3
+#12 121.0 go: downloading github.com/charmbracelet/ultraviolet v0.0.0-20260811164956-006e29f97886
+#12 121.6 go: downloading github.com/charmbracelet/x/ansi v0.11.10
+#12 121.6 go: downloading github.com/charmbracelet/x/term v0.2.2
+#12 121.7 go: downloading github.com/clipperhouse/displaywidth v0.11.0
+#12 121.7 go: downloading github.com/lucasb-eyer/go-colorful v1.4.1
+#12 122.7 go: downloading github.com/rivo/uniseg v0.4.7
+#12 122.7 go: downloading github.com/CycloneDX/cyclonedx-go v0.12.0
+#12 122.7 go: downloading github.com/owenrumney/go-sarif/v3 v3.3.2
+#12 123.0 go: downloading github.com/yuin/goldmark v1.8.5
+#12 123.8 go: downloading github.com/yuin/goldmark-emoji v1.0.6
+#12 124.1 go: downloading github.com/alecthomas/chroma/v2 v2.19.0
+#12 127.1 go: downloading github.com/charmbracelet/x/exp/slice v0.0.0-20260803091719-3755ebad01b1
+#12 127.1 go: downloading github.com/microcosm-cc/bluemonday v1.0.27
+#12 127.1 go: downloading github.com/srwiley/oksvg v0.0.0-20221011165216-be6e8873101c
+#12 127.1 go: downloading github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef
+#12 128.3 go: downloading golang.org/x/image v0.45.0
+#12 137.9 go: downloading golang.org/x/text v0.44.0
+#12 137.9 go: downloading github.com/google/jsonschema-go v0.4.3
+#12 137.9 go: downloading github.com/yosida95/uritemplate/v3 v3.0.2
+#12 144.0 go: downloading golang.org/x/time v0.15.0
+#12 144.0 go: downloading github.com/mattn/go-runewidth v0.0.27
+#12 146.9 go: downloading cloud.google.com/go/compute/metadata v0.10.0
+#12 147.1 go: downloading github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834
+#12 147.3 go: downloading github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6
+#12 147.3 go: downloading github.com/muesli/cancelreader v0.2.2
+#12 147.3 go: downloading github.com/tidwall/sjson v1.2.12
+#12 147.4 go: downloading github.com/michaelkedar/xml v0.0.0-20250626233154-4ec9e090d1cd
+#12 147.5 go: downloading github.com/BurntSushi/toml v1.6.0
+#12 147.9 go: downloading github.com/charmbracelet/bubbles v1.0.0
+#12 148.5 go: downloading github.com/muesli/reflow v0.3.0
+#12 148.5 go: downloading golang.org/x/net v0.64.0
+#12 150.1 go: downloading github.com/google/go-containerregistry v0.21.8
+#12 152.5 go: downloading github.com/moby/moby/client v0.6.2
+#12 152.5 go: downloading github.com/opencontainers/go-digest v1.0.0
+#12 152.5 go: downloading github.com/opencontainers/image-spec v1.1.1
+#12 152.5 go: downloading deps.dev/api/v3alpha v0.0.0-20261124225914-319c5d33029f
+#12 153.0 go: downloading github.com/go-git/go-git/v5 v5.19.4
+#12 153.0 go: downloading github.com/ianlancetaylor/demangle v0.0.0-20261130012334-e0087895d102
+#12 153.1 go: downloading golang.org/x/vuln v1.6.0
+#12 153.3 go: downloading github.com/package-url/packageurl-go v0.1.7
+#12 155.2 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260921155816-b14227669459
+#12 155.2 go: downloading github.com/tidwall/match v1.2.0
+#12 155.2 go: downloading github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e
+#12 155.7 go: downloading github.com/charmbracelet/x/termios v0.1.1
+#12 155.7 go: downloading github.com/charmbracelet/x/windows v0.2.2
+#12 155.8 go: downloading github.com/clipperhouse/uax29/v2 v2.7.0
+#12 155.8 go: downloading github.com/spdx/tools-golang v0.5.7
+#12 156.1 go: downloading bitbucket.org/creachadair/stringset v0.0.14
+#12 156.5 go: downloading github.com/pandatix/go-cvss v0.6.4
+#12 157.1 go: downloading github.com/xeipuuv/gojsonschema v1.2.0
+#12 157.1 go: downloading github.com/dlclark/regexp2 v1.12.0
+#12 157.1 go: downloading github.com/bits-and-blooms/bitset v1.24.6
+#12 157.1 go: downloading github.com/aymerick/douceur v0.2.0
+#12 158.2 go: downloading github.com/segmentio/encoding v0.5.4
+#12 158.2 go: downloading github.com/charmbracelet/x/cellbuf v0.0.15
+#12 158.2 go: downloading github.com/muesli/termenv v0.16.0
+#12 158.8 go: downloading github.com/sahilm/fuzzy v0.1.3
+#12 158.8 go: downloading github.com/atotto/clipboard v0.1.4
+#12 158.9 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459
+#12 166.3 go: downloading github.com/go-sql-driver/mysql v1.9.3
+#12 166.9 go: downloading github.com/lib/pq v1.11.2
+#12 168.1 go: downloading github.com/microsoft/go-mssqldb v1.9.6
+#12 169.8 go: downloading github.com/diskfs/go-diskfs v1.9.4
+#12 199.6 go: downloading github.com/dsoprea/go-exfat v0.0.0-20190906070738-5e932fbdb589
+#12 199.6 go: downloading github.com/masahiro331/go-ext4-filesystem v0.0.0-20260423010602-fe51f5b5e52b
+#12 199.6 go: downloading www.velocidex.com/golang/go-ntfs v0.2.1
+#12 199.6 go: downloading github.com/tink-crypto/tink-go/v2 v2.9.0
+#12 200.7 go: downloading golang.org/x/mod v0.42.0
+#12 202.3 go: downloading github.com/containerd/errdefs v1.0.0
+#12 202.4 go: downloading github.com/containerd/errdefs/pkg v0.3.0
+#12 202.4 go: downloading github.com/distribution/reference v0.6.0
+#12 202.5 go: downloading github.com/docker/go-connections v0.8.2
+#12 202.6 go: downloading github.com/moby/moby/api v1.56.1
+#12 204.2 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.71.0
+#12 204.2 go: downloading go.opentelemetry.io/otel/trace v1.47.0
+#12 204.2 go: downloading github.com/klauspost/compress v1.20.2
+#12 204.2 go: downloading github.com/pierrec/lz4/v4 v4.1.30
+#12 204.2 go: downloading go.opentelemetry.io/otel v1.47.0
+#12 205.0 go: downloading github.com/tidwall/jsonc v0.3.3
+#12 205.6 go: downloading github.com/rust-secure-code/go-rustaudit v0.0.0-20250226111315-e20ec32e963c
+#12 205.8 go: downloading github.com/canonical/chisel-manifest v1.2.0
+#12 205.9 go: downloading github.com/erikvarga/go-rpmdb v0.0.0-20261001143808-1a11b79cbdd3
+#12 205.9 go: downloading modernc.org/sqlite v1.59.0
+#12 262.0 go: downloading dario.cat/mergo v1.0.2
+#12 262.4 go: downloading github.com/ProtonMail/go-crypto v1.4.1
+#12 263.2 go: downloading github.com/go-git/go-billy/v5 v5.9.2
+#12 263.8 go: downloading github.com/sergi/go-diff v1.4.0
+#12 265.4 go: downloading github.com/anchore/go-struct-converter v0.1.0
+#12 265.6 go: downloading github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415
+#12 266.0 go: downloading github.com/gorilla/css v1.0.1
+#12 266.3 go: downloading github.com/mattn/go-isatty v0.0.24
+#12 266.4 go: downloading github.com/docker/cli v29.7.2+incompatible
+#12 268.4 go: downloading filippo.io/edwards25519 v1.1.1
+#12 269.0 go: downloading github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9
+#12 269.5 go: downloading github.com/golang-sql/sqlexp v0.1.0
+#12 269.8 go: downloading github.com/segmentio/asm v1.2.1
+#12 271.3 go: downloading github.com/sirupsen/logrus v1.10.2
+#12 271.3 go: downloading github.com/dsoprea/go-logging v0.0.0-20200710184922-b02d349568dd
+#12 271.8 go: downloading github.com/lunixbochs/struc v0.0.0-20241101090106-8d528fa2c543
+#12 271.8 go: downloading github.com/go-restruct/restruct v1.2.0-alpha
+#12 272.1 go: downloading golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da
+#12 272.1 go: downloading github.com/icholy/digest v1.2.0
+#12 272.5 go: downloading github.com/rabbitmq/amqp091-go v1.17.0
+#12 272.9 go: downloading golang.org/x/crypto v0.60.0
+#12 275.4 go: downloading github.com/Velocidex/ordereddict v0.0.0-20250821063524-02dc06e46238
+#12 275.7 go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+#12 275.9 go: downloading github.com/docker/go-units v0.5.0
+#12 276.2 go: downloading github.com/moby/docker-image-spec v1.3.1
+#12 276.4 go: downloading github.com/felixge/httpsnoop v1.1.0
+#12 276.9 go: downloading go.opentelemetry.io/otel/metric v1.47.0
+#12 276.9 go: downloading github.com/GehirnInc/crypt v0.0.0-20230320061759-8cc1b52080c5
+#12 277.1 go: downloading github.com/moby/buildkit v0.33.1
+#12 279.8 go: downloading github.com/compose-spec/compose-go/v2 v2.16.1
+#12 280.9 go: downloading go.etcd.io/bbolt v1.5.0
+#12 280.9 go: downloading github.com/aead/serpent v0.0.0-20160714141033-fba169763ea6
+#12 281.3 go: downloading github.com/saferwall/pe v1.6.5
+#12 281.3 go: downloading github.com/bazel-contrib/buildtools/v10 v10.2.0
+#12 282.2 go: downloading github.com/deitch/magic v0.0.0-20240306090643-c67ab88f10cb
+#12 282.4 go: downloading github.com/micromdm/plist v0.3.0
+#12 283.0 go: downloading modernc.org/libc v1.75.7
+#12 326.6 go: downloading github.com/spdx/gordf v0.0.0-20250128162952-000978ccd6fb
+#12 327.2 go: downloading sigs.k8s.io/yaml v1.6.0
+#12 327.2 go: downloading github.com/cyphar/filepath-securejoin v0.7.0
+#12 327.7 go: downloading github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376
+#12 327.8 go: downloading github.com/pjbgf/sha1cd v0.8.0
+#12 330.3 go: downloading github.com/emirpasic/gods v1.18.1
+#12 330.7 go: downloading github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99
+#12 330.7 go: downloading golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a
+#12 331.7 go: downloading golang.org/x/tools v0.52.0
+#12 334.2 go: downloading github.com/xeipuuv/gojsonpointer v0.0.0-20190905194746-02993c407bfb
+#12 334.2 go: downloading github.com/shirou/gopsutil/v4 v4.26.11
+#12 335.5 go: downloading github.com/elliotwutingfeng/asciiset v0.0.0-20260801111138-45c5fff54b41
+#12 335.5 go: downloading github.com/djherbis/times v1.6.0
+#12 335.7 go: downloading github.com/anchore/go-lzo v0.1.0
+#12 336.1 go: downloading github.com/pkg/xattr v0.4.12
+#12 336.3 go: downloading github.com/ulikunitz/xz v0.5.16
+#12 340.7 go: downloading github.com/go-errors/errors v1.5.1
+#12 340.7 go: downloading go.uber.org/zap v1.28.0
+#12 341.0 go: downloading github.com/pkg/errors v0.9.1
+#12 341.1 go: downloading github.com/Velocidex/json v0.0.0-20220224052537-92f3c0326e5a
+#12 341.1 go: downloading github.com/Velocidex/yaml/v2 v2.2.8
+#12 342.0 go: downloading github.com/go-logr/logr v1.4.4
+#12 342.1 go: downloading go.opentelemetry.io/otel/log v1.47.0
+#12 342.3 go: downloading github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0
+#12 342.5 go: downloading github.com/go-viper/mapstructure/v2 v2.5.0
+#12 342.6 go: downloading go.yaml.in/yaml/v4 v4.0.0
+#12 343.3 go: downloading github.com/mattn/go-shellwords v1.0.14
+#12 343.4 go: downloading github.com/xhit/go-str2duration/v2 v2.1.0
+#12 343.7 go: downloading github.com/dustin/go-humanize v1.0.1
+#12 343.8 go: downloading modernc.org/mathutil v1.7.1
+#12 344.4 go: downloading modernc.org/memory v1.12.1
+#12 344.7 go: downloading github.com/cloudflare/circl v1.6.4
+#12 380.6 go: downloading go.yaml.in/yaml/v2 v2.4.4
+#12 380.6 go: downloading github.com/kevinburke/ssh_config v1.6.0
+#12 380.6 go: downloading gopkg.in/warnings.v0 v0.1.2
+#12 380.6 go: downloading github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
+#12 380.8 go: downloading github.com/skeema/knownhosts v1.3.2
+#12 380.8 go: downloading github.com/xanzy/ssh-agent v0.3.3
+#12 380.9 go: downloading github.com/tklauser/go-sysconf v0.4.0
+#12 380.9 go: downloading github.com/docker/docker-credential-helpers v0.9.8
+#12 381.1 go: downloading go.uber.org/multierr v1.11.0
+#12 381.1 go: downloading github.com/go-logr/stdr v1.2.2
+#12 381.1 go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+#12 381.1 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#12 381.2 go: downloading github.com/agext/levenshtein v1.2.3
+#12 381.2 go: downloading github.com/containerd/typeurl/v2 v2.3.0
+#12 381.2 go: downloading github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10
+#12 381.4 go: downloading github.com/santhosh-tekuri/jsonschema/v6 v6.0.2
+#12 381.5 go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+#12 381.6 go: downloading github.com/ayoubfaouzi/pkcs7 v0.2.3
+#12 381.6 go: downloading github.com/edsrzf/mmap-go v1.2.0
+#12 381.7 go: downloading www.velocidex.com/golang/regparser v0.0.0-20250203141505-31e704a67ef7
+#12 381.7 go: downloading github.com/tklauser/numcpus v0.12.0
+#12 423.9 all modules verified
+#12 DONE 423.9s
+
+#13 [stage-1  5/11] COPY --from=tools /out/ /usr/local/bin/
+#13 DONE 0.2s
+
+#14 [stage-1  6/11] RUN useradd --create-home --shell /usr/sbin/nologin scanner
+#14 DONE 0.4s
+
+#15 [stage-1  7/11] COPY seed_osv.sh /usr/local/bin/seed_osv.sh
+#15 DONE 0.0s
+
+#16 [stage-1  8/11] RUN echo "20261229" && sh /usr/local/bin/seed_osv.sh
+#16 0.233 20261229
+#16 0.293 Starting filesystem walk for root: /
+#16 0.293 Scanned /tmp/tmp.ejl90dWn1i/requirements.txt file and found 1 package
+#16 0.293 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 161.689µs elapsed, 161.73µs wall time
+#16 18.90 Loaded PyPI local db from /home/scanner/.cache/osv-scalibr/PyPI/all.zip
+#16 18.96 Starting filesystem walk for root: /
+#16 18.96 Scanned /tmp/tmp.ejl90dWn1i/requirements.txt file and found 1 package
+#16 18.96 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 311.144µs elapsed, 311.231µs wall time
+#16 19.69 Loaded PyPI local db from /home/scanner/.cache/osv-scalibr/PyPI/all.zip
+#16 19.74 Starting filesystem walk for root: /
+#16 19.74 Scanned /tmp/tmp.ejl90dWn1i/package-lock.json file and found 1 package
+#16 19.74 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 202.107µs elapsed, 202.146µs wall time
+#16 109.6 Loaded npm local db from /home/scanner/.cache/osv-scalibr/npm/all.zip
+#16 109.6 Starting filesystem walk for root: /
+#16 109.6 Scanned /tmp/tmp.ejl90dWn1i/package-lock.json file and found 1 package
+#16 109.6 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 1.213561ms elapsed, 1.213622ms wall time
+#16 113.3 Loaded npm local db from /home/scanner/.cache/osv-scalibr/npm/all.zip
+#16 DONE 113.4s
+
+#17 [stage-1  9/11] COPY rules/ /rules/
+#17 DONE 0.0s
+
+#18 [stage-1 10/11] COPY --chmod=755 run_scan.sh refresh_osv.sh /usr/local/bin/
+#18 DONE 0.0s
+
+#19 [stage-1 11/11] WORKDIR /work
+#19 DONE 0.0s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 11.2s done
+#20 exporting manifest sha256:4a50ab71bf39b86c825a1d8edcfbd261cce7052b6e0a71860cb45e3eb4d3d522 done
+#20 exporting config sha256:ab894bb8c4d115859da2ff5d2beac78ace0347467693ddc476ac04bb730d8388 done
+#20 exporting attestation manifest sha256:45a345ebe94c563f574cd5e199be8b7ee3f62923dce3307843c26f2b1be8da9b 0.0s done
+#20 exporting manifest list sha256:872256e308434018e02d858e9b069100520b3759e9942a4180715aa0ed006ba7 0.0s done
+#20 naming to docker.io/library/vibeshield-scanner:latest done
+#20 unpacking to docker.io/library/vibeshield-scanner:latest
+#20 unpacking to docker.io/library/vibeshield-scanner:latest 3.8s done
+#20 DONE 15.0s

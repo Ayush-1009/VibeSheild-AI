@@ -1,0 +1,15 @@
+**/.env*
+**/*.key
+**/*.pem
+**/*.sqlite3*
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.git
+staticfiles
+static_built
+media
+.coverage

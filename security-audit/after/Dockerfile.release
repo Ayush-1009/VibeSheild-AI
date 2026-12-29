@@ -1,0 +1,66 @@
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS downloads
+ARG GITLEAKS_VERSION=8.30.1
+ARG OSV_SCANNER_VERSION=2.8.1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    tar \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Gitleaks CLI (arch-aware)
+RUN ARCH="$(dpkg --print-architecture)" \
+    && case "$ARCH" in \
+         amd64) GL_ARCH="x64"; SHA=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb ;; \
+         arm64) GL_ARCH="arm64"; SHA=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080 ;; \
+         *) echo "Unsupported arch: $ARCH" && exit 1 ;; \
+       esac \
+    && curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${GL_ARCH}.tar.gz" \
+       -o /tmp/gitleaks.tar.gz \
+    && echo "$SHA  /tmp/gitleaks.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks \
+    && chmod +x /usr/local/bin/gitleaks \
+    && rm /tmp/gitleaks.tar.gz
+
+# Install Google OSV-Scanner (arch-aware, runs offline against lockfiles or pre-fetched DB)
+RUN ARCH="$(dpkg --print-architecture)" \
+    && case "$ARCH" in \
+         amd64) OSV_ARCH="amd64"; SHA=57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f ;; \
+         arm64) OSV_ARCH="arm64"; SHA=883a9bd165b837e92a745ec87d7a307d663420009f553d1a78415a399a7d63fc ;; \
+         *) echo "Unsupported arch: $ARCH" && exit 1 ;; \
+       esac \
+    && curl -fsSL "https://github.com/google/osv-scanner/releases/download/v${OSV_SCANNER_VERSION}/osv-scanner_linux_${OSV_ARCH}" \
+       -o /usr/local/bin/osv-scanner \
+    && echo "$SHA  /usr/local/bin/osv-scanner" | sha256sum -c - \
+    && chmod +x /usr/local/bin/osv-scanner
+
+# Ephemeral --network none Linux scanner container for untrusted user code
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+
+ARG GITLEAKS_VERSION=8.30.1
+ARG OSV_SCANNER_VERSION=2.8.1
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    SEMGREP_SEND_METRICS=off \
+    SEMGREP_ENABLE_VERSION_CHECK=0
+
+COPY --from=downloads /usr/local/bin/gitleaks /usr/local/bin/osv-scanner /usr/local/bin/
+RUN apt-get update && apt-get install -y --no-install-recommends git jq && rm -rf /var/lib/apt/lists/*
+# Install Semgrep CE (offline rules bundled in /rules)
+COPY requirements.lock /tmp/requirements.lock
+RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+
+# Non-root execution user
+RUN useradd --create-home --shell /usr/sbin/nologin scanner
+USER scanner
+
+# Seed only synthetic manifests. Customer scans always run without networking.
+ENV HOME=/home/scanner
+ARG OSV_REFRESH=initial
+COPY seed_osv.sh /usr/local/bin/seed_osv.sh
+RUN echo "$OSV_REFRESH" && sh /usr/local/bin/seed_osv.sh
+COPY rules/ /rules/
+COPY --chmod=755 run_scan.sh refresh_osv.sh /usr/local/bin/
+WORKDIR /work
+ENTRYPOINT ["/usr/local/bin/run_scan.sh"]

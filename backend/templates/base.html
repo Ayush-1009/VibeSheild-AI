@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366F1' stroke-width='2.2'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E" />
+  <title>{% block title %}VibeShield AI — Code freely. Deploy securely.{% endblock %}</title>
+
+  <!-- Fonts: Plus Jakarta Sans (Display), Inter (UI), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Highlight.js & diff2html v3.4+ (Dark Theme overridden via --d2h-dark-* in app.css) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/diff2html@3.4.51/bundles/css/diff2html.min.css" integrity="sha384-iBvSlI3tNrrSIy7s6mvLg+5B2Z/QXbR4L0Pzg1nRf8zkXrz5JF316MLm2igMIpi2" crossorigin="anonymous"
+  />
+
+  <!-- Pure Tailwind CSS v4 compiled bundle -->
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-canvas text-ink antialiased min-h-screen flex flex-col {% block body_class %}{% endblock %}">
+  <header class="vs-glass sticky top-0 z-40 border-b border-border-hairline vs-no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="{% url 'home' %}" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-brand/15 border border-brand/30 flex items-center justify-center text-brand">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight text-ink">
+          VibeShield <span class="text-brand">AI</span>
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-2.5 text-sm">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="px-3 py-1.5 rounded-md text-ink-muted hover:text-ink transition-colors">Dashboard</a>
+          <form method="post" action="{% url 'account_logout' %}" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="vs-btn-secondary px-3 py-1.5 text-xs">
+              Sign out
+            </button>
+          </form>
+        {% else %}
+          <a href="{% url 'account_login' %}" class="px-3 py-1.5 rounded-md text-ink-muted hover:text-ink transition-colors">Sign in</a>
+          <a href="{% url 'account_signup' %}" class="vs-btn-primary px-3.5 py-1.5 text-xs">Get started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div id="vs-flash-stack" class="fixed top-20 right-4 z-50 w-full max-w-sm space-y-2.5 pointer-events-none vs-no-print" aria-live="polite">
+      {% for message in messages %}
+        <div
+          data-vs-flash
+          data-flash-level="{{ message.tags|default:'info' }}"
+          role="status"
+          class="pointer-events-auto flex items-start justify-between gap-3 rounded-lg border px-4 py-3 text-sm shadow-2xl backdrop-blur-md transition-[opacity,transform] duration-300 {% if message.tags == 'success' %}bg-emerald-950/90 border-emerald-500/45 text-emerald-200{% elif message.tags == 'error' %}bg-red-950/90 border-red-500/45 text-red-200{% elif message.tags == 'warning' %}bg-amber-950/90 border-amber-500/45 text-amber-200{% else %}bg-surface/95 border-brand/40 text-ink{% endif %}"
+        >
+          <span>{{ message }}</span>
+          <button
+            type="button"
+            data-vs-flash-close
+            aria-label="Dismiss notification"
+            class="shrink-0 rounded p-0.5 opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-border-hairline py-6 text-center text-xs text-ink-muted vs-no-print">
+    VibeShield AI — Code freely. Deploy securely.
+  </footer>
+
+  <!-- Top-level AI Helper Chatbot Drawer Mount (STRICTLY outside htmx swap containers) -->
+  <div id="vs-chat-drawer-mount" class="vs-no-print">
+    {% block chat_drawer %}
+      {% include "partials/chat_drawer.html" %}
+    {% endblock %}
+  </div>
+
+  <!-- Neutral/Indigo Copy Toast (NO Emerald) -->
+  <div id="vs-global-toast" class="vs-toast vs-no-print" data-open="false" role="status" aria-live="polite">
+    <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i>
+    <span id="vs-global-toast-label">Copied to clipboard</span>
+  </div>
+
+  <!-- Pinned Frontend Libraries (htmx 2.x, CSP-safe Alpine, Chart.js, highlight.js, diff2html, marked, DOMPurify, Lucide) -->
+  <script nonce="{{ csp_nonce }}" src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" integrity="sha384-GdEWAbCjn+ghjX0gLx7/N1hyTVmPAjdC2OvoAA0RyNcAOhqwtT8qnbCxWle2+uJX" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/diff2html@3.4.51/bundles/js/diff2html-ui.min.js" integrity="sha384-ZfUgCQ5nDmqyzTrOvgM5FJEYXzdtWqL4LcBa1/+07S5i9JnJDmrrZfIoJQN5uWSh" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}" src="{% static 'js/vibeshield_ui.js' %}"></script>
+  <script nonce="{{ csp_nonce }}" src="{% static 'js/chat_drawer.js' %}"></script>
+  <script nonce="{{ csp_nonce }}" src="{% static 'js/pages_ui.js' %}"></script>
+  <script nonce="{{ csp_nonce }}" defer src="https://cdn.jsdelivr.net/npm/@alpinejs/csp@3.14.8/dist/cdn.min.js" integrity="sha384-ToFwPnlRgZIoDDSatKvWLkecUR4Py5dma633TT4TVBQfs4nHKXXexI3v72xi5LnC" crossorigin="anonymous"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

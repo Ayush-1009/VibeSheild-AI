@@ -1,0 +1,532 @@
+@import "tailwindcss";
+
+/* Tell Tailwind CSS v4 where to scan Django templates & JS sources */
+@source "../../backend/templates/**/*.html";
+@source "../../backend/apps/**/*.py";
+@source "../static/js/**/*.js";
+@source "./src/js/**/*.js";
+
+/* ============================================================================
+ * VibeShield AI — Strict Design Tokens (Dark-First Modern DevSecOps SaaS)
+ * Pure Tailwind CSS v4 (Option A: Calm Linear/Vercel Style, GPU-only motion)
+ * ========================================================================== */
+@theme {
+  /* Core Surfaces & Borders */
+  --color-canvas: #0b0f19;
+  --color-surface: #111827;
+  --color-surface-elevated: #172033;
+  --color-border-hairline: #1f2937;
+
+  /* Brand & Accessible CTA Accents */
+  --color-brand: #6366f1;
+  --color-brand-violet: #818cf8;
+  --color-cta: #4f46e5;
+  --color-cta-hover: #4338ca;
+  --color-sky-accent: #38bdf8;
+  --color-verified: #10b981;
+
+  /* Typography */
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+
+  /* Severity Palette */
+  --color-sev-critical: #ef4444;
+  --color-sev-high: #f97316;
+  --color-sev-medium: #eab308;
+  --color-sev-low: #38bdf8;
+
+  /* Font Families */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Purposeful GPU-composited Animations (transform / translate / scale / opacity ONLY) */
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-radar: radar-pulse 2.2s ease-out infinite;
+  --animate-pop: verify-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-aurora-a: aurora-drift-a 14s ease-in-out infinite alternate;
+  --animate-aurora-b: aurora-drift-b 18s ease-in-out infinite alternate;
+  --animate-aurora-c: aurora-drift-c 12s ease-in-out infinite alternate;
+  --animate-grid-sweep: grid-sweep 8s linear infinite;
+  --animate-horizon-sweep: horizon-sweep 9s ease-in-out infinite;
+  --animate-auth-halo: auth-halo-breathe 6s ease-in-out infinite alternate;
+  --animate-shimmer-x: progress-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Entrance glide (hidden state lives strictly inside keyframes, never base opacity: 0) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes radar-pulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes verify-pop {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes verify-accent-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Landing Hero Drifting Aurora Orbs (statically blurred, moved strictly via translate3d) */
+@keyframes aurora-drift-a {
+  0% {
+    transform: translate3d(-18%, -6%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(20%, 10%, 0) scale(1.1);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0% {
+    transform: translate3d(18%, 8%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-20%, -8%, 0) scale(0.92);
+  }
+}
+
+@keyframes aurora-drift-c {
+  0% {
+    transform: translate3d(-12%, 10%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(14%, -10%, 0) scale(1.08);
+  }
+}
+
+/* Diagonal dot-grid shimmer sweep strictly via transform */
+@keyframes grid-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+/* Subtle hero bottom horizon beam gliding left-to-right (transform ONLY) */
+@keyframes horizon-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+/* Auth page breathing spotlight halo */
+@keyframes auth-halo-breathe {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
+  }
+}
+
+/* Indeterminate active scan progress shimmer (transform translateX only) */
+@keyframes progress-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* CSP-safe initial hiding for Alpine x-show drawers/modals/tabs (no inline style="display: none;") */
+  [x-cloak] {
+    display: none !important;
+  }
+
+  /* Keep browser autofill dark instead of blinding white boxes on dark auth forms */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #f8fafc;
+    -webkit-box-shadow: 0 0 0 1000px #0b0f19 inset;
+    caret-color: #f8fafc;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  .vs-glass {
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: var(--color-border-hairline);
+  }
+
+  .vs-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-hairline);
+    border-radius: 0.75rem;
+  }
+
+  /* Dashboard interactive card lift (transitions `translate`, NOT `transform`, for Tailwind v4) */
+  .vs-card-lift {
+    transition: translate 200ms ease, border-color 200ms ease;
+  }
+  .vs-card-lift:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+  }
+
+  .vs-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-[#F8FAFC] transition-colors cursor-pointer;
+    background-color: var(--color-cta);
+  }
+  .vs-btn-primary:hover {
+    background-color: var(--color-cta-hover);
+  }
+  .vs-btn-primary:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  }
+
+  .vs-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border-hairline bg-surface-elevated text-ink font-medium transition-colors cursor-pointer;
+  }
+  .vs-btn-secondary:hover {
+    @apply border-slate-600;
+  }
+  .vs-btn-secondary:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .vs-dot-grid {
+    background-image: radial-gradient(
+      rgba(148, 163, 184, 0.18) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 78% 68% at 50% 0%, #000 50%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 0%, #000 50%, transparent 100%);
+  }
+
+  /* All ambient gradients live in external CSS so strict CSP `style-src 'nonce-...'` NEVER blocks them */
+  .vs-aurora-orb-a {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.55) 0%, rgba(99, 102, 241, 0.18) 38%, rgba(99, 102, 241, 0) 70%);
+  }
+  .vs-aurora-orb-b {
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(56, 189, 248, 0.12) 40%, rgba(56, 189, 248, 0) 70%);
+  }
+  .vs-aurora-orb-c {
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.48) 0%, rgba(129, 140, 248, 0.14) 40%, rgba(129, 140, 248, 0) 70%);
+  }
+  .vs-grid-sweep-beam {
+    background: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.12) 45%, rgba(56, 189, 248, 0.08) 55%, transparent 100%);
+  }
+  .vs-horizon-beam {
+    background: linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.8) 50%, rgba(56, 189, 248, 0.7) 70%, transparent 100%);
+  }
+  .vs-dash-wash {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(56, 189, 248, 0.08) 42%, rgba(11, 15, 25, 0) 72%);
+  }
+  .vs-auth-halo {
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0.62;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.46) 0%, rgba(56, 189, 248, 0.22) 45%, rgba(11, 15, 25, 0) 72%);
+  }
+  .vs-verify-indigo-glow {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.26) 0%, rgba(11, 15, 25, 0) 72%);
+  }
+  .vs-verify-emerald-glow {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.30) 0%, rgba(11, 15, 25, 0) 72%);
+  }
+  .vs-shimmer-bar {
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.9), rgba(56, 189, 248, 0.78), transparent);
+  }
+
+  /* Shared ambient backdrop marker — hidden globally under @media print & report page */
+  .vs-ambient-layer {
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  /* Hero stagger delays (0 / 100 / 200 / 300ms, 450ms ease-out => finishes <= 0.75s) */
+  .vs-hero-enter {
+    animation-fill-mode: both;
+  }
+  .vs-delay-0 {
+    animation-delay: 0ms;
+  }
+  .vs-delay-100 {
+    animation-delay: 100ms;
+  }
+  .vs-delay-200 {
+    animation-delay: 200ms;
+  }
+  .vs-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  /* One-shot domain verify success accent fade-in */
+  .vs-verify-accent-in {
+    animation: verify-accent-fade 0.55s ease-out both;
+  }
+  .vs-verify-pop-once {
+    animation: verify-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  /* Legible Severity Pills */
+  .vs-pill-critical {
+    @apply bg-red-500/15 border border-red-500/40 text-red-300;
+  }
+  .vs-pill-high {
+    @apply bg-orange-500/15 border border-orange-500/40 text-orange-300;
+  }
+  .vs-pill-medium {
+    @apply bg-yellow-500/15 border border-yellow-500/40 text-amber-200;
+  }
+  .vs-pill-low {
+    @apply bg-sky-500/15 border border-sky-500/40 text-sky-300;
+  }
+  .vs-pill-info {
+    @apply bg-sky-500/15 border border-sky-500/40 text-sky-300;
+  }
+  .vs-pill-verified {
+    @apply bg-emerald-500/15 border border-emerald-500/40 text-emerald-300;
+  }
+
+  /* htmx Re-Verify button spin indicator */
+  .htmx-indicator {
+    display: inline-block;
+  }
+  .htmx-request .htmx-indicator,
+  .htmx-request.htmx-indicator {
+    animation: spin 0.8s linear infinite;
+  }
+
+  /* Neutral/Indigo Copy Toast (NO Emerald) */
+  .vs-toast {
+    @apply fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-lg border px-4 py-2.5 text-sm font-medium shadow-2xl;
+    background-color: #172033;
+    border-color: #6366f1;
+    color: #f8fafc;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .vs-toast[data-open="false"] {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+  }
+  .vs-toast[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Report page kill-switch: zero animations, zero transitions, zero ambient glows on screen AND print */
+body.vs-report-page .vs-ambient-layer {
+  display: none !important;
+}
+body.vs-report-page *,
+body.vs-report-page *::before,
+body.vs-report-page *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ============================================================================
+ * diff2html v3.4+ Dark Theme Override (--d2h-dark-* variables!)
+ * ========================================================================== */
+.d2h-dark-color-scheme,
+.vs-diff-wrap {
+  --d2h-dark-bg-color: #111827;
+  --d2h-dark-border-color: #1f2937;
+  --d2h-dark-dim-color: #94a3b8;
+  --d2h-dark-line-number-color: #64748b;
+  --d2h-dark-line-number-bg-color: #0b0f19;
+  --d2h-dark-file-header-bg-color: #0b0f19;
+  --d2h-dark-file-header-border-color: #1f2937;
+  --d2h-dark-empty-placeholder-bg-color: #0f172a;
+  --d2h-dark-empty-placeholder-border-color: #1f2937;
+  --d2h-dark-info-bg-color: #172033;
+  --d2h-dark-info-color: #94a3b8;
+  --d2h-dark-del-bg-color: rgba(239, 68, 68, 0.14);
+  --d2h-dark-del-border-color: rgba(239, 68, 68, 0.35);
+  --d2h-dark-del-label-color: #fca5a5;
+  --d2h-dark-del-highlight-bg-color: rgba(239, 68, 68, 0.32);
+  --d2h-dark-ins-bg-color: rgba(99, 102, 241, 0.14);
+  --d2h-dark-ins-border-color: rgba(99, 102, 241, 0.35);
+  --d2h-dark-ins-label-color: #c7d2fe;
+  --d2h-dark-ins-highlight-bg-color: rgba(99, 102, 241, 0.32);
+  --d2h-dark-selected-color: rgba(99, 102, 241, 0.25);
+  --d2h-dark-change-del-color: rgba(239, 68, 68, 0.18);
+  --d2h-dark-change-ins-color: rgba(99, 102, 241, 0.18);
+  --d2h-dark-tag-color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.vs-diff-wrap .d2h-wrapper {
+  background-color: #111827;
+  color: #f8fafc;
+}
+.vs-diff-wrap .d2h-file-wrapper {
+  border: 1px solid #1f2937;
+  border-radius: 0.625rem;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.vs-diff-wrap .d2h-file-header {
+  background-color: #0b0f19;
+  border-bottom: 1px solid #1f2937;
+  color: #f8fafc;
+}
+.vs-diff-wrap .d2h-code-side-linenumber,
+.vs-diff-wrap .d2h-code-linenumber {
+  font-family: var(--font-mono);
+}
+
+/* Accessibility: Respect reduced motion preferences (static glows + instant opacity: 1 content) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .vs-hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print / PDF Kill-Switch: disable all animations/transitions & hide all ambient glow layers */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .vs-ambient-layer {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .vs-no-print {
+    display: none !important;
+  }
+
+  .vs-card,
+  .vs-glass {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .vs-diff-wrap {
+    --d2h-dark-bg-color: #ffffff;
+    --d2h-dark-border-color: #cbd5e1;
+    --d2h-dark-file-header-bg-color: #f8fafc;
+    --d2h-dark-file-header-border-color: #cbd5e1;
+    --d2h-dark-line-number-bg-color: #f1f5f9;
+    --d2h-dark-line-number-color: #475569;
+    --d2h-dark-del-bg-color: #fee2e2;
+    --d2h-dark-ins-bg-color: #e0e7ff;
+    color: #0f172a !important;
+  }
+  .vs-diff-wrap .d2h-wrapper,
+  .vs-diff-wrap .d2h-file-header {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .vs-print-break {
+    page-break-before: always;
+  }
+}

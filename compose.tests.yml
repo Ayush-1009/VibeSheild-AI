@@ -1,0 +1,10 @@
+# Ephemeral test services use the production dependencies plus the locked test runner.
+services:
+  web:
+    image: vibeshield-web-tests:local
+    build:
+      target: tests
+  ai_service:
+    image: vibeshield-ai-tests:local
+    build:
+      target: tests

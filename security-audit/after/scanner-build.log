@@ -1,0 +1,88 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.12kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [downloads 1/4] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#4 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.49kB 0.0s done
+#5 DONE 0.0s
+
+#6 [downloads 3/4] RUN ARCH="$(dpkg --print-architecture)"     && case "$ARCH" in          amd64) GL_ARCH="x64"; SHA=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb ;;          arm64) GL_ARCH="arm64"; SHA=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080 ;;          *) echo "Unsupported arch: $ARCH" && exit 1 ;;        esac     && curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_${GL_ARCH}.tar.gz"        -o /tmp/gitleaks.tar.gz     && echo "$SHA  /tmp/gitleaks.tar.gz" | sha256sum -c -     && tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks     && chmod +x /usr/local/bin/gitleaks     && rm /tmp/gitleaks.tar.gz
+#6 CACHED
+
+#7 [downloads 2/4] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates     curl     tar     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [stage-1  2/11] COPY --from=downloads /usr/local/bin/gitleaks /usr/local/bin/osv-scanner /usr/local/bin/
+#8 CACHED
+
+#9 [stage-1  5/11] RUN pip install --upgrade pip==26.3.1 && pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/requirements.lock && pip check
+#9 CACHED
+
+#10 [stage-1  3/11] RUN apt-get update && apt-get install -y --no-install-recommends git jq && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [downloads 4/4] RUN ARCH="$(dpkg --print-architecture)"     && case "$ARCH" in          amd64) OSV_ARCH="amd64"; SHA=57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f ;;          arm64) OSV_ARCH="arm64"; SHA=883a9bd165b837e92a745ec87d7a307d663420009f553d1a78415a399a7d63fc ;;          *) echo "Unsupported arch: $ARCH" && exit 1 ;;        esac     && curl -fsSL "https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_${OSV_ARCH}"        -o /usr/local/bin/osv-scanner     && echo "$SHA  /usr/local/bin/osv-scanner" | sha256sum -c -     && chmod +x /usr/local/bin/osv-scanner
+#11 CACHED
+
+#12 [stage-1  4/11] COPY requirements.lock /tmp/requirements.lock
+#12 CACHED
+
+#13 [stage-1  6/11] RUN useradd --create-home --shell /usr/sbin/nologin scanner
+#13 CACHED
+
+#14 [stage-1  7/11] COPY seed_osv.sh /usr/local/bin/seed_osv.sh
+#14 DONE 0.0s
+
+#15 [stage-1  8/11] RUN echo "20261229" && sh /usr/local/bin/seed_osv.sh
+#15 0.289 20261229
+#15 0.355 Starting filesystem walk for root: /
+#15 0.355 Scanned /tmp/tmp.NJXLnaxewV/requirements.txt file and found 1 package
+#15 0.355 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 367.331µs elapsed, 367.389µs wall time
+#15 21.13 Loaded PyPI local db from /home/scanner/.cache/osv-scalibr/PyPI/all.zip
+#15 21.19 Starting filesystem walk for root: /
+#15 21.19 Scanned /tmp/tmp.NJXLnaxewV/requirements.txt file and found 1 package
+#15 21.19 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 136.551µs elapsed, 136.606µs wall time
+#15 22.03 Loaded PyPI local db from /home/scanner/.cache/osv-scalibr/PyPI/all.zip
+#15 22.08 Starting filesystem walk for root: /
+#15 22.08 Scanned /tmp/tmp.NJXLnaxewV/package-lock.json file and found 1 package
+#15 22.08 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 239.331µs elapsed, 239.375µs wall time
+#15 225.3 Loaded npm local db from /home/scanner/.cache/osv-scalibr/npm/all.zip
+#15 225.3 Starting filesystem walk for root: /
+#15 225.3 Scanned /tmp/tmp.NJXLnaxewV/package-lock.json file and found 1 package
+#15 225.3 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 1.294873ms elapsed, 1.294925ms wall time
+#15 228.9 Loaded npm local db from /home/scanner/.cache/osv-scalibr/npm/all.zip
+#15 DONE 229.0s
+
+#16 [stage-1  9/11] COPY rules/ /rules/
+#16 DONE 0.0s
+
+#17 [stage-1 10/11] COPY --chmod=755 run_scan.sh refresh_osv.sh /usr/local/bin/
+#17 DONE 0.0s
+
+#18 [stage-1 11/11] WORKDIR /work
+#18 DONE 0.0s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 11.5s done
+#19 exporting manifest sha256:07074552d90fc3f43f1cd04fd29502713be2aa55b631041dd216910dbd0aefeb 0.0s done
+#19 exporting config sha256:d0fe0792d9b84318cf57134a33f7e5c78c5b6b091e2c2af13fb581773cd20958 0.0s done
+#19 exporting attestation manifest sha256:84e4ccb8662f5961ac351b64e824c5a086f386cc46fd4edefe3bf60b61daeda0 0.0s done
+#19 exporting manifest list sha256:19034c23c0dade0607dc4dcdf7604f8a4c7c1a13e3482c455fe61ab9596b8806 0.0s done
+#19 naming to docker.io/library/vibeshield-scanner:latest done
+#19 unpacking to docker.io/library/vibeshield-scanner:latest
+#19 unpacking to docker.io/library/vibeshield-scanner:latest 6.0s done
+#19 DONE 17.6s

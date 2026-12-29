@@ -1,0 +1,14 @@
+{
+  "name": "vibeshield-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tailwind CSS v4 build pipeline for VibeShield AI",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

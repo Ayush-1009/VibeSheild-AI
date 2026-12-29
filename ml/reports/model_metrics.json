@@ -1,0 +1,307 @@
+{
+  "cvefixes_triage": {
+    "rows_raw": 3856,
+    "rows_cleaned": 3694,
+    "split_sizes": {
+      "train": 2585,
+      "val": 554,
+      "test": 555
+    },
+    "class_balance_pos_pct": 46.75,
+    "skew_before": {
+      "code_line_count": 47.669,
+      "char_length": 27.093,
+      "cyclomatic_complexity_est": 41.44,
+      "comment_ratio": 3.733,
+      "cvss_score": 0.371,
+      "rule_severity_ordinal": 0.637
+    },
+    "skew_after": {
+      "code_line_count": 0.058,
+      "char_length": -0.196,
+      "cyclomatic_complexity_est": 0.699,
+      "comment_ratio": 1.178,
+      "cvss_score": 0.371,
+      "rule_severity_ordinal": 0.637
+    },
+    "log1p_treated_cols": [
+      "code_line_count",
+      "char_length",
+      "cyclomatic_complexity_est",
+      "comment_ratio"
+    ],
+    "dropped_collinear_cols": [
+      "char_length",
+      "rule_severity_ordinal"
+    ],
+    "validation_comparison": {
+      "logistic_regression": {
+        "val_f1": 0.6551,
+        "val_pr_auc": 0.708,
+        "val_roc_auc": 0.7268
+      },
+      "random_forest": {
+        "val_f1": 0.6094,
+        "val_pr_auc": 0.6981,
+        "val_roc_auc": 0.7014
+      },
+      "xgboost": {
+        "val_f1": 0.6447,
+        "val_pr_auc": 0.7126,
+        "val_roc_auc": 0.7084
+      }
+    },
+    "winning_model": "logistic_regression",
+    "test_metrics": {
+      "accuracy": 0.6919,
+      "precision": 0.6679,
+      "recall": 0.6757,
+      "f1_score": 0.6718,
+      "roc_auc": 0.7427,
+      "pr_auc": 0.7373,
+      "confusion_matrix": {
+        "tn": 209,
+        "fp": 87,
+        "fn": 84,
+        "tp": 175
+      },
+      "false_positive_reduction_pct": 70.61
+    },
+    "top_features_permutation": [
+      {
+        "feature": "code_line_count",
+        "importance": 0.159
+      },
+      {
+        "feature": "is_config_file",
+        "importance": 0.015
+      },
+      {
+        "feature": "comment_ratio",
+        "importance": 0.0072
+      },
+      {
+        "feature": "cyclomatic_complexity_est",
+        "importance": 0.0056
+      },
+      {
+        "feature": "has_sanitization_call",
+        "importance": 0.0041
+      },
+      {
+        "feature": "is_test_file",
+        "importance": 0.0038
+      },
+      {
+        "feature": "cvss_score",
+        "importance": 0.0033
+      },
+      {
+        "feature": "is_example_or_mock",
+        "importance": 0.0
+      }
+    ],
+    "artifact_path": "artifacts\\cvefixes_triage_model.joblib"
+  },
+  "creddata_secrets": {
+    "rows_raw": 25000,
+    "rows_cleaned": 21928,
+    "split_sizes": {
+      "train": 15349,
+      "val": 3289,
+      "test": 3290
+    },
+    "class_balance_pos_pct": 34.75,
+    "skew_before": {
+      "token_length": 18.645,
+      "value_start": 42.235,
+      "line_number": 2.353
+    },
+    "skew_after": {
+      "token_length": 0.055,
+      "value_start": 0.089,
+      "line_number": -0.07
+    },
+    "log1p_treated_cols": [
+      "token_length",
+      "value_start",
+      "line_number"
+    ],
+    "dropped_collinear_cols": [],
+    "validation_comparison": {
+      "logistic_regression": {
+        "val_f1": 0.8173,
+        "val_pr_auc": 0.9165,
+        "val_roc_auc": 0.9598
+      },
+      "random_forest": {
+        "val_f1": 0.9372,
+        "val_pr_auc": 0.9874,
+        "val_roc_auc": 0.9928
+      },
+      "xgboost": {
+        "val_f1": 0.9295,
+        "val_pr_auc": 0.9871,
+        "val_roc_auc": 0.9928
+      }
+    },
+    "winning_model": "random_forest",
+    "test_metrics": {
+      "accuracy": 0.9465,
+      "precision": 0.9151,
+      "recall": 0.9327,
+      "f1_score": 0.9238,
+      "roc_auc": 0.9906,
+      "pr_auc": 0.9842,
+      "confusion_matrix": {
+        "tn": 2047,
+        "fp": 99,
+        "fn": 77,
+        "tp": 1067
+      },
+      "false_positive_reduction_pct": 95.39
+    },
+    "top_features_permutation": [
+      {
+        "feature": "token_length",
+        "importance": 0.347
+      },
+      {
+        "feature": "category",
+        "importance": 0.1572
+      },
+      {
+        "feature": "value_start",
+        "importance": 0.1285
+      },
+      {
+        "feature": "line_number",
+        "importance": 0.0211
+      },
+      {
+        "feature": "ext_group",
+        "importance": 0.0148
+      },
+      {
+        "feature": "is_in_test_path",
+        "importance": 0.012
+      },
+      {
+        "feature": "has_secret_var_name",
+        "importance": 0.0077
+      },
+      {
+        "feature": "has_placeholder_word",
+        "importance": 0.0077
+      }
+    ],
+    "artifact_path": "artifacts\\creddata_secrets_model.joblib"
+  },
+  "slopsquatting": {
+    "rows_raw": 240,
+    "rows_cleaned": 240,
+    "split_sizes": {
+      "train": 168,
+      "val": 36,
+      "test": 36
+    },
+    "class_balance_pos_pct": 50.0,
+    "skew_before": {
+      "package_age_days": 0.371,
+      "recent_downloads": 2.341,
+      "min_levenshtein_to_top_pkg": 2.106,
+      "name_length": 1.741,
+      "hyphen_count": 1.47,
+      "underscore_count": 6.317,
+      "digit_count": 4.9
+    },
+    "skew_after": {
+      "package_age_days": 0.371,
+      "recent_downloads": 0.218,
+      "min_levenshtein_to_top_pkg": 0.312,
+      "name_length": 0.196,
+      "hyphen_count": 0.844,
+      "underscore_count": 5.689,
+      "digit_count": 4.9
+    },
+    "log1p_treated_cols": [
+      "recent_downloads",
+      "min_levenshtein_to_top_pkg",
+      "name_length",
+      "hyphen_count",
+      "underscore_count",
+      "digit_count"
+    ],
+    "dropped_collinear_cols": [
+      "name_length"
+    ],
+    "validation_comparison": {
+      "logistic_regression": {
+        "val_f1": 1.0,
+        "val_pr_auc": 1.0,
+        "val_roc_auc": 1.0
+      },
+      "random_forest": {
+        "val_f1": 1.0,
+        "val_pr_auc": 1.0,
+        "val_roc_auc": 1.0
+      },
+      "xgboost": {
+        "val_f1": 1.0,
+        "val_pr_auc": 1.0,
+        "val_roc_auc": 1.0
+      }
+    },
+    "winning_model": "logistic_regression",
+    "test_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 18,
+        "fp": 0,
+        "fn": 0,
+        "tp": 18
+      },
+      "false_positive_reduction_pct": 100.0
+    },
+    "top_features_permutation": [
+      {
+        "feature": "package_age_days",
+        "importance": 0.18
+      },
+      {
+        "feature": "recent_downloads",
+        "importance": 0.0667
+      },
+      {
+        "feature": "min_levenshtein_to_top_pkg",
+        "importance": 0.0114
+      },
+      {
+        "feature": "ecosystem",
+        "importance": 0.0114
+      },
+      {
+        "feature": "hyphen_count",
+        "importance": 0.0
+      },
+      {
+        "feature": "underscore_count",
+        "importance": 0.0
+      },
+      {
+        "feature": "digit_count",
+        "importance": 0.0
+      },
+      {
+        "feature": "exists_on_registry",
+        "importance": 0.0
+      }
+    ],
+    "artifact_path": "artifacts\\slopsquatting_model.joblib"
+  }
+}

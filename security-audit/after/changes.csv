@@ -1,0 +1,591 @@
+﻿Advisory,Status,Before matches,Current matches
+CVE-2005-2541,Still detected,1,1
+CVE-2007-5686,Still detected,4,2
+CVE-2010-4756,Still detected,6,4
+CVE-2011-3374,Still detected,2,2
+CVE-2011-3389,No longer detected,1,0
+CVE-2011-4116,Still detected,4,4
+CVE-2013-4392,Still detected,4,4
+CVE-2015-3276,Still detected,1,1
+CVE-2015-9019,Still detected,1,1
+CVE-2017-13716,No longer detected,8,0
+CVE-2017-14159,Still detected,1,1
+CVE-2017-17740,Still detected,1,1
+CVE-2017-18018,Still detected,1,1
+CVE-2018-1000021,No longer detected,2,0
+CVE-2018-20673,No longer detected,8,0
+CVE-2018-20712,No longer detected,8,0
+CVE-2018-20796,Still detected,6,4
+CVE-2018-5709,Still detected,4,4
+CVE-2018-6829,Still detected,1,1
+CVE-2018-9996,No longer detected,8,0
+CVE-2019-1010022,Still detected,6,4
+CVE-2019-1010023,Still detected,6,4
+CVE-2019-1010024,Still detected,6,4
+CVE-2019-1010025,Still detected,6,4
+CVE-2019-9192,Still detected,6,4
+CVE-2020-15719,Still detected,1,1
+CVE-2021-32256,No longer detected,8,0
+CVE-2021-45346,Still detected,1,1
+CVE-2022-0563,Still detected,9,9
+CVE-2022-24975,No longer detected,2,0
+CVE-2022-3219,No longer detected,7,0
+CVE-2023-31437,Still detected,4,4
+CVE-2023-31438,Still detected,4,4
+CVE-2023-31439,Still detected,4,4
+CVE-2024-2236,Still detected,1,1
+CVE-2024-25621,No longer detected,1,0
+CVE-2024-26458,Still detected,4,4
+CVE-2024-26461,Still detected,4,4
+CVE-2024-45336,No longer detected,1,0
+CVE-2024-45337,No longer detected,1,0
+CVE-2024-45341,No longer detected,1,0
+CVE-2024-52005,No longer detected,2,0
+CVE-2024-56433,Still detected,4,2
+CVE-2024-7883,Still detected,1,1
+CVE-2025-0913,No longer detected,2,0
+CVE-2025-10911,Still detected,1,1
+CVE-2025-10966,No longer detected,3,0
+CVE-2025-11081,No longer detected,8,0
+CVE-2025-11082,No longer detected,8,0
+CVE-2025-11083,No longer detected,8,0
+CVE-2025-11412,No longer detected,8,0
+CVE-2025-11413,No longer detected,8,0
+CVE-2025-11414,No longer detected,8,0
+CVE-2025-1147,No longer detected,8,0
+CVE-2025-1148,No longer detected,8,0
+CVE-2025-1149,No longer detected,8,0
+CVE-2025-11494,No longer detected,8,0
+CVE-2025-11495,No longer detected,8,0
+CVE-2025-1150,No longer detected,8,0
+CVE-2025-1151,No longer detected,8,0
+CVE-2025-1152,No longer detected,8,0
+CVE-2025-1153,No longer detected,8,0
+CVE-2025-11731,Still detected,1,1
+CVE-2025-1176,No longer detected,8,0
+CVE-2025-1178,No longer detected,8,0
+CVE-2025-1180,No longer detected,8,0
+CVE-2025-1181,No longer detected,8,0
+CVE-2025-1182,No longer detected,8,0
+CVE-2025-11839,No longer detected,8,0
+CVE-2025-11840,No longer detected,8,0
+CVE-2025-13425,No longer detected,1,0
+CVE-2025-14017,No longer detected,3,0
+CVE-2025-14929,No longer detected,1,0
+CVE-2025-15079,No longer detected,3,0
+CVE-2025-15224,No longer detected,3,0
+CVE-2025-15558,No longer detected,1,0
+CVE-2025-15599,No longer detected,1,0
+CVE-2025-22866,No longer detected,1,0
+CVE-2025-22869,No longer detected,1,0
+CVE-2025-22870,No longer detected,1,0
+CVE-2025-22871,No longer detected,1,0
+CVE-2025-22873,No longer detected,2,0
+CVE-2025-22874,No longer detected,1,0
+CVE-2025-3198,No longer detected,8,0
+CVE-2025-4673,No longer detected,2,0
+CVE-2025-47273,No longer detected,1,0
+CVE-2025-47906,No longer detected,2,0
+CVE-2025-47907,No longer detected,2,0
+CVE-2025-47911,No longer detected,1,0
+CVE-2025-47912,No longer detected,2,0
+CVE-2025-47913,No longer detected,2,0
+CVE-2025-47914,No longer detected,2,0
+CVE-2025-5244,No longer detected,8,0
+CVE-2025-5245,No longer detected,8,0
+CVE-2025-5278,Still detected,1,1
+CVE-2025-52881,No longer detected,1,0
+CVE-2025-54121,No longer detected,1,0
+CVE-2025-58181,No longer detected,2,0
+CVE-2025-58183,No longer detected,2,0
+CVE-2025-58185,No longer detected,2,0
+CVE-2025-58186,No longer detected,2,0
+CVE-2025-58187,No longer detected,2,0
+CVE-2025-58188,No longer detected,2,0
+CVE-2025-58189,No longer detected,2,0
+CVE-2025-58190,No longer detected,1,0
+CVE-2025-5981,No longer detected,1,0
+CVE-2025-60876,No longer detected,3,0
+CVE-2025-6141,Still detected,4,4
+CVE-2025-61723,No longer detected,2,0
+CVE-2025-61724,No longer detected,2,0
+CVE-2025-61725,No longer detected,2,0
+CVE-2025-61726,No longer detected,2,0
+CVE-2025-61727,No longer detected,2,0
+CVE-2025-61728,No longer detected,2,0
+CVE-2025-61729,No longer detected,2,0
+CVE-2025-61730,No longer detected,2,0
+CVE-2025-62727,No longer detected,1,0
+CVE-2025-64329,No longer detected,1,0
+CVE-2025-66382,No longer detected,1,0
+CVE-2025-66861,No longer detected,8,0
+CVE-2025-66862,No longer detected,8,0
+CVE-2025-66863,No longer detected,8,0
+CVE-2025-66864,No longer detected,8,0
+CVE-2025-66865,No longer detected,8,0
+CVE-2025-66866,No longer detected,8,0
+CVE-2025-68121,No longer detected,2,0
+CVE-2025-68972,No longer detected,7,0
+CVE-2025-69644,No longer detected,8,0
+CVE-2025-69645,No longer detected,8,0
+CVE-2025-69646,No longer detected,8,0
+CVE-2025-69647,No longer detected,8,0
+CVE-2025-69648,No longer detected,8,0
+CVE-2025-69649,No longer detected,8,0
+CVE-2025-69650,No longer detected,8,0
+CVE-2025-69651,No longer detected,8,0
+CVE-2025-69652,No longer detected,8,0
+CVE-2025-69720,Still detected,4,4
+CVE-2025-70873,Still detected,1,1
+CVE-2025-71176,No longer detected,1,0
+CVE-2025-7545,No longer detected,8,0
+CVE-2025-7546,No longer detected,8,0
+CVE-2025-8225,No longer detected,8,0
+CVE-2025-8556,No longer detected,1,0
+CVE-2025-8869,No longer detected,1,0
+CVE-2025-9403,Still detected,2,2
+CVE-2026-0540,No longer detected,1,0
+CVE-2026-100290,No longer detected,4,0
+CVE-2026-102010,Still detected,18,4
+CVE-2026-102473,Still detected,1,1
+CVE-2026-102474,Still detected,1,1
+CVE-2026-104851,No longer detected,1,0
+CVE-2026-10536,No longer detected,3,0
+CVE-2026-105437,No longer detected,2,0
+CVE-2026-105712,No longer detected,7,0
+CVE-2026-107161,Still detected,2,2
+CVE-2026-107493,No longer detected,2,0
+CVE-2026-107494,No longer detected,2,0
+CVE-2026-107496,No longer detected,2,0
+CVE-2026-107708,Still detected,4,4
+CVE-2026-107778,Still detected,4,4
+CVE-2026-107928,No longer detected,3,0
+CVE-2026-107929,No longer detected,3,0
+CVE-2026-109345,No longer detected,1,0
+CVE-2026-111480,No longer detected,3,0
+CVE-2026-111481,No longer detected,3,0
+CVE-2026-111482,No longer detected,3,0
+CVE-2026-111760,No longer detected,2,0
+CVE-2026-111878,No longer detected,3,0
+CVE-2026-111943,No longer detected,2,0
+CVE-2026-111950,No longer detected,3,0
+CVE-2026-111951,No longer detected,3,0
+CVE-2026-111952,No longer detected,3,0
+CVE-2026-111954,No longer detected,3,0
+CVE-2026-113351,No longer detected,1,0
+CVE-2026-113408,No longer detected,2,0
+CVE-2026-114136,No longer detected,1,0
+CVE-2026-114137,No longer detected,1,0
+CVE-2026-114138,No longer detected,1,0
+CVE-2026-114466,No longer detected,2,0
+CVE-2026-114467,No longer detected,2,0
+CVE-2026-114469,No longer detected,2,0
+CVE-2026-114690,Still detected,18,4
+CVE-2026-114691,Still detected,18,4
+CVE-2026-115455,Still detected,18,4
+CVE-2026-115456,Still detected,18,4
+CVE-2026-115506,No longer detected,1,0
+CVE-2026-115528,No longer detected,3,0
+CVE-2026-115563,Still detected,1,1
+CVE-2026-115819,No longer detected,4,0
+CVE-2026-116591,No longer detected,1,0
+CVE-2026-116684,Still detected,1,1
+CVE-2026-116685,Still detected,1,1
+CVE-2026-116686,Still detected,1,1
+CVE-2026-116802,No longer detected,1,0
+CVE-2026-116803,No longer detected,1,0
+CVE-2026-117610,No longer detected,1,0
+CVE-2026-118370,No longer detected,1,0
+CVE-2026-11856,No longer detected,3,0
+CVE-2026-119252,No longer detected,1,0
+CVE-2026-119371,Still detected,1,1
+CVE-2026-119372,Still detected,1,1
+CVE-2026-119373,Still detected,1,1
+CVE-2026-119374,Still detected,1,1
+CVE-2026-119375,Still detected,1,1
+CVE-2026-119376,Still detected,1,1
+CVE-2026-119377,Still detected,1,1
+CVE-2026-119378,Still detected,1,1
+CVE-2026-119379,Still detected,1,1
+CVE-2026-119586,Still detected,1,1
+CVE-2026-119591,Still detected,1,1
+CVE-2026-11979,Still detected,1,1
+CVE-2026-12064,No longer detected,3,0
+CVE-2026-120664,Still detected,4,3
+CVE-2026-120666,No longer detected,2,0
+CVE-2026-121481,Still detected,4,3
+CVE-2026-121482,No longer detected,2,0
+CVE-2026-121757,No longer detected,4,0
+CVE-2026-121758,No longer detected,4,0
+CVE-2026-1229,No longer detected,1,0
+CVE-2026-124024,No longer detected,4,0
+CVE-2026-124317,No longer detected,1,0
+CVE-2026-124333,No longer detected,3,0
+CVE-2026-124334,No longer detected,3,0
+CVE-2026-124335,No longer detected,3,0
+CVE-2026-124709,No longer detected,2,0
+CVE-2026-124747,No longer detected,3,0
+CVE-2026-124851,No longer detected,2,0
+CVE-2026-125700,No longer detected,3,0
+CVE-2026-125709,Still detected,18,4
+CVE-2026-126765,No longer detected,4,0
+CVE-2026-127039,No longer detected,1,0
+CVE-2026-127040,No longer detected,1,0
+CVE-2026-127231,No longer detected,1,0
+CVE-2026-128241,No longer detected,1,0
+CVE-2026-129483,Still detected,2,2
+CVE-2026-131917,Still detected,4,4
+CVE-2026-131918,Still detected,4,4
+CVE-2026-132276,Still detected,1,1
+CVE-2026-13346,No longer detected,1,0
+CVE-2026-134703,No longer detected,1,0
+CVE-2026-13573,Still detected,1,1
+CVE-2026-13574,Still detected,1,1
+CVE-2026-135901,No longer detected,2,0
+CVE-2026-13608,No longer detected,3,0
+CVE-2026-136270,No longer detected,4,0
+CVE-2026-137067,Still detected,1,1
+CVE-2026-137068,Still detected,1,1
+CVE-2026-137069,Still detected,1,1
+CVE-2026-137072,Still detected,1,1
+CVE-2026-137073,Still detected,1,1
+CVE-2026-137074,Still detected,1,1
+CVE-2026-137075,Still detected,1,1
+CVE-2026-137082,Still detected,1,1
+CVE-2026-137326,Still detected,1,1
+CVE-2026-13757,No longer detected,1,0
+CVE-2026-137717,Still detected,4,4
+CVE-2026-137898,Still detected,4,4
+CVE-2026-137940,Still detected,1,1
+CVE-2026-137951,No longer detected,1,0
+CVE-2026-137992,No longer detected,1,0
+CVE-2026-138338,Still detected,4,4
+CVE-2026-139841,Still detected,4,4
+CVE-2026-139842,Still detected,4,4
+CVE-2026-139843,Still detected,4,4
+CVE-2026-139845,Still detected,4,4
+CVE-2026-139881,No longer detected,1,0
+CVE-2026-140038,No longer detected,8,0
+CVE-2026-140044,No longer detected,3,0
+CVE-2026-140391,No longer detected,1,0
+CVE-2026-141595,No longer detected,1,0
+CVE-2026-141596,No longer detected,1,0
+CVE-2026-141598,Still detected,1,1
+CVE-2026-144292,No longer detected,1,0
+CVE-2026-144713,Still detected,4,4
+CVE-2026-144714,Still detected,4,4
+CVE-2026-144715,Still detected,4,4
+CVE-2026-144716,Still detected,4,4
+CVE-2026-145112,Still detected,6,4
+CVE-2026-145576,Still detected,1,1
+CVE-2026-145577,Still detected,1,1
+CVE-2026-145754,Still detected,1,1
+CVE-2026-145808,No longer detected,1,0
+CVE-2026-146837,Still detected,6,4
+CVE-2026-146838,Still detected,6,4
+CVE-2026-147836,Still detected,4,4
+CVE-2026-147837,Still detected,4,4
+CVE-2026-148636,Still detected,4,4
+CVE-2026-148716,Still detected,6,4
+CVE-2026-15003,No longer detected,8,0
+CVE-2026-150246,No longer detected,2,0
+CVE-2026-15059,Still detected,4,4
+CVE-2026-151128,Still detected,4,4
+CVE-2026-151129,Still detected,4,4
+CVE-2026-152923,Still detected,1,1
+CVE-2026-154739,Still detected,1,1
+CVE-2026-154740,Still detected,1,1
+CVE-2026-154741,Still detected,1,1
+CVE-2026-154742,Still detected,1,1
+CVE-2026-15534,Still detected,4,4
+CVE-2026-156182,Still detected,1,1
+CVE-2026-156327,Still detected,1,1
+CVE-2026-156328,Still detected,1,1
+CVE-2026-156329,Still detected,1,1
+CVE-2026-156330,Still detected,1,1
+CVE-2026-156331,Still detected,1,1
+CVE-2026-156332,Still detected,1,1
+CVE-2026-156333,Still detected,1,1
+CVE-2026-156334,Still detected,1,1
+CVE-2026-156335,Still detected,1,1
+CVE-2026-158802,Still detected,1,1
+CVE-2026-159445,Still detected,1,1
+CVE-2026-159446,Still detected,1,1
+CVE-2026-159447,Still detected,1,1
+CVE-2026-159448,Still detected,1,1
+CVE-2026-159449,Still detected,1,1
+CVE-2026-159450,Still detected,1,1
+CVE-2026-159451,Still detected,1,1
+CVE-2026-159452,Still detected,1,1
+CVE-2026-159453,Still detected,1,1
+CVE-2026-159454,Still detected,1,1
+CVE-2026-159455,Still detected,1,1
+CVE-2026-159456,Still detected,1,1
+CVE-2026-159457,Still detected,1,1
+CVE-2026-159458,Still detected,1,1
+CVE-2026-159459,Still detected,1,1
+CVE-2026-159460,Still detected,1,1
+CVE-2026-159502,Still detected,1,1
+CVE-2026-159503,Still detected,1,1
+CVE-2026-159504,Still detected,1,1
+CVE-2026-161338,Still detected,1,1
+CVE-2026-161339,Still detected,1,1
+CVE-2026-16742,Still detected,4,4
+CVE-2026-1703,No longer detected,1,0
+CVE-2026-18220,No longer detected,8,0
+CVE-2026-1839,No longer detected,1,0
+CVE-2026-18477,Still detected,1,1
+CVE-2026-18508,Still detected,1,1
+CVE-2026-18924,No longer detected,3,0
+CVE-2026-18938,No longer detected,1,0
+CVE-2026-19548,No longer detected,8,0
+CVE-2026-19931,No longer detected,3,0
+CVE-2026-22185,Still detected,1,1
+CVE-2026-24882,No longer detected,7,0
+CVE-2026-25087,No longer detected,1,0
+CVE-2026-25679,No longer detected,2,0
+CVE-2026-25680,No longer detected,1,0
+CVE-2026-25681,No longer detected,1,0
+CVE-2026-25934,No longer detected,1,0
+CVE-2026-27136,No longer detected,1,0
+CVE-2026-27139,No longer detected,2,0
+CVE-2026-27142,No longer detected,2,0
+CVE-2026-27145,No longer detected,2,0
+CVE-2026-3184,Still detected,9,9
+CVE-2026-3219,No longer detected,1,0
+CVE-2026-32280,No longer detected,2,0
+CVE-2026-32281,No longer detected,2,0
+CVE-2026-32282,No longer detected,2,0
+CVE-2026-32283,No longer detected,2,0
+CVE-2026-32288,No longer detected,2,0
+CVE-2026-32289,No longer detected,2,0
+CVE-2026-33186,No longer detected,1,0
+CVE-2026-33762,No longer detected,1,0
+CVE-2026-33811,No longer detected,2,0
+CVE-2026-33814,No longer detected,3,0
+CVE-2026-33818,No longer detected,2,0
+CVE-2026-34165,No longer detected,1,0
+CVE-2026-3441,No longer detected,8,0
+CVE-2026-3442,No longer detected,8,0
+CVE-2026-38753,No longer detected,3,0
+CVE-2026-38754,No longer detected,3,0
+CVE-2026-38755,No longer detected,3,0
+CVE-2026-39820,No longer detected,2,0
+CVE-2026-39821,No longer detected,3,0
+CVE-2026-39822,No longer detected,2,0
+CVE-2026-39823,No longer detected,2,0
+CVE-2026-39824,No longer detected,2,0
+CVE-2026-39825,No longer detected,2,0
+CVE-2026-39826,No longer detected,2,0
+CVE-2026-39827,No longer detected,2,0
+CVE-2026-39828,No longer detected,2,0
+CVE-2026-39829,No longer detected,2,0
+CVE-2026-39830,No longer detected,2,0
+CVE-2026-39831,No longer detected,2,0
+CVE-2026-39832,No longer detected,2,0
+CVE-2026-39833,No longer detected,2,0
+CVE-2026-39834,No longer detected,2,0
+CVE-2026-39835,No longer detected,2,0
+CVE-2026-39836,No longer detected,2,0
+CVE-2026-40558,Still detected,4,4
+CVE-2026-41238,No longer detected,1,0
+CVE-2026-41239,No longer detected,1,0
+CVE-2026-41240,No longer detected,1,0
+CVE-2026-41506,No longer detected,1,0
+CVE-2026-42250,Still detected,1,1
+CVE-2026-42499,No longer detected,2,0
+CVE-2026-42502,No longer detected,1,0
+CVE-2026-42504,No longer detected,2,0
+CVE-2026-42505,No longer detected,2,0
+CVE-2026-42506,No longer detected,1,0
+CVE-2026-42507,No longer detected,2,0
+CVE-2026-42508,No longer detected,2,0
+CVE-2026-4372,No longer detected,1,0
+CVE-2026-44740,No longer detected,1,0
+CVE-2026-44973,No longer detected,1,0
+CVE-2026-45022,No longer detected,1,0
+CVE-2026-45570,No longer detected,1,0
+CVE-2026-45571,No longer detected,1,0
+CVE-2026-4647,No longer detected,8,0
+CVE-2026-46597,No longer detected,2,0
+CVE-2026-46598,No longer detected,2,0
+CVE-2026-46600,No longer detected,1,0
+CVE-2026-46680,No longer detected,1,0
+CVE-2026-47262,No longer detected,1,0
+CVE-2026-4738,No longer detected,1,0
+CVE-2026-48710,No longer detected,1,0
+CVE-2026-48817,No longer detected,1,0
+CVE-2026-48818,No longer detected,1,0
+CVE-2026-49458,No longer detected,1,0
+CVE-2026-49459,No longer detected,1,0
+CVE-2026-49978,No longer detected,1,0
+CVE-2026-50812,Still detected,1,1
+CVE-2026-50813,Still detected,1,1
+CVE-2026-5241,No longer detected,1,0
+CVE-2026-53488,No longer detected,1,0
+CVE-2026-53493,No longer detected,1,0
+CVE-2026-53495,No longer detected,1,0
+CVE-2026-53910,Still detected,1,1
+CVE-2026-54282,No longer detected,1,0
+CVE-2026-54283,No longer detected,1,0
+CVE-2026-54369,Still detected,1,1
+CVE-2026-54370,Still detected,1,1
+CVE-2026-54371,Still detected,1,1
+CVE-2026-54411,Still detected,4,4
+CVE-2026-56391,Still detected,1,1
+CVE-2026-56392,Still detected,1,1
+CVE-2026-56851,No longer detected,2,0
+CVE-2026-56852,No longer detected,2,0
+CVE-2026-56853,No longer detected,2,0
+CVE-2026-56854,No longer detected,2,0
+CVE-2026-56855,No longer detected,2,0
+CVE-2026-56857,No longer detected,2,0
+CVE-2026-56858,No longer detected,2,0
+CVE-2026-56859,No longer detected,2,0
+CVE-2026-56860,No longer detected,2,0
+CVE-2026-56862,No longer detected,2,0
+CVE-2026-56864,No longer detected,1,0
+CVE-2026-56865,No longer detected,1,0
+CVE-2026-56866,No longer detected,2,0
+CVE-2026-5704,Still detected,1,1
+CVE-2026-57062,No longer detected,7,0
+CVE-2026-59890,No longer detected,1,0
+CVE-2026-59951,Still detected,1,1
+CVE-2026-61801,No longer detected,1,0
+CVE-2026-63209,No longer detected,1,0
+CVE-2026-6357,No longer detected,1,0
+CVE-2026-65898,No longer detected,1,0
+CVE-2026-65899,No longer detected,1,0
+CVE-2026-65900,No longer detected,1,0
+CVE-2026-65901,No longer detected,1,0
+CVE-2026-65902,No longer detected,1,0
+CVE-2026-65903,No longer detected,1,0
+CVE-2026-65912,No longer detected,1,0
+CVE-2026-65913,No longer detected,1,0
+CVE-2026-65914,No longer detected,1,0
+CVE-2026-66007,No longer detected,1,0
+CVE-2026-66010,No longer detected,1,0
+CVE-2026-6653,Still detected,1,1
+CVE-2026-67693,No longer detected,1,0
+CVE-2026-6844,No longer detected,8,0
+CVE-2026-6845,No longer detected,8,0
+CVE-2026-6846,No longer detected,8,0
+CVE-2026-68770,No longer detected,1,0
+CVE-2026-71556,No longer detected,1,0
+CVE-2026-71557,No longer detected,1,0
+CVE-2026-73228,No longer detected,1,0
+CVE-2026-73229,No longer detected,1,0
+CVE-2026-74860,Still detected,1,1
+CVE-2026-75838,No longer detected,1,0
+CVE-2026-76642,Still detected,9,9
+CVE-2026-76781,Still detected,1,1
+CVE-2026-78408,Still detected,9,9
+CVE-2026-78409,Still detected,9,9
+CVE-2026-78410,Still detected,9,9
+CVE-2026-78659,No longer detected,3,0
+CVE-2026-78660,No longer detected,3,0
+CVE-2026-78661,No longer detected,1,0
+CVE-2026-78662,No longer detected,2,0
+CVE-2026-78663,No longer detected,3,0
+CVE-2026-78667,No longer detected,2,0
+CVE-2026-78669,No longer detected,3,0
+CVE-2026-80047,No longer detected,1,0
+CVE-2026-80229,No longer detected,3,0
+CVE-2026-80230,No longer detected,3,0
+CVE-2026-80255,No longer detected,3,0
+CVE-2026-82208,No longer detected,3,0
+CVE-2026-82209,No longer detected,3,0
+CVE-2026-82560,Still detected,4,4
+CVE-2026-84243,No longer detected,4,0
+CVE-2026-84303,No longer detected,1,0
+CVE-2026-84304,No longer detected,1,0
+CVE-2026-84445,No longer detected,1,0
+CVE-2026-8458,No longer detected,3,0
+CVE-2026-84785,No longer detected,2,0
+CVE-2026-84786,No longer detected,2,0
+CVE-2026-85747,No longer detected,1,0
+CVE-2026-86138,Still detected,1,1
+CVE-2026-86140,Still detected,1,1
+CVE-2026-86141,Still detected,1,1
+CVE-2026-86142,Still detected,1,1
+CVE-2026-86143,Still detected,1,1
+CVE-2026-86144,Still detected,1,1
+CVE-2026-86409,No longer detected,3,0
+CVE-2026-86410,No longer detected,3,0
+CVE-2026-86414,No longer detected,3,0
+CVE-2026-8643,No longer detected,1,0
+CVE-2026-87862,No longer detected,3,0
+CVE-2026-87863,No longer detected,3,0
+CVE-2026-87864,No longer detected,3,0
+CVE-2026-87865,No longer detected,3,0
+CVE-2026-87866,No longer detected,3,0
+CVE-2026-88647,No longer detected,1,0
+CVE-2026-88648,No longer detected,1,0
+CVE-2026-88822,No longer detected,2,0
+CVE-2026-88823,No longer detected,2,0
+CVE-2026-8926,No longer detected,3,0
+CVE-2026-8932,No longer detected,3,0
+CVE-2026-9079,No longer detected,3,0
+CVE-2026-9080,No longer detected,3,0
+CVE-2026-90801,No longer detected,8,0
+CVE-2026-90802,No longer detected,8,0
+CVE-2026-90803,No longer detected,8,0
+CVE-2026-90804,No longer detected,8,0
+CVE-2026-90828,No longer detected,8,0
+CVE-2026-90829,No longer detected,8,0
+CVE-2026-90830,No longer detected,8,0
+CVE-2026-90831,No longer detected,8,0
+CVE-2026-91094,Still detected,1,1
+CVE-2026-91779,No longer detected,8,0
+CVE-2026-91780,No longer detected,8,0
+CVE-2026-91781,No longer detected,8,0
+CVE-2026-91782,No longer detected,8,0
+CVE-2026-92386,No longer detected,3,0
+CVE-2026-92387,No longer detected,3,0
+CVE-2026-92388,No longer detected,3,0
+CVE-2026-92389,No longer detected,3,0
+CVE-2026-92390,No longer detected,3,0
+CVE-2026-92391,No longer detected,3,0
+CVE-2026-94266,No longer detected,3,0
+CVE-2026-94439,No longer detected,2,0
+CVE-2026-94440,No longer detected,2,0
+CVE-2026-94448,No longer detected,2,0
+CVE-2026-95184,No longer detected,1,0
+CVE-2026-95210,No longer detected,1,0
+CVE-2026-9538,Still detected,4,4
+CVE-2026-9545,No longer detected,3,0
+CVE-2026-9547,No longer detected,3,0
+CVE-2026-95619,Still detected,18,4
+CVE-2026-95690,Still detected,4,3
+CVE-2026-95691,No longer detected,2,0
+CVE-2026-95692,No longer detected,2,0
+CVE-2026-95838,No longer detected,1,0
+CVE-2026-97030,No longer detected,2,0
+CVE-2026-97031,No longer detected,2,0
+CVE-2026-97032,No longer detected,3,0
+CVE-2026-97044,No longer detected,3,0
+CVE-2026-97045,No longer detected,1,0
+CVE-2026-97047,No longer detected,3,0
+CVE-2026-97048,No longer detected,2,0
+CVE-2026-97049,No longer detected,2,0
+CVE-2026-97053,No longer detected,2,0
+CVE-2026-97054,No longer detected,2,0
+CVE-2026-9856,No longer detected,1,0
+GHSA-hrxh-6v49-42gf,No longer detected,1,0
+GHSA-w5pp-99ch-qj29,No longer detected,1,0
+GHSA-xmj3-9gf7-h52w,No longer detected,1,0
+GO-2026-5932,No longer detected,2,0
+TEMP-0000000-071C74,Still detected,2,2
+TEMP-0000000-402D17,Still detected,1,1
+TEMP-0000000-414660,Still detected,1,1
+TEMP-0000000-43231F,Still detected,1,1
+TEMP-0000000-6EAC3E,Still detected,2,2
+TEMP-0000000-AE2C66,Still detected,1,1
+TEMP-0000000-BA0480,Still detected,2,2
+TEMP-0000000-ED49F3,Still detected,1,1
+TEMP-0000000-F88C7E,Still detected,1,1
+TEMP-0000000-FCA4C0,Still detected,1,1
+TEMP-0290435-0B57B5,Still detected,1,1
+TEMP-0517018-A83CE6,Still detected,1,1
+TEMP-0628843-DBAD28,Still detected,4,2
+TEMP-0841856-B18BAF,Still detected,1,1

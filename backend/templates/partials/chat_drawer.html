@@ -1,0 +1,95 @@
+<!-- Top-Level Slide-Over AI Helper Chatbot Drawer (Stage 2)
+     Strictly mounted outside htmx polling/filter/re-verify swap containers.
+     Uses @alpinejs/csp strictly for open/close state; messages render via direct DOM + DOMPurify. -->
+<div x-data="chatDrawer" class="vs-no-print">
+  <div
+    x-show="open"
+    x-cloak
+    @click="close"
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    x-show="open"
+    x-cloak
+    class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-surface border-l border-border-hairline shadow-2xl flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-label="AI Security Helper Chatbot"
+  >
+    <div class="px-5 py-4 border-b border-border-hairline flex items-start justify-between gap-3 bg-canvas/70">
+      <div class="min-w-0 space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-brand/15 border border-brand/30 flex items-center justify-center text-brand shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </span>
+          <h2 class="font-display font-bold text-sm text-ink">AI Repair Helper</h2>
+          <span id="vs-chat-model-badge" class="hidden rounded-full border border-border-hairline bg-surface-elevated px-2 py-0.5 text-[10px] font-mono text-ink-muted truncate max-w-[170px]"></span>
+        </div>
+        <p id="vs-chat-finding-title" class="text-xs font-medium text-ink truncate">Pre-Launch Security Q&amp;A</p>
+        <p id="vs-chat-finding-path" class="text-[11px] font-mono text-ink-muted truncate"></p>
+      </div>
+      <button type="button" @click="close" aria-label="Close AI Helper" class="p-1.5 rounded-lg border border-border-hairline text-ink-muted hover:text-ink cursor-pointer shrink-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="vs-chat-scroll" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <div id="vs-chat-empty" class="space-y-4 py-4">
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Ask anything about this scan or finding. Replies are grounded in OWASP Cheat Sheets and redact secrets automatically.
+        </p>
+        <div class="space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Quick questions</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-vs-starter="Explain this in plain English" class="rounded-full border border-brand/30 bg-brand/10 hover:bg-brand/20 px-3 py-1.5 text-xs text-indigo-200 transition-colors cursor-pointer">
+              Explain this in plain English
+            </button>
+            <button type="button" data-vs-starter="Why is this dangerous?" class="rounded-full border border-brand/30 bg-brand/10 hover:bg-brand/20 px-3 py-1.5 text-xs text-indigo-200 transition-colors cursor-pointer">
+              Why is this dangerous?
+            </button>
+            <button type="button" data-vs-starter="Help fix my build error" class="rounded-full border border-brand/30 bg-brand/10 hover:bg-brand/20 px-3 py-1.5 text-xs text-indigo-200 transition-colors cursor-pointer">
+              Help fix my build error
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vs-chat-messages" class="space-y-4"></div>
+
+      <div id="vs-chat-typing" class="hidden flex items-center gap-2 text-xs text-indigo-300">
+        <span class="inline-flex gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand motion-safe:animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand motion-safe:animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand motion-safe:animate-pulse"></span>
+        </span>
+        <span>Streaming OWASP-grounded reply…</span>
+      </div>
+
+      <div id="vs-chat-error" class="hidden rounded-lg bg-red-500/15 border border-red-500/40 px-3.5 py-2.5 text-xs text-red-300"></div>
+    </div>
+
+    <form id="vs-chat-form" class="p-4 border-t border-border-hairline bg-canvas/70 space-y-2">
+      <textarea
+        id="vs-chat-input"
+        rows="2"
+        maxlength="2000"
+        placeholder="Ask how to fix this safely (Enter to send)…"
+        class="w-full rounded-lg bg-surface border border-border-hairline focus:border-brand focus:ring-2 focus:ring-brand/25 outline-none px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-500 resize-none"
+      ></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-[11px] text-ink-muted">Secrets are masked automatically before sending.</p>
+        <div class="flex items-center gap-2">
+          <button id="vs-chat-stop" type="button" class="hidden vs-btn-secondary px-3 py-1.5 text-xs">
+            Stop
+          </button>
+          <button id="vs-chat-send" type="submit" class="vs-btn-primary px-3.5 py-1.5 text-xs disabled:opacity-50">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            Send
+          </button>
+        </div>
+      </div>
+    </form>
+  </aside>
+</div>

@@ -1,0 +1,31 @@
+<div
+  id="vs-scan-status-body"
+  class="space-y-4"
+  {% if scan.status == "PENDING" or scan.status == "RUNNING" %}
+    hx-get="{% url 'scan_status_partial' scan.id %}"
+    hx-trigger="every 2.5s"
+    hx-swap="outerHTML"
+  {% endif %}
+>
+  <p class="text-sm text-ink-muted">
+    Current stage: <span class="font-mono text-ink">{{ scan.progress_stage|default:"Queued" }}</span>
+  </p>
+
+  <ol class="grid gap-3 sm:grid-cols-5">
+    {% for tick in stage_ticks %}
+      <li class="rounded-lg border p-3 text-xs {% if tick.state == 'done' %}border-emerald-500/40 bg-emerald-500/10 text-emerald-300{% elif tick.state == 'active' %}border-brand bg-brand/15 text-ink{% else %}border-border-hairline bg-canvas text-ink-muted{% endif %}">
+        <div class="flex items-center gap-1.5 font-semibold">
+          {% if tick.state == "done" %}
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+          {% elif tick.state == "active" %}
+            <i data-lucide="loader-2" class="w-3.5 h-3.5 motion-safe:animate-spin shrink-0 text-brand"></i>
+          {% else %}
+            <i data-lucide="circle" class="w-3.5 h-3.5 shrink-0 opacity-50"></i>
+          {% endif %}
+          <span class="truncate">{{ tick.label }}</span>
+        </div>
+        <p class="mt-1 opacity-80 leading-snug">{{ tick.desc }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

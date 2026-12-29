@@ -1,0 +1,143 @@
+ Image vibeshield-web-tests:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.54kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 963B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#3 DONE 0.2s
+
+#4 [base 2/5] WORKDIR /app
+#4 CACHED
+
+#5 [base 1/5] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.1s done
+#5 CACHED
+
+#6 [base 3/5] RUN --mount=type=cache,target=/root/.cache/pip pip install --only-binary=:all: --upgrade pip==26.3.1
+#6 1.890 Collecting pip==26.3.1
+#6 2.103   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+#6 2.167 Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+#6 3.136    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 2.5 MB/s eta 0:00:00
+#6 3.150 Installing collected packages: pip
+#6 3.150   Attempting uninstall: pip
+#6 3.152     Found existing installation: pip 25.0.1
+#6 3.194     Uninstalling pip-25.0.1:
+#6 3.375       Successfully uninstalled pip-25.0.1
+#6 4.362 Successfully installed pip-26.3.1
+#6 4.362 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#6 DONE 4.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 224B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 4.38kB 0.0s done
+#8 DONE 0.0s
+
+#9 [base 4/5] COPY requirements.lock ./
+#9 CACHED
+
+#10 [base 5/5] RUN --mount=type=cache,target=/root/.cache/pip pip install --retries 6 --timeout 120 --only-binary=:all: --require-hashes --no-deps -r requirements.lock && pip check
+#10 CACHED
+
+#11 [tests 1/3] COPY requirements-test.lock ./
+#11 DONE 0.1s
+
+#12 [tests 2/3] RUN --mount=type=cache,target=/root/.cache/pip pip install --retries 6 --timeout 120 --only-binary=:all: --require-hashes --no-deps -r requirements-test.lock && pip check
+#12 1.293 Requirement already satisfied: amqp==5.4.2 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 1)) (5.4.2)
+#12 1.295 Requirement already satisfied: anyio==4.16.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 4)) (4.16.0)
+#12 1.297 Requirement already satisfied: asgiref==3.14.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 7)) (3.14.0)
+#12 1.298 Requirement already satisfied: beautifulsoup4==4.15.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 10)) (4.15.0)
+#12 1.299 Requirement already satisfied: billiard==4.3.2 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 13)) (4.3.2)
+#12 1.299 Requirement already satisfied: celery==5.4.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 16)) (5.4.0)
+#12 1.300 Requirement already satisfied: certifi==2026.11.20 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 19)) (2026.11.20)
+#12 1.300 Requirement already satisfied: cffi==2.1.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 22)) (2.1.1)
+#12 1.301 Requirement already satisfied: charset-normalizer==3.5.3 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 123)) (3.5.3)
+#12 1.301 Requirement already satisfied: click==8.5.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 296)) (8.5.1)
+#12 1.302 Requirement already satisfied: click-didyoumean==0.3.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 299)) (0.3.1)
+#12 1.302 Requirement already satisfied: click-plugins==1.1.1.2 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 302)) (1.1.1.2)
+#12 1.303 Requirement already satisfied: click-repl==0.4.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 305)) (0.4.1)
+#12 1.304 Requirement already satisfied: cryptography==51.0.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 308)) (51.0.1)
+#12 1.304 Requirement already satisfied: django==5.2.20 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 371)) (5.2.20)
+#12 1.305 Requirement already satisfied: django-allauth==65.23.4 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 374)) (65.23.4)
+#12 1.305 Requirement already satisfied: django-htmx==1.29.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 377)) (1.29.0)
+#12 1.306 Requirement already satisfied: django-ratelimit==4.1.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 380)) (4.1.0)
+#12 1.306 Requirement already satisfied: django-redis==6.0.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 383)) (6.0.0)
+#12 1.307 Requirement already satisfied: djangorestframework==3.18.3 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 386)) (3.18.3)
+#12 1.307 Requirement already satisfied: dnspython==2.9.2 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 389)) (2.9.2)
+#12 1.307 Requirement already satisfied: docker==7.2.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 392)) (7.2.0)
+#12 1.308 Requirement already satisfied: greenlet==3.5.6 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 395)) (3.5.6)
+#12 1.309 Requirement already satisfied: h11==0.16.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 475)) (0.16.0)
+#12 1.310 Requirement already satisfied: httpcore==1.0.9 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 478)) (1.0.9)
+#12 1.310 Requirement already satisfied: httptools==0.9.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 481)) (0.9.0)
+#12 1.311 Requirement already satisfied: httpx==0.28.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 600)) (0.28.1)
+#12 1.312 Requirement already satisfied: idna==3.22 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 603)) (3.22)
+#12 27.80 Collecting iniconfig==2.3.1 (from -r requirements-test.lock (line 606))
+#12 32.79   Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#12 33.01 Requirement already satisfied: kombu==5.7.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 609)) (5.7.0)
+#12 33.01 Requirement already satisfied: oauthlib==4.0.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 612)) (4.0.1)
+#12 35.45 Collecting packaging==26.4 (from -r requirements-test.lock (line 615))
+#12 35.68   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#12 36.74 Requirement already satisfied: playwright==1.66.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 618)) (1.66.1)
+#12 37.41 Collecting pluggy==1.7.0 (from -r requirements-test.lock (line 628))
+#12 37.72   Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#12 37.92 Requirement already satisfied: prompt-toolkit==3.0.53 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 631)) (3.0.53)
+#12 37.92 Requirement already satisfied: psycopg==3.3.11 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 634)) (3.3.11)
+#12 37.92 Requirement already satisfied: psycopg-binary==3.3.11 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 637)) (3.3.11)
+#12 37.92 Requirement already satisfied: pycparser==3.12 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 704)) (3.12)
+#12 82.60 WARNING: Retrying (Retry(total=5, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without response')': /simple/pygments/
+#12 83.43 Collecting pygments==2.21.1 (from -r requirements-test.lock (line 707))
+#12 84.40   Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#12 85.53      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.3 MB/s  0:00:01
+#12 85.53 Requirement already satisfied: pyjwt==2.15.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 710)) (2.15.1)
+#12 85.70 Collecting pytest==9.2.0 (from -r requirements-test.lock (line 713))
+#12 85.73   Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#12 86.01 Collecting pytest-django==4.14.0 (from -r requirements-test.lock (line 716))
+#12 86.05   Downloading pytest_django-4.14.0-py3-none-any.whl (27 kB)
+#12 86.06 Requirement already satisfied: python-dateutil==4.0.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 719)) (4.0.0)
+#12 86.06 Requirement already satisfied: python-dotenv==1.2.5 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 722)) (1.2.5)
+#12 86.06 Requirement already satisfied: pyyaml==6.0.5 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 725)) (6.0.5)
+#12 86.06 Requirement already satisfied: redis==6.4.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 801)) (6.4.0)
+#12 86.06 Requirement already satisfied: requests==2.34.2 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 804)) (2.34.2)
+#12 86.06 Requirement already satisfied: soupsieve==4.1.6 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 807)) (4.1.6)
+#12 86.06 Requirement already satisfied: sqlparse==0.6.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 810)) (0.6.1)
+#12 86.06 Requirement already satisfied: typing-extensions==4.16.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 813)) (4.16.0)
+#12 86.06 Requirement already satisfied: tzdata==2026.6 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 816)) (2026.6)
+#12 86.06 Requirement already satisfied: urllib3==2.8.1 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 819)) (2.8.1)
+#12 86.06 Requirement already satisfied: uvicorn==0.34.3 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 822)) (0.34.3)
+#12 86.06 Requirement already satisfied: uvloop==0.24.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 825)) (0.24.0)
+#12 86.06 Requirement already satisfied: vine==5.1.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 881)) (5.1.0)
+#12 86.06 Requirement already satisfied: watchfiles==1.3.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 884)) (1.3.0)
+#12 86.06 Requirement already satisfied: wcwidth==0.9.6 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 918)) (0.9.6)
+#12 86.06 Requirement already satisfied: websockets==17.4 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 948)) (17.4)
+#12 86.06 Requirement already satisfied: whitenoise==6.12.0 in /usr/local/lib/python3.12/site-packages (from -r requirements-test.lock (line 1103)) (6.12.0)
+#12 86.11 Installing collected packages: pytest-django, pytest, pygments, pluggy, packaging, iniconfig
+#12 86.92 
+#12 86.93 Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0 pytest-django-4.14.0
+#12 86.93 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 87.47 No broken requirements found.
+#12 DONE 87.5s
+
+#13 [tests 3/3] COPY . .
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.4s done
+#14 exporting manifest sha256:d94eaefdfb37133eacc480ee09e65bcef6652b85c1bd02251c75fc5a663d61bf 0.0s done
+#14 exporting config sha256:e123179e914bee8bd763ef6a55eee4f6bf7643e1d88cec73cc30ff1c31e4019c 0.0s done
+#14 exporting attestation manifest sha256:b81c145cf76a1b6a5ee82b129c6abb2619cfcb6c966c369d59c6e22b81d4a0a1 0.0s done
+#14 exporting manifest list sha256:edbede356d202ca2c59e7c5b54f57fc2f45869ddc75ff4f5293f2d2ef64aea5b 0.0s done
+#14 naming to docker.io/library/vibeshield-web-tests:local done
+#14 unpacking to docker.io/library/vibeshield-web-tests:local
+#14 unpacking to docker.io/library/vibeshield-web-tests:local 0.2s done
+#14 DONE 0.8s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image vibeshield-web-tests:local Built 

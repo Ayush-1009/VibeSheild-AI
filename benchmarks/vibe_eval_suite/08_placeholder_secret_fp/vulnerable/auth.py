@@ -1,0 +1,6 @@
+# Vulnerable: real-format token hardcoded in production auth module
+GITHUB_OAUTH_TOKEN = "ghp_9z8Y7x6W5v4U3t2S1r0Q9p8O7n6M5l4K3j2I"
+
+
+def get_auth_headers():
+    return {"Authorization": f"Bearer {GITHUB_OAUTH_TOKEN}"}

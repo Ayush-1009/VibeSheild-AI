@@ -1,0 +1,39 @@
+<div id="vs-findings-container" class="space-y-4">
+  {% if finding_clusters %}
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted px-1">
+      <p>
+        Showing <strong class="text-ink">{{ issue_type_count }}</strong> issue type{{ issue_type_count|pluralize }}
+        · <strong class="text-ink">{{ total_occurrences }}</strong> total occurrence{{ total_occurrences|pluralize }}
+      </p>
+    </div>
+    {% for cluster in finding_clusters %}
+      {% include "scans/partials/cluster_card.html" with cluster=cluster scan=scan can_feedback=can_feedback %}
+    {% endfor %}
+  {% else %}
+    <div class="vs-card p-10 text-center space-y-3 border-emerald-500/30">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mx-auto">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
+      </div>
+      {% if filters.severity or filters.source or filters.status %}
+        <h3 class="font-display font-semibold text-base text-ink">No findings match these filters</h3>
+        <p class="text-sm text-ink-muted max-w-md mx-auto">Try clearing your severity, source, or status filters to view all detections.</p>
+      {% else %}
+        <h3 class="font-display font-semibold text-base text-ink">No open vulnerabilities detected</h3>
+        <p class="text-sm text-ink-muted max-w-md mx-auto">Your scan finished cleanly with zero active issues matching the enabled rules. Keep re-scanning before each major release.</p>
+        <div class="pt-2">
+          <button
+            type="button"
+            data-vs-open-chat
+            data-scan-id="{{ scan.id }}"
+            data-finding-title="Pre-Launch Security Q&A"
+            data-finding-path="{{ scan.target_url|default:'Uploaded archive' }}"
+            class="vs-btn-primary px-4 py-2 text-xs"
+          >
+            <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
+            Ask AI Helper
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

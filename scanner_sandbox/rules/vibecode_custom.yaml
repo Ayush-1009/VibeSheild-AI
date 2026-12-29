@@ -1,0 +1,205 @@
+rules:
+  - id: vibeshield-cors-wildcard-credentials
+    languages: [javascript, typescript]
+    severity: INFO
+    message: >-
+      CORS configuration combines literal wildcard origin '*' with
+      credentials enabled. Browsers reject this combination, so it is a
+      contradictory misconfiguration rather than direct origin reflection.
+    metadata:
+      title: "Wildcard CORS With Credentials"
+      plain_english: >-
+        Your sharing settings contradict each other. Browsers currently block this,
+        so it does not expose signed-in data by itself. List only the websites you trust.
+      cwe: "CWE-942"
+      owasp: "A05:2021 - Security Misconfiguration"
+      category: security
+    pattern: |
+      cors({
+        ...,
+        origin: "*",
+        ...,
+        credentials: true,
+        ...
+      })
+
+  - id: vibeshield-cors-reflected-origin-credentials
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Permissive Express CORS configuration reflects arbitrary caller origins
+      (origin: true or an always-allow callback) with credentials enabled.
+      Restrict origin to an explicit allowlist.
+    metadata:
+      title: "Permissive CORS With Credentials"
+      plain_english: >-
+        Your server tells browsers that any other website may send logged-in requests to it.
+        A shady site a user visits in another tab could quietly read or change their private account data.
+        Restrict access strictly to your own trusted website addresses.
+      cwe: "CWE-942"
+      owasp: "A05:2021 - Security Misconfiguration"
+      category: security
+    pattern-either:
+      - pattern: |
+          cors({
+            ...,
+            origin: true,
+            ...,
+            credentials: true,
+            ...
+          })
+      - pattern: |
+          cors({
+            ...,
+            origin: ($ORIGIN, $CB) => $CB(null, true),
+            ...,
+            credentials: true,
+            ...
+          })
+      - pattern: |
+          cors({
+            ...,
+            origin: ($ORIGIN, $CB) => $CB(null, $ORIGIN),
+            ...,
+            credentials: true,
+            ...
+          })
+      - pattern: |
+          cors({
+            ...,
+            origin: ($ORIGIN, $CB) => {
+              $CB(null, true);
+            },
+            ...,
+            credentials: true,
+            ...
+          })
+      - pattern: |
+          cors({
+            ...,
+            origin: ($ORIGIN, $CB) => {
+              return $CB(null, true);
+            },
+            ...,
+            credentials: true,
+            ...
+          })
+      - pattern: |
+          cors({
+            ...,
+            origin: function ($ORIGIN, $CB) {
+              $CB(null, true);
+            },
+            ...,
+            credentials: true,
+            ...
+          })
+      - pattern: |
+          cors({
+            ...,
+            origin: function ($ORIGIN, $CB) {
+              return $CB(null, true);
+            },
+            ...,
+            credentials: true,
+            ...
+          })
+
+  - id: vibeshield-python-cors-allow-all-credentials
+    languages: [python]
+    severity: ERROR
+    message: >-
+      FastAPI/Flask CORS middleware allows all origins with credentials enabled.
+      Replace allow_origins=['*'] with explicit trusted origins.
+    metadata:
+      title: "Permissive CORS With Credentials"
+      plain_english: >-
+        Your server tells browsers that any other website may send logged-in requests to it.
+        A shady site a user visits in another tab could quietly read or change their private account data.
+        Restrict access strictly to your own trusted website addresses.
+      cwe: "CWE-942"
+      owasp: "A05:2021 - Security Misconfiguration"
+      category: security
+    pattern: |
+      $APP.add_middleware(
+        CORSMiddleware,
+        ...,
+        allow_origins=["*"],
+        ...,
+        allow_credentials=True,
+        ...
+      )
+
+  - id: vibeshield-js-innerhtml-assignment
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Direct assignment to innerHTML can introduce DOM XSS if untrusted data
+      reaches this sink. Use textContent or sanitize with DOMPurify first.
+    metadata:
+      title: "JS innerHTML Assignment"
+      plain_english: >-
+        Text is being placed on the page in a way that can run it as code. If any of it comes
+        from users, someone could use it to steal other people's logins. Show it as plain text,
+        or clean it first.
+      cwe: "CWE-79"
+      owasp: "A03:2021 - Injection"
+      category: security
+    patterns:
+      - pattern: "$EL.innerHTML = $VAL"
+      - pattern-not: '$EL.innerHTML = "..."'
+      - pattern-not: "$EL.innerHTML = DOMPurify.sanitize(...)"
+
+  - id: vibeshield-supabase-service-role-frontend
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Potential Supabase service_role key reference in client-side code.
+      The service_role key bypasses Row Level Security and must only be used server-side.
+    metadata:
+      title: "Exposed Supabase service_role Key"
+      plain_english: >-
+        Your database's master key is in code that visitors' browsers can download. Anyone who
+        finds it could read, change or delete all your data. Move it to your private server and
+        replace it now.
+      cwe: "CWE-798"
+      owasp: "A07:2021 - Identification and Authentication Failures"
+      category: security
+    pattern-regex: '(?i)(SUPABASE_SERVICE_ROLE_KEY|service_role[''"]?\s*[:=]\s*[''"][A-Za-z0-9._-]{20,})'
+
+  - id: vibeshield-django-missing-owner-filter
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Direct Model.objects.get(id=...) lookup without user/owner scoping may
+      expose an Insecure Direct Object Reference (IDOR).
+    metadata:
+      title: "Missing IDOR Ownership Check"
+      plain_english: >-
+        This code looks up a record by its number, and we couldn't see a check for who owns it.
+        Someone could change the number and see another person's data. Make sure users can only
+        open their own records.
+      cwe: "CWE-639"
+      owasp: "A01:2021 - Broken Access Control"
+      category: security
+    patterns:
+      - pattern: "$MODEL.objects.get(id=$ID)"
+      - pattern-not: "$MODEL.objects.get(id=$ID, user=...)"
+      - pattern-not: "$MODEL.objects.get(id=$ID, owner=...)"
+
+  - id: vibeshield-python-debug-true
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Debug mode enabled directly in application code. Disable debug in
+      production or read it from an explicit environment variable defaulting to False.
+    metadata:
+      title: "Debug Mode Enabled"
+      plain_english: >-
+        Troubleshooting mode is switched on. On a live website, an error could show visitors your
+        code and private settings, and in some setups let them control your server. Turn it off
+        before launch.
+      cwe: "CWE-489"
+      owasp: "A05:2021 - Security Misconfiguration"
+      category: security
+    pattern: "$APP.run(..., debug=True, ...)"

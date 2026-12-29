@@ -1,0 +1,100 @@
+<div
+  id="finding-card-{{ finding.id }}"
+  class="rounded-lg border p-3.5 space-y-3 bg-canvas/80 {% if finding.status == 'VERIFIED_FIXED' %}border-emerald-500/50{% if oob_stats %} vs-verify-pop-once{% endif %}{% elif finding.is_suppressed_fp %}border-border-hairline opacity-75{% else %}border-border-hairline{% endif %}"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="min-w-0 flex flex-wrap items-center gap-2">
+      <span class="font-mono text-xs text-ink break-all">
+        {{ finding.file_path|default:"target" }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}
+      </span>
+      {% if finding.status == "VERIFIED_FIXED" %}
+        <span class="vs-pill-verified inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold">
+          <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+          Verified Fixed
+        </span>
+      {% elif finding.is_suppressed_fp or finding.status == "FALSE_POSITIVE" %}
+        <span class="rounded-full border border-border-hairline px-2 py-0.5 text-[10px] text-ink-muted">
+          Suppressed FP
+        </span>
+      {% else %}
+        <span class="rounded-full border border-border-hairline px-2 py-0.5 text-[10px] text-ink-muted">
+          Open
+        </span>
+      {% endif %}
+      {% if finding.ml_prob_pct is not None %}
+        <span class="font-mono text-[10px] text-indigo-300">ML {{ finding.ml_prob_pct }}% TP</span>
+      {% endif %}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+      <button
+        type="button"
+        data-vs-open-chat
+        data-finding-id="{{ finding.id }}"
+        data-finding-title="{{ finding.title }}"
+        data-finding-severity="{{ finding.severity }}"
+        data-finding-source="{{ finding.source }}"
+        data-finding-cwe="{{ finding.cwe_id }}"
+        data-finding-path="{{ finding.file_path }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}"
+        class="vs-btn-secondary px-2.5 py-1 text-[11px]"
+      >
+        <i data-lucide="message-square-text" class="w-3 h-3 text-brand"></i>
+        Ask AI
+      </button>
+      {% if can_feedback %}
+        <button
+          type="button"
+          hx-post="{% url 'finding_reverify_partial' scan.id finding.id %}"
+          hx-target="#finding-card-{{ finding.id }}"
+          hx-swap="outerHTML"
+          hx-indicator="#reverify-spin-{{ finding.id }}"
+          class="vs-btn-secondary px-2.5 py-1 text-[11px]"
+        >
+          <i id="reverify-spin-{{ finding.id }}" data-lucide="refresh-cw" class="w-3 h-3"></i>
+          Re-Verify Fix
+        </button>
+        <button
+          type="button"
+          hx-post="{% url 'finding_feedback_partial' scan.id finding.id %}"
+          hx-vals='{"label": "CONFIRMED_TP"}'
+          hx-target="#finding-card-{{ finding.id }}"
+          hx-swap="outerHTML"
+          class="vs-btn-secondary px-2.5 py-1 text-[11px]"
+        >
+          <i data-lucide="thumbs-up" class="w-3 h-3"></i>
+          Confirm
+        </button>
+        <button
+          type="button"
+          hx-post="{% url 'finding_feedback_partial' scan.id finding.id %}"
+          hx-vals='{"label": "FALSE_POSITIVE"}'
+          hx-target="#finding-card-{{ finding.id }}"
+          hx-swap="outerHTML"
+          class="vs-btn-secondary px-2.5 py-1 text-[11px]"
+        >
+          <i data-lucide="eye-off" class="w-3 h-3"></i>
+          Mark False Positive
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if reverify_note %}
+    <div class="rounded-lg border px-3 py-2 text-xs {% if finding.status == 'VERIFIED_FIXED' %}bg-emerald-500/15 border-emerald-500/40 text-emerald-300{% else %}bg-surface-elevated border-border-hairline text-ink-muted{% endif %}">
+      {{ reverify_note }}
+    </div>
+  {% endif %}
+
+  {% if finding.redacted_snippet %}
+    <pre class="rounded-lg border border-border-hairline bg-surface p-3 overflow-x-auto text-xs"><code data-vs-hl class="font-mono text-ink">{{ finding.redacted_snippet }}</code></pre>
+  {% elif finding.has_missing_evidence %}
+    <p class="text-xs italic text-ink-muted">{{ finding.missing_evidence_note }}</p>
+  {% endif %}
+</div>
+
+{% if oob_stats %}
+  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-display text-4xl font-extrabold tracking-tight {% if oob_score >= 80 %}text-emerald-400{% elif oob_score >= 50 %}text-amber-400{% else %}text-red-400{% endif %}">{{ oob_score }}</span>
+  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink">{{ oob_stats.open_count }}</p>
+  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-emerald-300">{{ oob_stats.fixed_count }}</p>
+  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink-muted">{{ oob_stats.suppressed_count }}</p>
+{% endif %}

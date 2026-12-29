@@ -1,0 +1,85 @@
+{
+  "suite_name": "VibeShield AI — Custom Vibe-Code Eval Suite v1",
+  "pairs": [
+    {
+      "id": "01_supabase_service_role",
+      "category": "Leaked Frontend Secret",
+      "cwe": "CWE-798",
+      "engine": "SAST/SECRET",
+      "vulnerable": "01_supabase_service_role/vulnerable",
+      "fixed": "01_supabase_service_role/fixed"
+    },
+    {
+      "id": "02_django_idor_missing_owner",
+      "category": "Missing IDOR Ownership Check",
+      "cwe": "CWE-639",
+      "engine": "SAST",
+      "vulnerable": "02_django_idor_missing_owner/vulnerable",
+      "fixed": "02_django_idor_missing_owner/fixed"
+    },
+    {
+      "id": "03_express_cors_wildcard",
+      "category": "Permissive CORS (Express)",
+      "cwe": "CWE-942",
+      "engine": "SAST",
+      "vulnerable": "03_express_cors_wildcard/vulnerable",
+      "fixed": "03_express_cors_wildcard/fixed"
+    },
+    {
+      "id": "04_fastapi_cors_allow_all",
+      "category": "Permissive CORS (FastAPI)",
+      "cwe": "CWE-942",
+      "engine": "SAST",
+      "vulnerable": "04_fastapi_cors_allow_all/vulnerable",
+      "fixed": "04_fastapi_cors_allow_all/fixed"
+    },
+    {
+      "id": "05_js_dom_xss_innerhtml",
+      "category": "DOM XSS via innerHTML",
+      "cwe": "CWE-79",
+      "engine": "SAST",
+      "vulnerable": "05_js_dom_xss_innerhtml/vulnerable",
+      "fixed": "05_js_dom_xss_innerhtml/fixed"
+    },
+    {
+      "id": "06_flask_debug_true",
+      "category": "Debug Mode Enabled",
+      "cwe": "CWE-489",
+      "engine": "SAST",
+      "vulnerable": "06_flask_debug_true/vulnerable",
+      "fixed": "06_flask_debug_true/fixed"
+    },
+    {
+      "id": "07_leaked_api_secret_env",
+      "category": "Hardcoded API Credential",
+      "cwe": "CWE-798",
+      "engine": "SECRET",
+      "vulnerable": "07_leaked_api_secret_env/vulnerable",
+      "fixed": "07_leaked_api_secret_env/fixed"
+    },
+    {
+      "id": "08_placeholder_secret_fp",
+      "category": "Real Secret vs Placeholder FP",
+      "cwe": "CWE-798",
+      "engine": "SECRET",
+      "vulnerable": "08_placeholder_secret_fp/vulnerable",
+      "fixed": "08_placeholder_secret_fp/fixed"
+    },
+    {
+      "id": "09_slopsquatting_npm",
+      "category": "Slopsquatting (npm)",
+      "cwe": "CWE-829",
+      "engine": "SLOPSQUAT",
+      "vulnerable": "09_slopsquatting_npm/vulnerable",
+      "fixed": "09_slopsquatting_npm/fixed"
+    },
+    {
+      "id": "10_slopsquatting_pypi",
+      "category": "Slopsquatting (PyPI)",
+      "cwe": "CWE-829",
+      "engine": "SLOPSQUAT",
+      "vulnerable": "10_slopsquatting_pypi/vulnerable",
+      "fixed": "10_slopsquatting_pypi/fixed"
+    }
+  ]
+}

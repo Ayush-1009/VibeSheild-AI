@@ -1,0 +1,22 @@
+<!-- Stable outer wrapper: radar ring & indeterminate shimmer NEVER restart on htmx polls.
+     Only #vs-scan-status-body swaps inside! When scan completes or fails, HX-Refresh removes this entire wrapper. -->
+<div id="vs-scan-progress" class="vs-card p-6 sm:p-8 space-y-5">
+  <div class="flex items-center gap-4">
+    <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+      <span class="absolute inset-0 rounded-full bg-brand/25 motion-safe:animate-radar" aria-hidden="true"></span>
+      <span class="relative w-10 h-10 rounded-full bg-brand/15 border border-brand/40 flex items-center justify-center text-brand">
+        <i data-lucide="radar" class="w-5 h-5"></i>
+      </span>
+    </div>
+    <div class="min-w-0 flex-1 space-y-2">
+      <h2 class="font-display font-bold text-lg text-ink">Scanning in progress…</h2>
+      <!-- Indeterminate shimmer bar (zero fake percentage; GPU translate3d only) -->
+      <div class="relative h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated border border-border-hairline" aria-hidden="true">
+        <div class="vs-shimmer-bar absolute inset-y-0 left-0 w-1/3 rounded-full motion-safe:animate-shimmer-x"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Polled status text & stage ticks (swapped independently via outerHTML on #vs-scan-status-body) -->
+  {% include "scans/partials/scan_status_body.html" %}
+</div>

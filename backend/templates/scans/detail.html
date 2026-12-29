@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Audit — {{ scan.target_url|default:scan.id }} — VibeShield AI{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <!-- Header -->
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-border-hairline pb-6">
+    <div class="min-w-0 space-y-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-surface-elevated px-2.5 py-0.5 text-xs font-medium text-ink-muted">
+          <i data-lucide="radar" class="w-3.5 h-3.5 text-brand"></i>
+          {{ scan.get_scan_type_display }}
+        </span>
+        {% if scan.status == "COMPLETED" %}
+          <span class="inline-flex items-center gap-1.5 rounded-full vs-pill-verified px-2.5 py-0.5 text-xs font-medium">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            Completed
+          </span>
+        {% elif scan.status == "FAILED" %}
+          <span class="inline-flex items-center gap-1.5 rounded-full vs-pill-critical px-2.5 py-0.5 text-xs font-medium">
+            <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i>
+            Failed
+          </span>
+        {% else %}
+          <span class="inline-flex items-center gap-1.5 rounded-full vs-pill-low px-2.5 py-0.5 text-xs font-medium">
+            <i data-lucide="loader-2" class="w-3.5 h-3.5 motion-safe:animate-spin"></i>
+            {{ scan.status }}
+          </span>
+        {% endif %}
+        {% if partial_warnings %}
+          <span class="inline-flex items-center gap-1.5 rounded-full vs-pill-medium px-2.5 py-0.5 text-xs font-medium">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+            Partial Results
+          </span>
+        {% endif %}
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink truncate">
+        {% if scan.project %}{{ scan.project.name }}{% else %}Security Audit{% endif %}
+      </h1>
+      <p class="font-mono text-xs text-ink-muted truncate">{{ scan.target_url|default:"Uploaded ZIP archive" }}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      <button
+        type="button"
+        data-vs-open-chat
+        data-scan-id="{{ scan.id }}"
+        data-finding-title="Pre-Launch Security Q&A"
+        data-finding-path="{{ scan.target_url|default:'Uploaded archive' }}"
+        class="vs-btn-secondary px-3.5 py-2 text-xs"
+      >
+        <i data-lucide="message-square-text" class="w-3.5 h-3.5 text-brand"></i>
+        Ask AI Helper
+      </button>
+      {% if scan.status == "COMPLETED" %}
+        <a href="{% url 'scan_report' scan.id %}" class="vs-btn-primary px-3.5 py-2 text-xs">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          Printable Report
+        </a>
+      {% endif %}
+      <a href="{% url 'dashboard' %}" class="vs-btn-secondary px-3.5 py-2 text-xs">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        Dashboard
+      </a>
+    </div>
+  </div>
+
+  {% if scan.is_guest and not user.is_authenticated %}
+    <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/40 px-4 py-3 text-sm text-emerald-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+        <span>Guest preview mode — secrets are masked, every issue type includes a multi-location Fix Prompt (plus 1 AI-enhanced preview), and this scan auto-deletes after 24 hours.</span>
+      </div>
+      <a href="{% url 'account_signup' %}" class="vs-btn-primary px-3.5 py-1.5 text-xs shrink-0">Save Scan Free</a>
+    </div>
+  {% endif %}
+
+  {% if can_save_project %}
+    <form
+      method="post"
+      action="{% url 'scan_save_as_project' scan.id %}"
+      class="rounded-xl bg-brand/10 border border-brand/35 px-4 py-3.5 flex flex-col lg:flex-row lg:items-center gap-3"
+    >
+      {% csrf_token %}
+      <input type="hidden" name="next" value="scan" />
+      <div class="flex items-center gap-2.5 text-sm text-indigo-200 min-w-0 shrink-0">
+        <i data-lucide="folder-plus" class="w-4 h-4 text-brand shrink-0"></i>
+        <span>Save this scan as a project — no re-scan needed:</span>
+      </div>
+      <div class="flex flex-1 flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          name="name"
+          required
+          maxlength="160"
+          value="{{ suggested_project_name }}"
+          placeholder="Project name"
+          aria-label="Project name"
+          class="flex-1 rounded-lg bg-canvas border border-border-hairline focus:border-brand focus:outline-none px-3 py-1.5 text-xs text-ink placeholder:text-slate-500"
+        />
+        <input
+          type="url"
+          name="website_url"
+          maxlength="500"
+          placeholder="Live URL (optional)"
+          aria-label="Optional live website URL"
+          class="flex-1 rounded-lg bg-canvas border border-border-hairline focus:border-brand focus:outline-none px-3 py-1.5 text-xs font-mono text-ink placeholder:text-slate-500"
+        />
+        <button type="submit" class="vs-btn-primary px-4 py-1.5 text-xs shrink-0">Save Project</button>
+      </div>
+    </form>
+  {% endif %}
+
+  <!-- Active Scan Radar (PENDING / RUNNING) -->
+  {% if scan.status == "PENDING" or scan.status == "RUNNING" %}
+    {% include "scans/partials/scan_progress.html" %}
+  {% endif %}
+
+  <!-- Failed Scan State -->
+  {% if scan.status == "FAILED" %}
+    <div class="vs-card border-red-500/40 bg-red-500/10 p-6 space-y-2">
+      <div class="flex items-center gap-2.5 text-red-300 font-display font-semibold">
+        <i data-lucide="alert-octagon" class="w-5 h-5"></i>
+        <span>This scan could not finish</span>
+      </div>
+      <p class="text-sm text-ink-muted">
+        {{ scan.summary_json.error|default:"An unexpected error occurred while scanning this target. Check that the URL or repository is publicly reachable and within size limits." }}
+      </p>
+      <p class="text-xs text-ink-muted pt-1">No temporary code files were retained.</p>
+    </div>
+  {% endif %}
+
+  <!-- Partial Scan Warnings Banner -->
+  {% if partial_warnings and scan.status == "COMPLETED" %}
+    <div class="rounded-xl bg-yellow-500/15 border border-yellow-500/40 p-4 space-y-1.5">
+      <div class="flex items-center gap-2 text-amber-200 text-sm font-semibold">
+        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+        <span>Partial scan completed — some checks reported warnings</span>
+      </div>
+      <ul class="list-disc list-inside text-xs text-ink-muted font-mono space-y-0.5">
+        {% for warn in partial_warnings %}
+          <li>{{ warn }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <!-- Top Analytics Row (Completed Scans) -->
+  {% if scan.status == "COMPLETED" %}
+    <div class="grid gap-6 lg:grid-cols-3">
+      <!-- Launch-Readiness Half-Doughnut Gauge -->
+      <div class="vs-card p-6 flex flex-col items-center justify-between">
+        <div class="w-full flex items-center justify-between mb-2">
+          <h2 class="font-display font-semibold text-sm text-ink">Launch-Readiness Score</h2>
+          <span class="text-xs text-ink-muted">0–100</span>
+        </div>
+        <div class="relative w-56 h-32 flex items-end justify-center">
+          <canvas
+            data-vs-gauge
+            data-score="{{ scan.readiness_score|default:0 }}"
+            data-score-target="vs-score-num"
+            aria-label="Launch-Readiness Score Gauge"
+          ></canvas>
+          <div class="absolute bottom-1 inset-x-0 text-center pointer-events-none">
+            <span id="vs-score-num" class="font-display text-4xl font-extrabold tracking-tight text-ink">0</span>
+            <span class="text-xs text-ink-muted block">out of 100</span>
+          </div>
+        </div>
+        <div class="w-full grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-border-hairline text-center text-xs">
+          <div>
+            <p id="vs-stat-open" class="font-mono font-semibold text-ink">{{ summary_stats.open_count }}</p>
+            <p class="text-ink-muted">Open</p>
+          </div>
+          <div>
+            <p id="vs-stat-fixed" class="font-mono font-semibold text-emerald-300">{{ summary_stats.fixed_count }}</p>
+            <p class="text-ink-muted">Fixed</p>
+          </div>
+          <div>
+            <p id="vs-stat-suppressed" class="font-mono font-semibold text-ink-muted">{{ summary_stats.suppressed_count }}</p>
+            <p class="text-ink-muted">Filtered FP</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Severity Breakdown Bar Chart -->
+      <div class="vs-card p-6 flex flex-col">
+        <h2 class="font-display font-semibold text-sm text-ink mb-4">Open Severity Breakdown</h2>
+        <div class="relative flex-1 min-h-[165px]">
+          <canvas
+            data-vs-severity-chart
+            data-counts="{{ severity_counts_json }}"
+            aria-label="Severity Breakdown Bar Chart"
+          ></canvas>
+        </div>
+      </div>
+
+      <!-- Scan History Trend Line -->
+      <div class="vs-card p-6 flex flex-col">
+        <h2 class="font-display font-semibold text-sm text-ink mb-4">Readiness Trend</h2>
+        <div class="relative flex-1 min-h-[165px]">
+          <canvas
+            data-vs-history-chart
+            data-points="{{ history_points_json }}"
+            aria-label="Readiness Trend Line Chart"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Bar & Findings Feed -->
+    <div class="space-y-4">
+      <form
+        id="vs-findings-filter-form"
+        class="vs-card p-4 flex flex-col md:flex-row md:items-center gap-3 flex-wrap"
+        hx-get="{% url 'scan_findings_partial' scan.id %}"
+        hx-target="#vs-findings-container"
+        hx-swap="outerHTML"
+        hx-trigger="change, submit"
+      >
+        <div class="flex items-center gap-2 text-xs font-medium text-ink-muted mr-1">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand"></i>
+          <span>Filter</span>
+        </div>
+
+        <select name="severity" aria-label="Filter by severity" class="rounded-lg bg-canvas border border-border-hairline px-3 py-1.5 text-xs text-ink focus:border-brand focus:outline-none">
+          <option value="">All severities</option>
+          <option value="CRITICAL" {% if filters.severity == "CRITICAL" %}selected{% endif %}>Critical</option>
+          <option value="HIGH" {% if filters.severity == "HIGH" %}selected{% endif %}>High</option>
+          <option value="MEDIUM" {% if filters.severity == "MEDIUM" %}selected{% endif %}>Medium</option>
+          <option value="LOW" {% if filters.severity == "LOW" %}selected{% endif %}>Low</option>
+          <option value="INFO" {% if filters.severity == "INFO" %}selected{% endif %}>Info</option>
+        </select>
+
+        <select name="source" aria-label="Filter by source" class="rounded-lg bg-canvas border border-border-hairline px-3 py-1.5 text-xs text-ink focus:border-brand focus:outline-none">
+          <option value="">All sources</option>
+          <option value="URL" {% if filters.source == "URL" %}selected{% endif %}>Live URL</option>
+          <option value="SAST" {% if filters.source == "SAST" %}selected{% endif %}>Semgrep AST</option>
+          <option value="SECRET" {% if filters.source == "SECRET" %}selected{% endif %}>Secret Leak</option>
+          <option value="DEP" {% if filters.source == "DEP" %}selected{% endif %}>Dependency CVE</option>
+          <option value="SLOPSQUAT" {% if filters.source == "SLOPSQUAT" %}selected{% endif %}>Slopsquatting</option>
+        </select>
+
+        <select name="status" aria-label="Filter by status" class="rounded-lg bg-canvas border border-border-hairline px-3 py-1.5 text-xs text-ink focus:border-brand focus:outline-none">
+          <option value="">All statuses</option>
+          <option value="OPEN" {% if filters.status == "OPEN" %}selected{% endif %}>Open</option>
+          <option value="VERIFIED_FIXED" {% if filters.status == "VERIFIED_FIXED" %}selected{% endif %}>Verified Fixed</option>
+          <option value="FALSE_POSITIVE" {% if filters.status == "FALSE_POSITIVE" %}selected{% endif %}>False Positive</option>
+        </select>
+
+        <label class="inline-flex items-center gap-2 text-xs text-ink-muted cursor-pointer ml-auto">
+          <input
+            type="checkbox"
+            name="show_suppressed"
+            value="1"
+            {% if filters.show_suppressed %}checked{% endif %}
+            class="rounded border-border-hairline bg-canvas text-brand focus:ring-brand"
+          />
+          Show ML-suppressed false positives ({{ summary_stats.suppressed_count }})
+        </label>
+      </form>
+
+      {% include "scans/partials/findings_list.html" %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
