@@ -23,7 +23,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="bg-canvas text-ink antialiased min-h-screen flex flex-col {% block body_class %}{% endblock %}">
-  <header class="vs-header sticky top-0 z-40 vs-no-print vs-hero-enter vs-delay-0 motion-safe:animate-fade-up">
+  <header class="vs-header sticky top-0 z-40 vs-no-print {% block header_motion %}{% endblock %}">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
       <a href="{% url 'home' %}" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-brand" aria-label="VibeShield AI Home">
         <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">

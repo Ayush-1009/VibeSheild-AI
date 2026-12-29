@@ -26,7 +26,7 @@
           <span class="font-mono text-[11px] text-ink-secondary tabular-nums">ML {{ cluster.ml_prob_max_pct }}% TP max</span>
         {% endif %}
         <span class="font-mono text-[11px] text-ink tabular-nums border border-border-hairline rounded-[4px] px-1.5 py-0.5 bg-surface-elevated">
-          {{ cluster.occurrence_count }} location{{ cluster.occurrence_count|pluralize }}{% if cluster.file_count > 1 %} · {{ cluster.file_count }} files{% endif %}
+          {{ cluster.occurrence_count }} location{{ cluster.occurrence_count|pluralize }}{% if cluster.file_count > 1 %} across {{ cluster.file_count }} files{% endif %}
         </span>
         {% if cluster.is_suppressed_fp %}
           <span class="font-mono text-[11px] text-ink-muted">Suppressed</span>
@@ -81,7 +81,7 @@
     {% else %}
       <details class="vs-disclosure rounded-[8px] border border-border-hairline bg-surface/70">
         <summary class="px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-ink cursor-pointer select-none flex items-center justify-between gap-2 hover:bg-surface-elevated/60 rounded-[8px]">
-          <span>Affected locations ({{ cluster.occurrence_count }})</span>
+          <span>Affected Locations ({{ cluster.occurrence_count }})</span>
           <span class="inline-flex items-center gap-2 text-ink-muted normal-case font-normal">
             <span>Per-file evidence &amp; actions</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 vs-chevron"></i>

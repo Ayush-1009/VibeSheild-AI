@@ -90,7 +90,7 @@
     >
       {% csrf_token %}
       <input type="hidden" name="next" value="scan" />
-      <span class="font-mono text-xs text-brand shrink-0">Save as project</span>
+      <span class="font-mono text-xs text-brand shrink-0">Save this scan as a project</span>
       <div class="flex flex-1 flex-col sm:flex-row gap-2">
         <input type="text" name="name" required maxlength="160" value="{{ suggested_project_name }}" placeholder="Project name" aria-label="Project name" class="vs-input py-1.5 text-xs flex-1" />
         <input type="url" name="website_url" maxlength="500" placeholder="Live URL (optional)" aria-label="Optional live website URL" class="vs-input py-1.5 text-xs font-mono flex-1" />
