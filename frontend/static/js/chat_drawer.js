@@ -37,17 +37,17 @@
 
   function createMessageNode(role, initialText) {
     const wrapper = document.createElement("div");
-    wrapper.className = "space-y-1.5";
+    wrapper.className = "space-y-1.5 vs-msg-item";
 
     const label = document.createElement("div");
-    label.className = "text-[11px] font-semibold uppercase tracking-wider text-ink-muted";
+    label.className = "font-mono text-[10px] font-medium uppercase tracking-wider text-ink-muted";
     label.textContent = role === "user" ? "You" : "VibeShield AI";
 
     const bubble = document.createElement("div");
     bubble.className =
       role === "user"
-        ? "rounded-xl px-4 py-3 text-sm leading-relaxed border bg-surface-elevated border-border-hairline text-ink"
-        : "rounded-xl px-4 py-3 text-sm leading-relaxed border bg-canvas border-brand/25 text-ink vs-markdown";
+        ? "rounded-[8px] px-4 py-3 text-sm leading-relaxed border bg-surface-elevated border-border-hairline text-ink"
+        : "rounded-[8px] px-4 py-3 text-sm leading-relaxed border bg-canvas border-border-hairline border-l-2 border-l-brand text-ink vs-markdown";
 
     const body = document.createElement("div");
     body.innerHTML = renderSafeMarkdown(initialText || "");
@@ -321,6 +321,7 @@
             (nextFindingId && nextFindingId !== state.findingId) ||
             (!nextFindingId && nextScanId && (nextScanId !== state.scanId || state.findingId));
 
+          this.lastTrigger = document.activeElement;
           this.open = true;
           setError("");
           bindDrawerControls();
@@ -352,8 +353,13 @@
           });
         });
       },
+      lastTrigger: null,
       close() {
+        if (!this.open) return;
         this.open = false;
+        if (this.lastTrigger && typeof this.lastTrigger.focus === "function") {
+          this.lastTrigger.focus();
+        }
       },
     }));
   });

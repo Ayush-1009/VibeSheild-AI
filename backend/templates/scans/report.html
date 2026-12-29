@@ -5,28 +5,28 @@
 {% block body_class %}vs-report-page{% endblock %}
 
 {% block content %}
-<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
   <!-- Print Toolbar (hidden under @media print) -->
-  <div class="flex flex-wrap items-center justify-between gap-3 vs-no-print">
+  <div class="flex flex-wrap items-center justify-between gap-3 vs-no-print border-b border-border-hairline pb-4">
     <a href="{% url 'scan_detail' scan.id %}" class="vs-btn-secondary px-3.5 py-2 text-xs">
       <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-      Back to Audit Workspace
+      Back to audit workspace
     </a>
-    <button type="button" id="vs-print-report-btn" class="vs-btn-primary px-4 py-2 text-xs">
+    <button type="button" id="vs-print-report-btn" data-vs-print class="vs-btn-primary px-4 py-2 text-xs">
       <i data-lucide="printer" class="w-3.5 h-3.5"></i>
       Print / Save as PDF
     </button>
   </div>
 
   <!-- Executive Header -->
-  <div class="vs-card p-8 space-y-6">
+  <div class="vs-panel p-6 sm:p-8 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-border-hairline pb-5">
-      <div class="space-y-1">
-        <p class="text-xs font-semibold uppercase tracking-widest text-brand">VibeShield AI · Executive Report</p>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Launch-Readiness Security Report</h1>
-        <p class="font-mono text-xs text-ink-muted">{{ scan.target_url|default:"Uploaded ZIP archive" }}</p>
+      <div class="space-y-1.5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-brand">VibeShield AI · Executive Report</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">Launch-Readiness Security Report</h1>
+        <p class="font-mono text-xs text-ink-muted break-all">{{ scan.target_url|default:"Uploaded ZIP archive" }}</p>
       </div>
-      <div class="text-xs text-ink-muted sm:text-right font-mono space-y-0.5">
+      <div class="text-[11px] text-ink-muted sm:text-right font-mono space-y-0.5 tabular-nums shrink-0">
         <p>Scan ID: {{ scan.id }}</p>
         <p>Type: {{ scan.get_scan_type_display }}</p>
         <p>Generated: {{ scan.updated_at|date:"Y-m-d H:i" }} UTC</p>
@@ -34,7 +34,7 @@
     </div>
 
     {% if partial_warnings %}
-      <div class="rounded-lg border border-yellow-500/40 bg-yellow-500/15 p-3 text-xs text-amber-200">
+      <div class="rounded-[8px] border border-sev-medium/40 bg-sev-medium/10 p-3 text-xs text-sev-medium">
         <strong>Partial scan notice:</strong> {{ partial_warnings|join:" · " }}
       </div>
     {% endif %}
@@ -43,28 +43,26 @@
     <div class="grid gap-8 md:grid-cols-2 items-center">
       <div class="flex flex-col items-center">
         <svg viewBox="0 0 220 130" class="w-60 h-36" role="img" aria-label="Launch-Readiness Score {{ svg_gauge.score }} out of 100">
-          <!-- Background arc -->
           <path
             d="M 30 110 A 80 80 0 0 1 190 110"
             fill="none"
-            stroke="#cbd5e1"
-            stroke-opacity="0.35"
-            stroke-width="18"
+            stroke="#919387"
+            stroke-opacity="0.3"
+            stroke-width="16"
             stroke-linecap="round"
           />
-          <!-- Value arc -->
           <path
             d="M 30 110 A 80 80 0 0 1 190 110"
             fill="none"
             stroke="{{ svg_gauge.color }}"
-            stroke-width="18"
+            stroke-width="16"
             stroke-linecap="round"
             stroke-dasharray="{{ svg_gauge.dash_filled }} {{ svg_gauge.circumference }}"
           />
-          <text x="110" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="36" font-weight="800" fill="{{ svg_gauge.color }}">{{ svg_gauge.score }}</text>
-          <text x="110" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#64748b">out of 100</text>
+          <text x="110" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="600" fill="{{ svg_gauge.color }}">{{ svg_gauge.score }}</text>
+          <text x="110" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#919387">out of 100</text>
         </svg>
-        <div class="flex items-center gap-6 text-xs text-ink-muted mt-2">
+        <div class="flex items-center gap-6 font-mono text-xs text-ink-muted mt-2 tabular-nums">
           <span>Open: <strong class="text-ink">{{ summary_stats.open_count }}</strong></span>
           <span>Fixed: <strong class="text-ink">{{ summary_stats.fixed_count }}</strong></span>
           <span>Filtered FP: <strong class="text-ink">{{ summary_stats.suppressed_count }}</strong></span>
@@ -72,40 +70,49 @@
       </div>
 
       <div>
-        <h2 class="font-display font-semibold text-sm text-ink mb-3">Open Findings by Severity</h2>
+        <h2 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-3">Open findings by severity</h2>
         <svg viewBox="0 0 380 175" class="w-full h-auto" role="img" aria-label="Open findings severity breakdown">
           {% for bar in svg_bars %}
-            <text x="0" y="{{ bar.y|add:12 }}" font-family="Inter, sans-serif" font-size="12" fill="#64748b">{{ bar.label }}</text>
-            <rect x="74" y="{{ bar.y }}" width="260" height="16" rx="4" fill="#cbd5e1" fill-opacity="0.22" />
+            <text x="0" y="{{ bar.y|add:12 }}" font-family="Inter, sans-serif" font-size="12" fill="#919387">{{ bar.label }}</text>
+            <rect x="74" y="{{ bar.y }}" width="260" height="14" rx="3" fill="#919387" fill-opacity="0.2" />
             {% if bar.width > 0 %}
-              <rect x="74" y="{{ bar.y }}" width="{{ bar.width }}" height="16" rx="4" fill="{{ bar.color }}" />
+              <rect x="74" y="{{ bar.y }}" width="{{ bar.width }}" height="14" rx="3" fill="{{ bar.color }}" />
             {% endif %}
-            <text x="346" y="{{ bar.y|add:13 }}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#64748b">{{ bar.count }}</text>
+            <text x="346" y="{{ bar.y|add:12 }}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#919387">{{ bar.count }}</text>
           {% endfor %}
         </svg>
       </div>
     </div>
   </div>
 
-  <!-- Clustered Findings Summary (1 section per issue type, zero JS/animations) -->
+  <!-- Clustered Findings Summary -->
   <div class="space-y-4">
     <h2 class="font-display text-xl font-bold text-ink">
-      Findings Summary ({{ issue_type_count }} issue type{{ issue_type_count|pluralize }} · {{ total_occurrences }} total occurrence{{ total_occurrences|pluralize }})
+      Findings summary <span class="font-mono text-xs font-normal text-ink-muted ml-1">({{ issue_type_count }} issue type{{ issue_type_count|pluralize }} · {{ total_occurrences }} total occurrence{{ total_occurrences|pluralize }})</span>
     </h2>
+
     {% if finding_clusters %}
       {% for cluster in finding_clusters %}
-        <article class="vs-card p-5 space-y-3 break-inside-avoid">
+        <article class="vs-panel p-5 space-y-3 break-inside-avoid">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold {% if cluster.status == 'VERIFIED_FIXED' %}vs-pill-verified{% elif cluster.severity == 'CRITICAL' %}vs-pill-critical{% elif cluster.severity == 'HIGH' %}vs-pill-high{% elif cluster.severity == 'MEDIUM' %}vs-pill-medium{% else %}vs-pill-low{% endif %}">
-                {% if cluster.status == "VERIFIED_FIXED" %}Verified Fixed{% else %}{{ cluster.severity|title }}{% endif %}
-              </span>
+              {% if cluster.status == "VERIFIED_FIXED" %}
+                <span class="vs-pill-verified">Verified fixed</span>
+              {% elif cluster.severity == "CRITICAL" %}
+                <span class="vs-pill-critical">Critical</span>
+              {% elif cluster.severity == "HIGH" %}
+                <span class="vs-pill-high">High</span>
+              {% elif cluster.severity == "MEDIUM" %}
+                <span class="vs-pill-medium">Medium</span>
+              {% else %}
+                <span class="vs-pill-low">{{ cluster.severity|title }}</span>
+              {% endif %}
               <span class="font-mono text-[11px] text-ink-muted">{{ cluster.source }}{% if cluster.cwe_id %} · {{ cluster.cwe_id }}{% endif %}</span>
               {% if cluster.ml_prob_max_pct is not None %}
-                <span class="font-mono text-[11px] text-ink-muted">ML {{ cluster.ml_prob_max_pct }}% TP max</span>
+                <span class="font-mono text-[11px] text-ink-muted tabular-nums">ML {{ cluster.ml_prob_max_pct }}% TP max</span>
               {% endif %}
             </div>
-            <span class="font-mono text-[11px] text-ink-muted">
+            <span class="font-mono text-[11px] text-ink-muted tabular-nums">
               {{ cluster.occurrence_count }} location{{ cluster.occurrence_count|pluralize }}{% if cluster.file_count > 1 %} across {{ cluster.file_count }} files{% endif %}
             </span>
           </div>
@@ -113,57 +120,53 @@
           <h3 class="font-display font-semibold text-base text-ink">{{ cluster.title }}</h3>
 
           <div class="space-y-0.5">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Security Insight</p>
-            <p class="text-sm text-ink">{{ cluster.plain_english_impact }}</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Security Insight</p>
+            <p class="text-sm text-ink leading-relaxed">{{ cluster.plain_english_impact }}</p>
           </div>
 
           <div class="space-y-1">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Affected Locations ({{ cluster.occurrence_count }})</p>
-            <table class="w-full text-xs border-collapse border border-border-hairline">
-              <thead>
-                <tr class="bg-canvas text-left text-ink-muted">
-                  <th class="px-2.5 py-1.5 border border-border-hairline font-medium">Location</th>
-                  <th class="px-2.5 py-1.5 border border-border-hairline font-medium">Status</th>
-                  <th class="px-2.5 py-1.5 border border-border-hairline font-medium">Evidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for loc in cluster.locations %}
-                  <tr>
-                    <td class="px-2.5 py-1.5 border border-border-hairline font-mono text-[11px] text-ink">{{ loc.file_path|default:"target" }}{% if loc.line_number %}:{{ loc.line_number }}{% endif %}</td>
-                    <td class="px-2.5 py-1.5 border border-border-hairline text-[11px] text-ink-muted">{{ loc.status_label }}</td>
-                    <td class="px-2.5 py-1.5 border border-border-hairline font-mono text-[11px] text-ink-muted">
-                      {% if loc.redacted_snippet %}
-                        {{ loc.redacted_snippet|truncatechars:140 }}
-                      {% elif loc.has_missing_evidence %}
-                        <span class="italic">{{ loc.missing_evidence_note }}</span>
-                      {% else %}
-                        —
-                      {% endif %}
-                    </td>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Affected locations ({{ cluster.occurrence_count }})</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse border border-border-hairline">
+                <thead>
+                  <tr class="bg-canvas text-left text-ink-muted font-mono text-[11px]">
+                    <th class="px-2.5 py-1.5 border border-border-hairline font-medium">Location</th>
+                    <th class="px-2.5 py-1.5 border border-border-hairline font-medium">Status</th>
+                    <th class="px-2.5 py-1.5 border border-border-hairline font-medium">Evidence</th>
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {% for loc in cluster.locations %}
+                    <tr>
+                      <td class="px-2.5 py-1.5 border border-border-hairline font-mono text-[11px] text-ink">{{ loc.file_path|default:"target" }}{% if loc.line_number %}:{{ loc.line_number }}{% endif %}</td>
+                      <td class="px-2.5 py-1.5 border border-border-hairline text-[11px] text-ink-muted">{{ loc.status_label }}</td>
+                      <td class="px-2.5 py-1.5 border border-border-hairline font-mono text-[11px] text-ink-muted">
+                        {% if loc.redacted_snippet %}
+                          {{ loc.redacted_snippet|truncatechars:140 }}
+                        {% elif loc.has_missing_evidence %}
+                          <span class="italic">{{ loc.missing_evidence_note }}</span>
+                        {% else %}
+                          —
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="space-y-1">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Recommended Fix Prompt ({{ cluster.recommended_ai_tool }})</p>
-            <pre class="rounded-lg border border-border-hairline bg-canvas p-3 whitespace-pre-wrap font-mono text-xs text-ink">{{ cluster.unified_fix_prompt }}</pre>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Recommended fix prompt ({{ cluster.recommended_ai_tool }})</p>
+            <pre class="rounded-[6px] border border-border-hairline bg-canvas p-3 whitespace-pre-wrap font-mono text-xs text-ink">{{ cluster.unified_fix_prompt }}</pre>
           </div>
         </article>
       {% endfor %}
     {% else %}
-      <div class="vs-card p-8 text-center text-sm text-ink-muted">
+      <div class="vs-panel p-8 text-sm text-ink-muted">
         Zero open findings were recorded for this scan.
       </div>
     {% endif %}
   </div>
 </section>
-{% endblock %}
-
-{% block extra_js %}
-<script nonce="{{ csp_nonce }}">
-  document.getElementById("vs-print-report-btn")?.addEventListener("click", () => window.print());
-</script>
 {% endblock %}

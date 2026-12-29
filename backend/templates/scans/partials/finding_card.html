@@ -1,9 +1,8 @@
 <article
   id="finding-card-{{ finding.id }}"
   x-data="findingCard"
-  class="vs-card overflow-hidden transition-colors {% if finding.status == 'VERIFIED_FIXED' %}border-emerald-500/50{% if oob_stats %} vs-verify-pop-once{% endif %}{% elif finding.is_suppressed_fp %}opacity-75{% endif %}"
+  class="vs-panel overflow-hidden {% if finding.status == 'VERIFIED_FIXED' %}vs-rail-verified{% if oob_stats %} vs-verify-pop-once{% endif %}{% elif finding.severity == 'CRITICAL' %}vs-rail-critical{% elif finding.severity == 'HIGH' %}vs-rail-high{% elif finding.severity == 'MEDIUM' %}vs-rail-medium{% else %}vs-rail-low{% endif %} {% if finding.is_suppressed_fp %}opacity-75{% endif %}"
 >
-  <!-- Collapsed Summary Header -->
   <button
     type="button"
     @click="toggle"
@@ -12,140 +11,93 @@
     <div class="min-w-0 space-y-1">
       <div class="flex flex-wrap items-center gap-2">
         {% if finding.status == "VERIFIED_FIXED" %}
-          <span class="vs-pill-verified inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold">
-            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
-            Verified Fixed
-          </span>
+          <span class="vs-pill-verified">Verified fixed</span>
         {% elif finding.severity == "CRITICAL" %}
-          <span class="vs-pill-critical rounded-full px-2.5 py-0.5 text-[11px] font-semibold">Critical</span>
+          <span class="vs-pill-critical">Critical</span>
         {% elif finding.severity == "HIGH" %}
-          <span class="vs-pill-high rounded-full px-2.5 py-0.5 text-[11px] font-semibold">High</span>
+          <span class="vs-pill-high">High</span>
         {% elif finding.severity == "MEDIUM" %}
-          <span class="vs-pill-medium rounded-full px-2.5 py-0.5 text-[11px] font-semibold">Medium</span>
+          <span class="vs-pill-medium">Medium</span>
         {% else %}
-          <span class="vs-pill-low rounded-full px-2.5 py-0.5 text-[11px] font-semibold">{{ finding.severity|title }}</span>
+          <span class="vs-pill-low">{{ finding.severity|title }}</span>
         {% endif %}
-
-        <span class="rounded-full border border-border-hairline bg-canvas px-2 py-0.5 text-[11px] font-mono text-ink-muted">
-          {{ finding.source }}
-        </span>
+        <span class="font-mono text-[11px] text-ink-secondary border border-border-hairline rounded-[4px] px-1.5 py-0.5 bg-canvas">{{ finding.source }}</span>
         {% if finding.cwe_id %}
           <span class="font-mono text-[11px] text-ink-muted">{{ finding.cwe_id }}</span>
         {% endif %}
         {% if finding.ml_prob_pct is not None %}
-          <span class="rounded-full border border-border-hairline px-2 py-0.5 text-[11px] font-mono text-indigo-300">
-            ML {{ finding.ml_prob_pct }}% TP
-          </span>
+          <span class="font-mono text-[11px] text-ink-secondary tabular-nums">ML {{ finding.ml_prob_pct }}% TP</span>
         {% endif %}
         {% if finding.is_suppressed_fp %}
-          <span class="rounded-full border border-border-hairline px-2 py-0.5 text-[11px] text-ink-muted">
-            Suppressed FP
-          </span>
+          <span class="font-mono text-[11px] text-ink-muted">Suppressed</span>
         {% endif %}
       </div>
-
       <h3 class="font-display font-semibold text-base text-ink">{{ finding.title }}</h3>
       {% if finding.file_path %}
-        <p class="font-mono text-xs text-ink-muted truncate">
-          {{ finding.file_path }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}
-        </p>
+        <p class="font-mono text-xs text-ink-muted truncate">{{ finding.file_path }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}</p>
       {% endif %}
     </div>
-
-    <span class="inline-flex items-center gap-1 text-xs text-ink-muted shrink-0">
-      <span>Details</span>
+    <span class="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted shrink-0">
+      Details
       <i data-lucide="chevron-down" class="w-4 h-4"></i>
     </span>
   </button>
 
-  <!-- Expanded Guided Fix Panel -->
-  <div x-show="expanded" class="border-t border-border-hairline px-5 py-5 space-y-5 bg-canvas/40">
+  <div x-show="expanded" class="border-t border-border-hairline px-5 py-5 space-y-5 bg-canvas/35">
     {% if reverify_note %}
-      <div class="rounded-lg border px-3.5 py-2.5 text-xs {% if finding.status == 'VERIFIED_FIXED' %}bg-emerald-500/15 border-emerald-500/40 text-emerald-300{% else %}bg-surface-elevated border-border-hairline text-ink-muted{% endif %}">
+      <div class="rounded-[8px] border px-3.5 py-2.5 text-xs {% if finding.status == 'VERIFIED_FIXED' %}bg-verified/10 border-verified/35 text-emerald-300{% else %}bg-surface-elevated border-border-hairline text-ink-secondary{% endif %}">
         {{ reverify_note }}
       </div>
     {% endif %}
 
     {% if finding.plain_english_summary %}
       <div class="space-y-1">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Security Insight</h4>
+        <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Security Insight</h4>
         <p class="text-sm text-ink leading-relaxed">{{ finding.plain_english_summary }}</p>
       </div>
     {% endif %}
 
-    <!-- AI Tool & Target File Badge -->
-    <div class="flex flex-wrap items-center gap-2 text-xs">
-      <span class="inline-flex items-center gap-1.5 rounded-lg bg-brand/15 border border-brand/30 px-3 py-1 text-indigo-200 font-medium">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand"></i>
-        Best tool: {{ finding.recommended_ai_tool }}
-      </span>
-      <span class="inline-flex items-center gap-1.5 rounded-lg bg-surface-elevated border border-border-hairline px-3 py-1 font-mono text-ink-muted">
-        <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
-        {{ finding.target_file_hint }}
-      </span>
+    <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] text-ink-secondary">
+      <span>Best tool: <strong class="text-ink font-medium">{{ finding.recommended_ai_tool }}</strong></span>
+      <span class="text-border-hairline" aria-hidden="true">·</span>
+      <span>{{ finding.target_file_hint }}</span>
     </div>
 
     {% if finding.redacted_snippet %}
       <div class="space-y-1.5">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Redacted Evidence</h4>
-        <pre class="rounded-lg border border-border-hairline bg-canvas p-3.5 overflow-x-auto text-xs"><code data-vs-hl class="font-mono text-ink">{{ finding.redacted_snippet }}</code></pre>
+        <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Redacted evidence</h4>
+        <pre class="rounded-[8px] border border-border-hairline bg-canvas p-3.5 overflow-x-auto text-xs"><code data-vs-hl class="font-mono text-ink">{{ finding.redacted_snippet }}</code></pre>
       </div>
     {% endif %}
 
-    <!-- Full Visible Safe Fix Prompt BEFORE Copying -->
     {% if finding.safe_fix_prompt %}
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Safe Fix Prompt (Review before copying)</h4>
-          <button
-            type="button"
-            data-vs-copy-target="fix-prompt-{{ finding.id }}"
-            class="vs-btn-primary px-3 py-1.5 text-xs"
-          >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Fix Prompt (Review before copying)</h4>
+          <button type="button" data-vs-copy-target="fix-prompt-{{ finding.id }}" class="vs-btn-primary px-3 py-1.5 text-xs">
+            <i data-lucide="copy" class="w-3.5 h-3.5 vs-icon-copy"></i>
+            <i data-lucide="check" class="w-3.5 h-3.5 vs-icon-check"></i>
             <span data-copy-label>Copy Fix Prompt</span>
           </button>
         </div>
-        <pre
-          id="fix-prompt-{{ finding.id }}"
-          class="rounded-lg border border-brand/30 bg-surface p-3.5 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-ink leading-relaxed"
-        >{{ finding.safe_fix_prompt }}</pre>
+        <pre id="fix-prompt-{{ finding.id }}" class="rounded-[8px] border border-border-hairline bg-surface p-3.5 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-ink leading-relaxed">{{ finding.safe_fix_prompt }}</pre>
       </div>
     {% endif %}
 
-    <!-- Dark-Themed diff2html Code Diff (line-by-line auto on mobile) -->
     {% if finding.unified_diff %}
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Suggested Diff</h4>
-          <div data-vs-diff-toggle-group class="hidden md:inline-flex rounded-lg border border-border-hairline overflow-hidden text-xs">
-            <button
-              type="button"
-              data-vs-diff-toggle="diff-{{ finding.id }}"
-              data-mode="side-by-side"
-              aria-pressed="true"
-              class="px-2.5 py-1 bg-surface-elevated text-ink hover:text-white cursor-pointer"
-            >Side-by-Side</button>
-            <button
-              type="button"
-              data-vs-diff-toggle="diff-{{ finding.id }}"
-              data-mode="line-by-line"
-              aria-pressed="false"
-              class="px-2.5 py-1 bg-canvas text-ink-muted hover:text-ink cursor-pointer"
-            >Line-by-Line</button>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Suggested diff</h4>
+          <div data-vs-diff-toggle-group class="hidden md:inline-flex rounded-[6px] border border-border-interactive overflow-hidden text-xs">
+            <button type="button" data-vs-diff-toggle="diff-{{ finding.id }}" data-mode="side-by-side" aria-pressed="true" class="px-2.5 py-1 bg-surface-elevated text-ink cursor-pointer">Side-by-side</button>
+            <button type="button" data-vs-diff-toggle="diff-{{ finding.id }}" data-mode="line-by-line" aria-pressed="false" class="px-2.5 py-1 bg-canvas text-ink-muted hover:text-ink cursor-pointer">Line-by-line</button>
           </div>
         </div>
-        <div
-          id="diff-{{ finding.id }}"
-          class="vs-diff-wrap d2h-dark-color-scheme overflow-x-auto"
-          data-vs-diff
-          data-diff="{{ finding.unified_diff }}"
-        ></div>
+        <div id="diff-{{ finding.id }}" class="vs-diff-wrap d2h-dark-color-scheme overflow-x-auto" data-vs-diff data-diff="{{ finding.unified_diff }}"></div>
       </div>
     {% endif %}
 
-    <!-- Action Bar: Ask AI Helper (Stage 2 Drawer), Active Learning, Re-Verify -->
-    <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-border-hairline">
+    <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-border-hairline">
       <button
         type="button"
         data-vs-open-chat
@@ -155,7 +107,7 @@
         data-finding-source="{{ finding.source }}"
         data-finding-cwe="{{ finding.cwe_id }}"
         data-finding-path="{{ finding.file_path }}"
-        class="vs-btn-primary px-3.5 py-2 text-xs"
+        class="inline-flex items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-xs font-medium text-brand hover:bg-brand-soft transition-colors cursor-pointer"
       >
         <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
         Ask AI Helper
@@ -168,7 +120,7 @@
           hx-target="#finding-card-{{ finding.id }}"
           hx-swap="outerHTML"
           hx-indicator="#reverify-spin-{{ finding.id }}"
-          class="vs-btn-secondary px-3.5 py-2 text-xs"
+          class="vs-btn-secondary px-3 py-1.5 text-xs"
         >
           <i id="reverify-spin-{{ finding.id }}" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           Re-Verify Fix
@@ -182,10 +134,7 @@
             hx-target="#finding-card-{{ finding.id }}"
             hx-swap="outerHTML"
             class="vs-btn-secondary px-3 py-1.5 text-xs"
-          >
-            <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
-            Confirm
-          </button>
+          >Confirm</button>
           <button
             type="button"
             hx-post="{% url 'finding_feedback_partial' scan.id finding.id %}"
@@ -193,10 +142,7 @@
             hx-target="#finding-card-{{ finding.id }}"
             hx-swap="outerHTML"
             class="vs-btn-secondary px-3 py-1.5 text-xs"
-          >
-            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-            Mark False Positive
-          </button>
+          >Mark False Positive</button>
         </div>
       {% endif %}
     </div>
@@ -204,8 +150,8 @@
 </article>
 
 {% if oob_stats %}
-  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-display text-4xl font-extrabold tracking-tight {% if oob_score >= 80 %}text-emerald-400{% elif oob_score >= 50 %}text-amber-400{% else %}text-red-400{% endif %}">{{ oob_score }}</span>
-  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink">{{ oob_stats.open_count }}</p>
-  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-emerald-300">{{ oob_stats.fixed_count }}</p>
-  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink-muted">{{ oob_stats.suppressed_count }}</p>
+  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold tabular-nums {% if oob_score >= 80 %}text-verified{% elif oob_score >= 50 %}text-sev-medium{% else %}text-sev-critical{% endif %}">{{ oob_score }}</span>
+  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-ink tabular-nums">{{ oob_stats.open_count }}</p>
+  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-verified tabular-nums">{{ oob_stats.fixed_count }}</p>
+  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-ink-secondary tabular-nums">{{ oob_stats.suppressed_count }}</p>
 {% endif %}

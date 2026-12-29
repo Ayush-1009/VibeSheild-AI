@@ -7,24 +7,24 @@
     hx-swap="outerHTML"
   {% endif %}
 >
-  <p class="text-sm text-ink-muted">
-    Current stage: <span class="font-mono text-ink">{{ scan.progress_stage|default:"Queued" }}</span>
+  <p class="font-mono text-xs text-ink-secondary">
+    Active stage: <span class="text-ink">{{ scan.progress_stage|default:"Queued" }}</span>
   </p>
 
-  <ol class="grid gap-3 sm:grid-cols-5">
+  <ol class="grid gap-0 sm:grid-cols-5 border border-border-hairline rounded-[8px] divide-y sm:divide-y-0 sm:divide-x divide-border-hairline overflow-hidden bg-canvas">
     {% for tick in stage_ticks %}
-      <li class="rounded-lg border p-3 text-xs {% if tick.state == 'done' %}border-emerald-500/40 bg-emerald-500/10 text-emerald-300{% elif tick.state == 'active' %}border-brand bg-brand/15 text-ink{% else %}border-border-hairline bg-canvas text-ink-muted{% endif %}">
-        <div class="flex items-center gap-1.5 font-semibold">
+      <li class="p-3 text-xs transition-opacity {% if tick.state == 'done' %}text-emerald-300 bg-verified/5{% elif tick.state == 'active' %}text-ink bg-brand-soft{% else %}text-ink-muted opacity-65{% endif %}">
+        <div class="flex items-center gap-1.5 font-mono text-[11px] font-medium">
           {% if tick.state == "done" %}
-            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+            <i data-lucide="check" class="w-3.5 h-3.5 shrink-0 text-verified"></i>
           {% elif tick.state == "active" %}
-            <i data-lucide="loader-2" class="w-3.5 h-3.5 motion-safe:animate-spin shrink-0 text-brand"></i>
+            <span class="w-1.5 h-1.5 rounded-[1px] bg-brand shrink-0"></span>
           {% else %}
-            <i data-lucide="circle" class="w-3.5 h-3.5 shrink-0 opacity-50"></i>
+            <span class="w-1.5 h-1.5 rounded-[1px] bg-border-interactive shrink-0"></span>
           {% endif %}
           <span class="truncate">{{ tick.label }}</span>
         </div>
-        <p class="mt-1 opacity-80 leading-snug">{{ tick.desc }}</p>
+        <p class="mt-1 text-[11px] leading-snug text-ink-muted">{{ tick.desc }}</p>
       </li>
     {% endfor %}
   </ol>

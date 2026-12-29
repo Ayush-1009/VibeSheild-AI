@@ -1,6 +1,6 @@
 <div id="vs-findings-container" class="space-y-4">
   {% if finding_clusters %}
-    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted px-1">
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted px-0.5 tabular-nums">
       <p>
         Showing <strong class="text-ink">{{ issue_type_count }}</strong> issue type{{ issue_type_count|pluralize }}
         · <strong class="text-ink">{{ total_occurrences }}</strong> total occurrence{{ total_occurrences|pluralize }}
@@ -10,24 +10,25 @@
       {% include "scans/partials/cluster_card.html" with cluster=cluster scan=scan can_feedback=can_feedback %}
     {% endfor %}
   {% else %}
-    <div class="vs-card p-10 text-center space-y-3 border-emerald-500/30">
-      <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mx-auto">
-        <i data-lucide="shield-check" class="w-6 h-6"></i>
+    <div class="vs-panel p-10 text-left space-y-3 border-verified/30">
+      <div class="flex items-center gap-2 text-verified font-mono text-xs uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-[1px] bg-verified"></span>
+        <span>Clean result</span>
       </div>
       {% if filters.severity or filters.source or filters.status %}
         <h3 class="font-display font-semibold text-base text-ink">No findings match these filters</h3>
-        <p class="text-sm text-ink-muted max-w-md mx-auto">Try clearing your severity, source, or status filters to view all detections.</p>
+        <p class="text-sm text-ink-secondary max-w-md">Try switching status tabs or clearing your severity and source filters to inspect all detections.</p>
       {% else %}
         <h3 class="font-display font-semibold text-base text-ink">No open vulnerabilities detected</h3>
-        <p class="text-sm text-ink-muted max-w-md mx-auto">Your scan finished cleanly with zero active issues matching the enabled rules. Keep re-scanning before each major release.</p>
-        <div class="pt-2">
+        <p class="text-sm text-ink-secondary max-w-md">This scan completed with zero active issues matching the enabled rules.</p>
+        <div class="pt-1">
           <button
             type="button"
             data-vs-open-chat
             data-scan-id="{{ scan.id }}"
             data-finding-title="Pre-Launch Security Q&A"
             data-finding-path="{{ scan.target_url|default:'Uploaded archive' }}"
-            class="vs-btn-primary px-4 py-2 text-xs"
+            class="vs-btn-secondary px-3.5 py-2 text-xs text-brand border-brand/40 hover:border-brand"
           >
             <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
             Ask AI Helper

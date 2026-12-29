@@ -1,28 +1,21 @@
 <div
   id="finding-card-{{ finding.id }}"
-  class="rounded-lg border p-3.5 space-y-3 bg-canvas/80 {% if finding.status == 'VERIFIED_FIXED' %}border-emerald-500/50{% if oob_stats %} vs-verify-pop-once{% endif %}{% elif finding.is_suppressed_fp %}border-border-hairline opacity-75{% else %}border-border-hairline{% endif %}"
+  class="rounded-[8px] border p-3.5 space-y-3 bg-canvas {% if finding.status == 'VERIFIED_FIXED' %}border-verified/45{% if oob_stats %} vs-verify-pop-once{% endif %}{% elif finding.is_suppressed_fp %}border-border-hairline opacity-75{% else %}border-border-hairline{% endif %}"
 >
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div class="min-w-0 flex flex-wrap items-center gap-2">
-      <span class="font-mono text-xs text-ink break-all">
+      <span class="font-mono text-xs text-ink break-all tabular-nums">
         {{ finding.file_path|default:"target" }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}
       </span>
       {% if finding.status == "VERIFIED_FIXED" %}
-        <span class="vs-pill-verified inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold">
-          <i data-lucide="check-circle-2" class="w-3 h-3"></i>
-          Verified Fixed
-        </span>
+        <span class="vs-pill-verified">Verified fixed</span>
       {% elif finding.is_suppressed_fp or finding.status == "FALSE_POSITIVE" %}
-        <span class="rounded-full border border-border-hairline px-2 py-0.5 text-[10px] text-ink-muted">
-          Suppressed FP
-        </span>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-ink-muted border border-border-hairline rounded-[4px] px-1.5 py-0.5">Suppressed FP</span>
       {% else %}
-        <span class="rounded-full border border-border-hairline px-2 py-0.5 text-[10px] text-ink-muted">
-          Open
-        </span>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-ink-secondary border border-border-hairline rounded-[4px] px-1.5 py-0.5">Open</span>
       {% endif %}
       {% if finding.ml_prob_pct is not None %}
-        <span class="font-mono text-[10px] text-indigo-300">ML {{ finding.ml_prob_pct }}% TP</span>
+        <span class="font-mono text-[10px] text-ink-muted tabular-nums">ML {{ finding.ml_prob_pct }}% TP</span>
       {% endif %}
     </div>
 
@@ -36,9 +29,9 @@
         data-finding-source="{{ finding.source }}"
         data-finding-cwe="{{ finding.cwe_id }}"
         data-finding-path="{{ finding.file_path }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}"
-        class="vs-btn-secondary px-2.5 py-1 text-[11px]"
+        class="inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[11px] font-medium text-brand hover:bg-brand-soft transition-colors cursor-pointer"
       >
-        <i data-lucide="message-square-text" class="w-3 h-3 text-brand"></i>
+        <i data-lucide="message-square-text" class="w-3 h-3"></i>
         Ask AI
       </button>
       {% if can_feedback %}
@@ -51,7 +44,7 @@
           class="vs-btn-secondary px-2.5 py-1 text-[11px]"
         >
           <i id="reverify-spin-{{ finding.id }}" data-lucide="refresh-cw" class="w-3 h-3"></i>
-          Re-Verify Fix
+          Re-verify
         </button>
         <button
           type="button"
@@ -61,7 +54,6 @@
           hx-swap="outerHTML"
           class="vs-btn-secondary px-2.5 py-1 text-[11px]"
         >
-          <i data-lucide="thumbs-up" class="w-3 h-3"></i>
           Confirm
         </button>
         <button
@@ -70,31 +62,30 @@
           hx-vals='{"label": "FALSE_POSITIVE"}'
           hx-target="#finding-card-{{ finding.id }}"
           hx-swap="outerHTML"
-          class="vs-btn-secondary px-2.5 py-1 text-[11px]"
+          class="vs-btn-secondary px-2.5 py-1 text-[11px] text-ink-secondary"
         >
-          <i data-lucide="eye-off" class="w-3 h-3"></i>
-          Mark False Positive
+          False positive
         </button>
       {% endif %}
     </div>
   </div>
 
   {% if reverify_note %}
-    <div class="rounded-lg border px-3 py-2 text-xs {% if finding.status == 'VERIFIED_FIXED' %}bg-emerald-500/15 border-emerald-500/40 text-emerald-300{% else %}bg-surface-elevated border-border-hairline text-ink-muted{% endif %}">
+    <div class="rounded-[6px] border px-3 py-2 text-xs {% if finding.status == 'VERIFIED_FIXED' %}bg-verified/10 border-verified/35 text-emerald-300{% else %}bg-surface-elevated border-border-hairline text-ink-secondary{% endif %}">
       {{ reverify_note }}
     </div>
   {% endif %}
 
   {% if finding.redacted_snippet %}
-    <pre class="rounded-lg border border-border-hairline bg-surface p-3 overflow-x-auto text-xs"><code data-vs-hl class="font-mono text-ink">{{ finding.redacted_snippet }}</code></pre>
+    <pre class="rounded-[6px] border border-border-hairline bg-surface p-3 overflow-x-auto text-xs"><code data-vs-hl class="font-mono text-ink">{{ finding.redacted_snippet }}</code></pre>
   {% elif finding.has_missing_evidence %}
-    <p class="text-xs italic text-ink-muted">{{ finding.missing_evidence_note }}</p>
+    <p class="font-mono text-[11px] italic text-ink-muted">{{ finding.missing_evidence_note }}</p>
   {% endif %}
 </div>
 
 {% if oob_stats %}
-  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-display text-4xl font-extrabold tracking-tight {% if oob_score >= 80 %}text-emerald-400{% elif oob_score >= 50 %}text-amber-400{% else %}text-red-400{% endif %}">{{ oob_score }}</span>
-  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink">{{ oob_stats.open_count }}</p>
-  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-emerald-300">{{ oob_stats.fixed_count }}</p>
-  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono font-semibold text-ink-muted">{{ oob_stats.suppressed_count }}</p>
+  <span id="vs-score-num" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold tabular-nums {% if oob_score >= 80 %}text-verified{% elif oob_score >= 50 %}text-sev-medium{% else %}text-sev-critical{% endif %}">{{ oob_score }}</span>
+  <p id="vs-stat-open" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-ink tabular-nums">{{ oob_stats.open_count }}</p>
+  <p id="vs-stat-fixed" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-verified tabular-nums">{{ oob_stats.fixed_count }}</p>
+  <p id="vs-stat-suppressed" hx-swap-oob="outerHTML" class="font-mono text-xl font-semibold text-ink-secondary tabular-nums">{{ oob_stats.suppressed_count }}</p>
 {% endif %}
