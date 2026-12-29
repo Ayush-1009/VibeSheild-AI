@@ -1,18 +1,26 @@
 /**
- * VibeShield AI — Idempotent UI Initializer & Security Helpers (Stage 1)
+ * VibeShield AI — Idempotent UI Initializer & Motion Helpers
  *
  * Rules:
  *  - Uses htmx.onLoad() so swapped fragments AND their root element initialize cleanly.
- *  - Strictly idempotent via data-vs-init guards.
- *  - Always destroys prior Chart.js instances before recreating on a canvas.
+ *  - Strictly idempotent via WeakMap / dataset guards.
+ *  - Destroys prior Chart.js instances before recreating.
+ *  - Sets dynamic bar widths & SVG offsets via element.style (zero inline style="" in HTML).
  *  - Auto-attaches X-CSRFToken to every htmx and fetch mutation.
- *  - Copy toast uses neutral Indigo/Slate palette (NO Emerald).
+ *  - Score gauge animates once per completed result view (never replays on filter swaps).
  */
 (function () {
   "use strict";
 
   const chartRegistry = new WeakMap();
+  const animatedGauges = new Set();
   let toastTimer = null;
+
+  function prefersReducedMotion() {
+    return Boolean(
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
 
   function getCsrfToken() {
     const meta = document.querySelector('meta[name="csrf-token"]');
@@ -36,7 +44,7 @@
     if (toastTimer) window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toast.setAttribute("data-open", "false");
-    }, 2200);
+    }, 1800);
   }
 
   async function copyText(text, triggerBtn) {
@@ -56,26 +64,26 @@
         document.body.removeChild(ta);
       }
       if (triggerBtn) {
-        const original = triggerBtn.dataset.origLabel || triggerBtn.textContent.trim();
+        const labelEl = triggerBtn.querySelector("[data-copy-label]");
+        const original = triggerBtn.dataset.origLabel || (labelEl ? labelEl.textContent.trim() : "");
         triggerBtn.dataset.origLabel = original;
         triggerBtn.dataset.copied = "true";
-        const span = triggerBtn.querySelector("[data-copy-label]");
-        if (span) span.textContent = "Copied!";
+        if (labelEl) labelEl.textContent = "Copied";
         window.setTimeout(() => {
           triggerBtn.dataset.copied = "false";
-          if (span) span.textContent = original;
-        }, 1800);
+          if (labelEl) labelEl.textContent = original;
+        }, 1500);
       }
       showToast("Copied to clipboard");
     } catch (_err) {
-      showToast("Unable to copy automatically — please select and copy manually.");
+      showToast("Unable to copy — select and copy manually.");
     }
   }
 
   function scoreColor(score) {
-    if (score >= 80) return "#10B981"; // Healthy (Emerald strictly reserved)
-    if (score >= 50) return "#EAB308"; // Amber
-    return "#EF4444"; // Red
+    if (score >= 80) return "#10B981"; // Healthy / Verified
+    if (score >= 50) return "#EED266"; // Needs review (Medium)
+    return "#FF867C"; // High risk (Critical)
   }
 
   function querySelfAndAll(root, selector) {
@@ -99,10 +107,9 @@
     chartRegistry.delete(canvas);
   }
 
-  function animateNumber(el, targetValue, durationMs) {
+  function animateNumber(el, targetValue, durationMs, skipAnimation) {
     if (!el) return;
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (skipAnimation || prefersReducedMotion()) {
       el.textContent = String(targetValue);
       el.style.color = scoreColor(targetValue);
       return;
@@ -111,7 +118,8 @@
     const from = 0;
     function step(now) {
       const progress = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      // Matches cubic-bezier(0.22, 1, 0.36, 1)-like deceleration feel
+      const eased = 1 - Math.pow(1 - progress, 3.2);
       const current = Math.round(from + (targetValue - from) * eased);
       el.textContent = String(current);
       el.style.color = scoreColor(current);
@@ -128,36 +136,46 @@
       const raw = Number(canvas.dataset.score);
       if (Number.isNaN(raw)) return;
       const score = Math.max(0, Math.min(100, raw));
-      destroyChartIfExists(canvas);
+      const key = canvas.dataset.scoreTarget || "";
+      const alreadyPlayed = key && animatedGauges.has(key);
+      if (key) animatedGauges.add(key);
 
+      destroyChartIfExists(canvas);
+      const isFullRing = canvas.dataset.gaugeStyle === "full";
       const chart = new window.Chart(canvas, {
         type: "doughnut",
         data: {
           datasets: [
             {
               data: [score, 100 - score],
-              backgroundColor: [scoreColor(score), "#1F2937"],
+              backgroundColor: [scoreColor(score), "#2A2C27"],
               borderWidth: 0,
-              borderRadius: 6,
+              borderRadius: 4,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: true,
-          rotation: -90,
-          circumference: 180,
-          cutout: "78%",
-          animation: { duration: 750 },
+          rotation: isFullRing ? 0 : -90,
+          circumference: isFullRing ? 360 : 180,
+          cutout: isFullRing ? "82%" : "80%",
+          animation: { duration: alreadyPlayed || prefersReducedMotion() ? 0 : 750 },
           plugins: { legend: { display: false }, tooltip: { enabled: false } },
         },
       });
       chartRegistry.set(canvas, chart);
 
-      const numId = canvas.dataset.scoreTarget;
-      if (numId) {
-        animateNumber(document.getElementById(numId), score, 750);
+      if (key) {
+        animateNumber(document.getElementById(key), score, 750, alreadyPlayed);
       }
+    });
+  }
+
+  function initSeverityDistributionBars(root) {
+    querySelfAndAll(root, "[data-vs-bar-pct]").forEach((el) => {
+      const pct = Math.max(0, Math.min(100, Number(el.dataset.vsBarPct) || 0));
+      el.style.width = `${pct}%`;
     });
   }
 
@@ -185,25 +203,26 @@
                 dataObj.LOW || 0,
                 dataObj.INFO || 0,
               ],
-              backgroundColor: ["#EF4444", "#F97316", "#EAB308", "#38BDF8", "#64748B"],
-              borderRadius: 6,
-              maxBarThickness: 34,
+              backgroundColor: ["#FF867C", "#FFA365", "#EED266", "#89C9F5", "#67695F"],
+              borderRadius: 4,
+              maxBarThickness: 28,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: { duration: prefersReducedMotion() ? 0 : 500 },
           plugins: { legend: { display: false } },
           scales: {
             x: {
               grid: { display: false },
-              ticks: { color: "#94A3B8", font: { family: "Inter, sans-serif", size: 11 } },
+              ticks: { color: "#A5A398", font: { family: "Inter, sans-serif", size: 11 } },
             },
             y: {
               beginAtZero: true,
-              ticks: { color: "#94A3B8", precision: 0, font: { family: "JetBrains Mono, monospace", size: 11 } },
-              grid: { color: "#1F2937" },
+              ticks: { color: "#919387", precision: 0, font: { family: "JetBrains Mono, monospace", size: 11 } },
+              grid: { color: "#2A2C27" },
             },
           },
         },
@@ -222,6 +241,7 @@
         points = [];
       }
       if (!points.length) return;
+      const isSpark = canvas.dataset.spark === "1";
       destroyChartIfExists(canvas);
       const chart = new window.Chart(canvas, {
         type: "line",
@@ -231,30 +251,34 @@
             {
               label: "Readiness Score",
               data: points.map((p) => p.score),
-              borderColor: "#6366F1",
-              backgroundColor: "rgba(99, 102, 241, 0.14)",
-              tension: 0.35,
-              fill: true,
-              pointRadius: 3.5,
-              pointBackgroundColor: "#F8FAFC",
-              pointBorderColor: "#6366F1",
+              borderColor: "#E5A93C",
+              backgroundColor: "rgba(229, 169, 60, 0.12)",
+              borderWidth: isSpark ? 1.5 : 2,
+              tension: 0.3,
+              fill: !isSpark,
+              pointRadius: isSpark ? 2 : 3,
+              pointBackgroundColor: "#F2F0EA",
+              pointBorderColor: "#E5A93C",
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          animation: { duration: prefersReducedMotion() ? 0 : 450 },
+          plugins: { legend: { display: false }, tooltip: { enabled: !isSpark } },
           scales: {
             x: {
+              display: !isSpark,
               grid: { display: false },
-              ticks: { color: "#94A3B8", font: { size: 11 } },
+              ticks: { color: "#919387", font: { family: "JetBrains Mono, monospace", size: 11 } },
             },
             y: {
+              display: !isSpark,
               min: 0,
               max: 100,
-              ticks: { color: "#94A3B8", font: { family: "JetBrains Mono, monospace", size: 11 } },
-              grid: { color: "#1F2937" },
+              ticks: { color: "#919387", font: { family: "JetBrains Mono, monospace", size: 11 } },
+              grid: { color: "#2A2C27" },
             },
           },
         },
@@ -332,7 +356,9 @@
         const group = btn.closest("[data-vs-diff-toggle-group]");
         if (group) {
           group.querySelectorAll("[data-vs-diff-toggle]").forEach((b) => {
-            b.setAttribute("aria-pressed", String(b === btn));
+            const active = b === btn;
+            b.setAttribute("aria-pressed", String(active));
+            b.dataset.active = String(active);
           });
         }
       });
@@ -361,17 +387,88 @@
     });
   }
 
+  function initStatusTabs(root) {
+    querySelfAndAll(root, "[data-vs-status-tab]").forEach((btn) => {
+      if (btn.dataset.vsTabBound === "1") return;
+      btn.dataset.vsTabBound = "1";
+      btn.addEventListener("click", () => {
+        const form = document.getElementById("vs-findings-filter-form");
+        if (!form) return;
+        const statusInput = form.querySelector('input[name="status"]');
+        const suppressedInput = form.querySelector('input[name="show_suppressed"]');
+        const tab = btn.dataset.vsStatusTab || "open";
+
+        if (statusInput) {
+          statusInput.value =
+            tab === "fixed" ? "VERIFIED_FIXED" : tab === "open" ? "OPEN" : "";
+        }
+        if (suppressedInput) {
+          suppressedInput.value = tab === "suppressed" ? "1" : "";
+        }
+
+        const bar = btn.closest("[role='tablist']");
+        if (bar) {
+          bar.querySelectorAll("[data-vs-status-tab]").forEach((b) => {
+            b.setAttribute("aria-selected", String(b === btn));
+          });
+        }
+        if (window.htmx) {
+          window.htmx.trigger(form, "submit");
+        }
+      });
+    });
+  }
+
+  function initRescanButtons(root) {
+    querySelfAndAll(root, "[data-vs-rescan-url]").forEach((btn) => {
+      if (btn.dataset.vsRescanBound === "1") return;
+      btn.dataset.vsRescanBound = "1";
+      btn.addEventListener("click", async () => {
+        if (btn.disabled) return;
+        const url = btn.dataset.vsRescanUrl;
+        const scanType = btn.dataset.vsRescanType || "URL";
+        if (!url) return;
+        btn.disabled = true;
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: csrfHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ scan_type: scanType }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.id) {
+            window.location.href = `/scans/${data.id}/`;
+            return;
+          }
+          showToast(data.detail || data.error || "Could not start new scan.");
+        } catch (_err) {
+          showToast("Network error starting scan.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
+  function initPrintButtons(root) {
+    querySelfAndAll(root, "[data-vs-print]").forEach((btn) => {
+      if (btn.dataset.vsPrintBound === "1") return;
+      btn.dataset.vsPrintBound = "1";
+      btn.addEventListener("click", () => window.print());
+    });
+  }
+
   function dismissFlash(el) {
     if (!el || el.dataset.vsDismissed === "1") return;
     el.dataset.vsDismissed = "1";
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (prefersReducedMotion()) {
       el.remove();
       return;
     }
     el.style.opacity = "0";
-    el.style.transform = "translate3d(16px, 0, 0)";
-    window.setTimeout(() => el.remove(), 320);
+    el.style.transform = "translate3d(12px, 0, 0)";
+    window.setTimeout(() => el.remove(), 260);
   }
 
   function initFlashMessages(root) {
@@ -392,6 +489,7 @@
     const scope = rootEl && rootEl.nodeType === 1 ? rootEl : document.body;
     if (!scope) return;
     initScoreGauges(scope);
+    initSeverityDistributionBars(scope);
     initSeverityCharts(scope);
     initHistoryCharts(scope);
     initDiffs(scope);
@@ -399,6 +497,9 @@
     initCopyButtons(scope);
     initDiffToggles(scope);
     initChatTriggers(scope);
+    initStatusTabs(scope);
+    initRescanButtons(scope);
+    initPrintButtons(scope);
     initFlashMessages(scope);
     initIcons(scope);
   }
@@ -422,7 +523,7 @@
     });
   }
 
-  // Register CSP-safe Alpine components when @alpinejs/csp is loaded
+  // Register CSP-safe Alpine components
   document.addEventListener("alpine:init", () => {
     window.Alpine.data("findingCard", () => ({
       expanded: false,
@@ -440,6 +541,7 @@
     csrfHeaders,
     showToast,
     copyText,
+    prefersReducedMotion,
     initWidgets: initVibeShieldWidgets,
     renderDiffElement,
   };
