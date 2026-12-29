@@ -1,44 +1,29 @@
 {% if result %}
   {% if result.verified %}
-    <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/40 px-4 py-3.5 text-sm text-emerald-300 flex items-center gap-2.5 vs-verify-pop-once">
-      <i data-lucide="badge-check" class="w-5 h-5 shrink-0"></i>
+    <div class="rounded-[8px] border border-verified/40 bg-verified/10 px-4 py-3 text-sm text-emerald-300 flex items-center gap-2.5 vs-verify-pop-once">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 text-verified"></i>
       <div>
         <p class="font-semibold">Domain Verified!</p>
-        <p class="text-xs opacity-90">{{ result.detail }}</p>
+        <p class="text-xs text-ink-secondary">{{ result.detail }}</p>
       </div>
     </div>
-    <!-- One-shot OOB badge pop & header accent fade-in (triggered ONLY by verification action) -->
+    <!-- One-shot OOB badge pop (triggered only on verification POST response) -->
     <div id="vs-verify-badge-area" hx-swap-oob="outerHTML">
-      <span class="vs-pill-verified inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold vs-verify-pop-once">
-        <i data-lucide="badge-check" class="w-4 h-4"></i>
-        Verified
-      </span>
+      <span class="vs-pill-verified vs-verify-pop-once">Verified</span>
     </div>
-    <div
-      id="vs-verify-header-glow"
-      hx-swap-oob="outerHTML"
-      class="vs-verify-emerald-glow absolute -top-20 right-0 w-[460px] h-[240px] rounded-full blur-3xl vs-verify-accent-in"
-      aria-hidden="true"
-    ></div>
   {% elif result.ssrf_blocked %}
-    <div class="rounded-xl bg-red-500/15 border border-red-500/40 px-4 py-3.5 text-sm text-red-300 flex items-center gap-2.5">
-      <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+    <div class="rounded-[8px] border border-sev-critical/40 bg-sev-critical/10 px-4 py-3 text-sm text-sev-critical flex items-center gap-2.5">
+      <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
       <span>{{ result.detail }}</span>
     </div>
   {% else %}
-    <div class="rounded-xl bg-yellow-500/15 border border-yellow-500/40 px-4 py-3.5 text-sm text-amber-200 flex items-center gap-2.5">
-      <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+    <div class="rounded-[8px] border border-sev-medium/40 bg-sev-medium/10 px-4 py-3 text-sm text-sev-medium flex items-center gap-2.5">
+      <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
       <span>{{ result.detail }}</span>
     </div>
   {% endif %}
 {% elif project.is_domain_verified %}
-  <span class="vs-pill-verified inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
-    <i data-lucide="badge-check" class="w-4 h-4"></i>
-    Verified
-  </span>
+  <span class="vs-pill-verified">Verified</span>
 {% else %}
-  <span class="vs-pill-low inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
-    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-    Pending Verification
-  </span>
+  <span class="vs-pill-low">Pending</span>
 {% endif %}

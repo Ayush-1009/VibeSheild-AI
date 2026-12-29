@@ -1,165 +1,146 @@
 {% extends "base.html" %}
 
-{% block title %}Verify Domain — {{ project.name }} — VibeShield AI{% endblock %}
+{% block title %}Verify domain — {{ project.name }} — VibeShield AI{% endblock %}
 
 {% block content %}
-<section x-data="verifyTabs" class="relative isolate max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-  <div class="relative overflow-hidden rounded-xl border border-border-hairline bg-surface/60 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <!-- Static soft Indigo header glow -->
-    <div
-      class="vs-ambient-layer pointer-events-none select-none overflow-hidden absolute inset-0 z-0"
-      aria-hidden="true"
-    >
-      <div class="vs-verify-indigo-glow absolute -top-20 -left-12 w-[460px] h-[240px] rounded-full blur-3xl"></div>
-      <!-- Emerald accent fade-in triggered ONLY via OOB swap when verification action succeeds -->
-      <div
-        id="vs-verify-header-glow"
-        class="vs-verify-emerald-glow absolute -top-20 right-0 w-[460px] h-[240px] rounded-full blur-3xl {% if project.is_domain_verified %}opacity-100{% else %}opacity-0{% endif %}"
-      ></div>
-    </div>
-
-    <div class="relative z-10">
-      <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink mb-2">
+<section x-data="verifyTabs" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-border-hairline pb-5">
+    <div class="space-y-1.5 min-w-0">
+      <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted hover:text-ink transition-colors">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-        Back to Dashboard
+        Projects
       </a>
-      <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Verify Ownership</h1>
-      <p class="font-mono text-xs text-ink-muted mt-1">{{ project.website_url|default:"No live URL configured" }}</p>
+      <h1 class="font-display font-bold text-[28px] sm:text-[32px] leading-tight tracking-[-0.025em] text-ink">Verify ownership</h1>
+      <p class="font-mono text-xs text-ink-muted truncate">{{ project.website_url|default:"No live URL configured" }}</p>
     </div>
-    <div class="relative z-10">
-      <div id="vs-verify-badge-area">
-        {% include "projects/partials/verify_status.html" with project=project result=None %}
-      </div>
+    <div id="vs-verify-badge-area" class="shrink-0">
+      {% include "projects/partials/verify_status.html" with project=project result=None %}
     </div>
   </div>
 
   {% if no_website_url %}
-    <div class="vs-card p-8 text-center space-y-3">
-      <div class="w-12 h-12 rounded-xl bg-brand/15 border border-brand/30 text-brand flex items-center justify-center mx-auto">
-        <i data-lucide="globe" class="w-6 h-6"></i>
-      </div>
+    <div class="vs-panel p-8 space-y-3">
       <h2 class="font-display font-bold text-lg text-ink">No live website URL configured</h2>
-      <p class="text-sm text-ink-muted max-w-md mx-auto">
-        This project only scans source code (GitHub or ZIP). Domain ownership verification is only required for live URL posture audits.
+      <p class="text-sm text-ink-secondary max-w-md">
+        This project only scans source code (GitHub or ZIP). Domain ownership verification applies only to live URL posture audits.
       </p>
-      <a href="{% url 'dashboard' %}" class="vs-btn-primary px-4 py-2 text-xs">Return to Dashboard</a>
+      <a href="{% url 'dashboard' %}" class="vs-btn-primary px-4 py-2 text-xs">Return to projects</a>
     </div>
   {% else %}
-
-  <!-- Beginner Checklist -->
-  <div class="vs-card p-5 space-y-3 bg-surface/80">
-    <h2 class="font-display font-semibold text-sm text-ink flex items-center gap-2">
-      <i data-lucide="list-checks" class="w-4 h-4 text-brand"></i>
-      Quick check: Did you deploy live?
-    </h2>
-    <ul class="grid gap-2 sm:grid-cols-3 text-xs text-ink-muted">
-      <li class="flex items-start gap-2 rounded-lg bg-canvas border border-border-hairline p-3">
-        <span class="font-mono font-bold text-brand">1</span>
-        <span>Publish your latest change (Vercel, Netlify, Lovable, or Replit).</span>
-      </li>
-      <li class="flex items-start gap-2 rounded-lg bg-canvas border border-border-hairline p-3">
-        <span class="font-mono font-bold text-brand">2</span>
-        <span>Confirm <span class="font-mono text-ink">{{ domain }}</span> opens publicly without a login wall.</span>
-      </li>
-      <li class="flex items-start gap-2 rounded-lg bg-canvas border border-border-hairline p-3">
-        <span class="font-mono font-bold text-brand">3</span>
-        <span>Pick one method below, add the token, then click <span class="text-ink font-medium">Verify Now</span>.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Tabbed Verification Switcher -->
-  <div class="vs-card overflow-hidden">
-    <div class="flex border-b border-border-hairline overflow-x-auto text-sm font-medium">
-      <button type="button" @click="selectMeta" :class="metaTabClass" class="px-5 py-3.5 border-b-2 transition-colors cursor-pointer shrink-0">
-        HTML Meta Tag
-      </button>
-      <button type="button" @click="selectFile" :class="fileTabClass" class="px-5 py-3.5 border-b-2 transition-colors cursor-pointer shrink-0">
-        .txt File
-      </button>
-      <button type="button" @click="selectDns" :class="dnsTabClass" class="px-5 py-3.5 border-b-2 transition-colors cursor-pointer shrink-0">
-        DNS TXT Record
-      </button>
+    <!-- Numbered Checklist -->
+    <div class="space-y-3">
+      <h2 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Did you deploy live?</h2>
+      <ol class="grid gap-0 sm:grid-cols-3 border border-border-hairline rounded-[10px] divide-y sm:divide-y-0 sm:divide-x divide-border-hairline bg-surface">
+        <li class="p-4 space-y-1.5">
+          <span class="font-mono text-xs text-brand tabular-nums">01</span>
+          <p class="text-xs leading-relaxed text-ink-secondary">Publish your latest build on Vercel, Netlify, Lovable, or Replit.</p>
+        </li>
+        <li class="p-4 space-y-1.5">
+          <span class="font-mono text-xs text-brand tabular-nums">02</span>
+          <p class="text-xs leading-relaxed text-ink-secondary">Confirm <span class="font-mono text-ink">{{ domain }}</span> opens publicly without a login wall.</p>
+        </li>
+        <li class="p-4 space-y-1.5">
+          <span class="font-mono text-xs text-brand tabular-nums">03</span>
+          <p class="text-xs leading-relaxed text-ink-secondary">Add the token using one method below, then run <strong class="text-ink font-medium">Verify now</strong>.</p>
+        </li>
+      </ol>
     </div>
 
-    <div class="p-6 space-y-6">
-      <!-- Tab 1: HTML Meta Tag -->
-      <div x-show="isMeta" class="space-y-4">
-        <p class="text-sm text-ink-muted">
-          Paste this tag inside the <code class="font-mono text-ink">&lt;head&gt;</code> section of your homepage (<code class="font-mono text-ink">index.html</code>), then deploy:
-        </p>
-        <div class="space-y-2">
-          <div class="flex justify-end">
-            <button type="button" data-vs-copy-target="meta-token-block" class="vs-btn-primary px-3 py-1.5 text-xs">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span data-copy-label>Copy Meta Tag</span>
-            </button>
-          </div>
-          <pre id="meta-token-block" class="rounded-lg border border-border-hairline bg-canvas p-4 overflow-x-auto font-mono text-xs text-ink">{{ meta_snippet }}</pre>
-        </div>
-        <form hx-post="{% url 'project_verify_htmx' project.id %}" hx-target="#vs-verify-result" hx-swap="innerHTML">
-          {% csrf_token %}
-          <input type="hidden" name="method" value="meta" />
-          <button type="submit" class="vs-btn-primary px-5 py-2.5 text-sm">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            Verify Meta Tag Now
-          </button>
-        </form>
+    <!-- Method Tabs & Instructions -->
+    <div class="vs-panel overflow-hidden">
+      <div class="flex items-center gap-6 px-6 border-b border-border-hairline overflow-x-auto" role="tablist" aria-label="Verification methods">
+        <button type="button" role="tab" @click="selectMeta" :aria-selected="metaActive" class="vs-tab-btn py-3.5 shrink-0">
+          HTML Meta Tag
+        </button>
+        <button type="button" role="tab" @click="selectFile" :aria-selected="fileActive" class="vs-tab-btn py-3.5 shrink-0">
+          .txt File
+        </button>
+        <button type="button" role="tab" @click="selectDns" :aria-selected="dnsActive" class="vs-tab-btn py-3.5 shrink-0">
+          DNS TXT Record
+        </button>
       </div>
 
-      <!-- Tab 2: Root .txt File -->
-      <div x-show="isFile" x-cloak class="space-y-4">
-        <p class="text-sm text-ink-muted">
-          Create a file named <code class="font-mono text-ink">vibeshield-verify.txt</code> in your public folder so it is reachable at:
-          <span class="font-mono text-ink block mt-1">{{ verify_file_url }}</span>
-        </p>
-        <div class="space-y-2">
-          <div class="flex justify-end">
-            <button type="button" data-vs-copy-target="file-token-block" class="vs-btn-primary px-3 py-1.5 text-xs">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span data-copy-label>Copy Token</span>
-            </button>
+      <div class="p-6 space-y-6">
+        <!-- Tab 1: HTML Meta Tag -->
+        <div x-show="isMeta" class="space-y-4">
+          <p class="text-sm text-ink-secondary">
+            Paste this tag inside <code class="font-mono text-xs text-ink">&lt;head&gt;</code> on your homepage (<code class="font-mono text-xs text-ink">index.html</code>), then deploy:
+          </p>
+          <div class="space-y-2">
+            <div class="flex justify-end">
+              <button type="button" data-vs-copy-target="meta-token-block" class="vs-btn-secondary px-3 py-1.5 text-xs">
+                <i data-lucide="copy" class="w-3.5 h-3.5 vs-icon-copy"></i>
+                <i data-lucide="check" class="w-3.5 h-3.5 vs-icon-check"></i>
+                <span data-copy-label>Copy meta tag</span>
+              </button>
+            </div>
+            <pre id="meta-token-block" class="rounded-[8px] border border-border-hairline bg-canvas p-4 overflow-x-auto font-mono text-xs text-ink">{{ meta_snippet }}</pre>
           </div>
-          <pre id="file-token-block" class="rounded-lg border border-border-hairline bg-canvas p-4 overflow-x-auto font-mono text-xs text-ink">{{ project.verification_token }}</pre>
-        </div>
-        <form hx-post="{% url 'project_verify_htmx' project.id %}" hx-target="#vs-verify-result" hx-swap="innerHTML">
-          {% csrf_token %}
-          <input type="hidden" name="method" value="file" />
-          <button type="submit" class="vs-btn-primary px-5 py-2.5 text-sm">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            Verify .txt File Now
-          </button>
-        </form>
-      </div>
-
-      <!-- Tab 3: DNS TXT Record -->
-      <div x-show="isDns" x-cloak class="space-y-4">
-        <p class="text-sm text-ink-muted">
-          Add a <code class="font-mono text-ink">TXT</code> record on your domain (<code class="font-mono text-ink">{{ domain }}</code>) with the value below:
-        </p>
-        <div class="space-y-2">
-          <div class="flex justify-end">
-            <button type="button" data-vs-copy-target="dns-token-block" class="vs-btn-primary px-3 py-1.5 text-xs">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span data-copy-label>Copy TXT Value</span>
+          <form hx-post="{% url 'project_verify_htmx' project.id %}" hx-target="#vs-verify-result" hx-swap="innerHTML">
+            {% csrf_token %}
+            <input type="hidden" name="method" value="meta" />
+            <button type="submit" class="vs-btn-primary px-4 py-2 text-[13px]">
+              Verify meta tag
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
             </button>
-          </div>
-          <pre id="dns-token-block" class="rounded-lg border border-border-hairline bg-canvas p-4 overflow-x-auto font-mono text-xs text-ink">{{ project.verification_token }}</pre>
+          </form>
         </div>
-        <form hx-post="{% url 'project_verify_htmx' project.id %}" hx-target="#vs-verify-result" hx-swap="innerHTML">
-          {% csrf_token %}
-          <input type="hidden" name="method" value="dns" />
-          <button type="submit" class="vs-btn-primary px-5 py-2.5 text-sm">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            Verify DNS TXT Now
-          </button>
-        </form>
-      </div>
 
-      <!-- Live htmx Result Target -->
-      <div id="vs-verify-result"></div>
+        <!-- Tab 2: Root .txt File -->
+        <div x-show="isFile" x-cloak class="space-y-4">
+          <p class="text-sm text-ink-secondary">
+            Create <code class="font-mono text-xs text-ink">vibeshield-verify.txt</code> in your public directory so it resolves at:
+            <span class="font-mono text-xs text-ink block mt-1 break-all">{{ verify_file_url }}</span>
+          </p>
+          <div class="space-y-2">
+            <div class="flex justify-end">
+              <button type="button" data-vs-copy-target="file-token-block" class="vs-btn-secondary px-3 py-1.5 text-xs">
+                <i data-lucide="copy" class="w-3.5 h-3.5 vs-icon-copy"></i>
+                <i data-lucide="check" class="w-3.5 h-3.5 vs-icon-check"></i>
+                <span data-copy-label>Copy token</span>
+              </button>
+            </div>
+            <pre id="file-token-block" class="rounded-[8px] border border-border-hairline bg-canvas p-4 overflow-x-auto font-mono text-xs text-ink">{{ project.verification_token }}</pre>
+          </div>
+          <form hx-post="{% url 'project_verify_htmx' project.id %}" hx-target="#vs-verify-result" hx-swap="innerHTML">
+            {% csrf_token %}
+            <input type="hidden" name="method" value="file" />
+            <button type="submit" class="vs-btn-primary px-4 py-2 text-[13px]">
+              Verify .txt file
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 3: DNS TXT Record -->
+        <div x-show="isDns" x-cloak class="space-y-4">
+          <p class="text-sm text-ink-secondary">
+            Add a <code class="font-mono text-xs text-ink">TXT</code> record on <code class="font-mono text-xs text-ink">{{ domain }}</code> with this value:
+          </p>
+          <div class="space-y-2">
+            <div class="flex justify-end">
+              <button type="button" data-vs-copy-target="dns-token-block" class="vs-btn-secondary px-3 py-1.5 text-xs">
+                <i data-lucide="copy" class="w-3.5 h-3.5 vs-icon-copy"></i>
+                <i data-lucide="check" class="w-3.5 h-3.5 vs-icon-check"></i>
+                <span data-copy-label>Copy TXT value</span>
+              </button>
+            </div>
+            <pre id="dns-token-block" class="rounded-[8px] border border-border-hairline bg-canvas p-4 overflow-x-auto font-mono text-xs text-ink">{{ project.verification_token }}</pre>
+          </div>
+          <form hx-post="{% url 'project_verify_htmx' project.id %}" hx-target="#vs-verify-result" hx-swap="innerHTML">
+            {% csrf_token %}
+            <input type="hidden" name="method" value="dns" />
+            <button type="submit" class="vs-btn-primary px-4 py-2 text-[13px]">
+              Verify DNS TXT
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 vs-arrow-shift"></i>
+            </button>
+          </form>
+        </div>
+
+        <div id="vs-verify-result" aria-live="polite"></div>
+      </div>
     </div>
-  </div>
   {% endif %}
 </section>
 {% endblock %}
