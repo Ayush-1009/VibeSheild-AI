@@ -1,5 +1,6 @@
 {% if result %}
   {% if result.verified %}
+    <span hidden data-verification="verified"></span>
     <div class="rounded-[8px] border border-verified/40 bg-verified/10 px-4 py-3 text-sm text-emerald-300 flex items-center gap-2.5 vs-verify-pop-once">
       <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 text-verified"></i>
       <div>
@@ -7,6 +8,7 @@
         <p class="text-xs text-ink-secondary">{{ result.detail }}</p>
       </div>
     </div>
+    <div id="vs-scan-launch" hx-swap-oob="innerHTML">{% include "projects/partials/start_scan.html" %}</div>
     <!-- One-shot OOB badge pop (triggered only on verification POST response) -->
     <div id="vs-verify-badge-area" hx-swap-oob="outerHTML">
       <span class="vs-pill-verified vs-verify-pop-once">Verified</span>

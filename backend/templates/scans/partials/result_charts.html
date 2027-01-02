@@ -1,0 +1,72 @@
+<div id="vs-result-charts" class="grid gap-5 lg:grid-cols-3" {% if oob_stats %}hx-swap-oob="outerHTML"{% endif %}>
+  <section class="vs-panel vs-result-card">
+    <header><h2>Launch-Readiness Score</h2><span>0–100</span></header>
+    <div class="vs-dial {% if scan.readiness_score is None %}vs-unscored{% elif scan.readiness_score >= 80 %}vs-ready{% elif scan.readiness_score < 50 %}vs-risk{% endif %}">
+      <svg viewBox="0 0 224 128" aria-hidden="true">
+        <path d="M32 104 A80 80 0 0 1 192 104" stroke="#2a2c27" stroke-width="13" stroke-linecap="round"/>
+        {% if scan.readiness_score %}
+          <path class="vs-dial-arc" d="M32 104 A80 80 0 0 1 192 104" stroke="currentColor" stroke-width="13"
+                pathLength="100" stroke-dasharray="{{ scan.readiness_score }} 100" stroke-linecap="round"/>
+        {% endif %}
+        {% if scan.readiness_score is not None %}
+          <path class="vs-draft-marks" d="M16 104 A96 96 0 0 1 208 104" pathLength="100"
+                stroke="#adae9f" stroke-width="7" stroke-dasharray=".32 1.68"/>
+          <g transform="translate(112 104)">
+            <path class="vs-draft-pointer" data-score="{{ scan.readiness_score }}" d="M-68 0 H-102" stroke="currentColor" stroke-width="1.5"/>
+          </g>
+        {% endif %}
+      </svg>
+      <strong id="vs-score-num" aria-label="{{ score_digits }}">{% for digit in score_digits %}<span aria-hidden="true">{{ digit }}</span>{% endfor %}</strong>
+      <small>{% if scan.readiness_score is None %}Not scored{% elif scan.readiness_score >= 80 %}Launch ready{% elif scan.readiness_score >= 50 %}Needs review{% else %}High risk{% endif %}</small>
+    </div>
+    <div class="vs-chart-stats">
+      <div><b id="vs-stat-open">{{ summary_stats.open_count }}</b>Open</div>
+      <div><b id="vs-stat-fixed">{{ summary_stats.fixed_count }}</b>Fixed</div>
+      <div title="Filtered false positives"><b id="vs-stat-suppressed">{{ summary_stats.suppressed_count }}</b>Filtered FP</div>
+    </div>
+  </section>
+  <section class="vs-panel vs-result-card">
+    <header><h2>Open Severity Breakdown</h2><span>{{ summary_stats.open_count }} open</span></header>
+    <div class="vs-matrix-scroll">
+      <table class="vs-source-matrix" aria-label="Open findings by scanner source and severity">
+        <thead><tr><th scope="col">Source</th><th scope="col" aria-label="Critical">Crit</th><th scope="col">High</th><th scope="col" aria-label="Medium">Med</th><th scope="col">Low</th><th scope="col">Info</th></tr></thead>
+        <tbody>
+          {% for name, cells in matrix_rows %}
+          <tr>
+            <th scope="row">{{ name }}</th>
+            {% for n in cells %}<td{% if n %} class="vs-hit"{% endif %}>{{ n }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th>{% for n in matrix_totals %}<td{% if n %} class="vs-hit"{% endif %}>{{ n }}</td>{% endfor %}</tr></tfoot>
+      </table>
+    </div>
+    {% if not summary_stats.open_count %}<p class="text-verified text-xs text-center">No open findings</p>{% endif %}
+  </section>
+  <section class="vs-panel vs-result-card">
+    <header><h2>Readiness Trend</h2><span>History</span></header>
+    {% if history %}
+    <div class="vs-trend-scroll">
+      <div class="vs-trend">
+        <div class="vs-axis" aria-hidden="true"><span>100</span><span>50</span><span>0</span></div>
+        {% for point in history %}
+        <div class="vs-column" title="{{ point.created_at|date:'M d, Y H:i:s T' }} · {{ point.readiness_score }}/100">
+          <svg viewBox="0 0 42 150" width="42" height="150" role="img" aria-label="{{ point.created_at|date:'M d, Y H:i:s T' }} score {{ point.readiness_score }} out of 100">
+            <g transform="translate(21 144) scale(1 -1)">
+              <g class="vs-column-fill">
+                <rect x="-13" width="26" height="{{ point.readiness_score }}" fill="#e5a93c" fill-opacity=".23" transform="scale(1 1.2)"/>
+                <path d="M-13 {{ point.readiness_score }} h26" transform="scale(1 1.2)" stroke="#e5a93c" stroke-width="2"/>
+              </g>
+              <g transform="scale(1 1.2) translate(0 {{ point.readiness_score }}) scale(1 -.83333)">
+                <text y="-9" fill="#f2f0ea" text-anchor="middle">{{ point.readiness_score }}</text>
+              </g>
+            </g>
+          </svg>
+          <time datetime="{{ point.created_at|date:'c' }}">{{ point.created_at|date:"M d" }}</time>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}<p class="text-ink-muted text-sm m-auto">No scored scans yet</p>{% endif %}
+  </section>
+</div>

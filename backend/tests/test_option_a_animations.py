@@ -1,10 +1,12 @@
 import re
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.projects.models import Project
 from apps.projects.verification_service import VerificationResult
@@ -99,6 +101,7 @@ def test_landing_hero_inspection_demo_no_aurora_no_emerald_no_base_opacity0(clie
 
     # Custom editorial elements + warm natural atmospheric layers present
     assert 'id="vs-inspect-demo"' in hero
+    assert 'data-motion="satin"' in hero
     assert 'id="vs-inspect-replay"' in hero
     assert 'id="vs-inspect-fix-toggle"' in hero
     assert 'id="vs-inspect-scanline"' in hero
@@ -146,6 +149,7 @@ def test_dashboard_compact_project_rows(client, user):
     assert resp.status_code == 200
     html = resp.content.decode("utf-8")
     assert "vs-project-row" in html
+    assert 'data-motion="weave"' in html.split("vs-project-row")[0]
     assert "vs-dash-ambient" in html
     assert "vs-draft-grid" in html
     assert "RowApp" in html
@@ -163,6 +167,7 @@ def test_auth_pages_quiet_editorial_layout(client, url_name):
     assert resp.status_code == 200
     html = resp.content.decode("utf-8")
     assert "vs-input" in html
+    assert 'data-motion="glass"' in html
     assert "vs-auth-warm-glow" in html
     assert "motion-safe:animate-auth-warm" in html
     assert "animate-auth-halo" not in html
@@ -171,19 +176,28 @@ def test_auth_pages_quiet_editorial_layout(client, url_name):
 
 
 @pytest.mark.django_db
-def test_active_scan_progress_wrapper_separated_from_polled_body(client, user):
+@pytest.mark.parametrize("kind,visual", [
+    (Scan.ScanType.URL, "web"),
+    (Scan.ScanType.GITHUB, "layers"),
+    (Scan.ScanType.ZIP, "layers"),
+])
+def test_active_scan_progress_wrapper_separated_from_polled_body(client, user, kind, visual):
     client.force_login(user)
     scan = Scan.objects.create(
         user=user,
         target_url="https://active.example.com",
-        scan_type=Scan.ScanType.URL,
+        scan_type=kind,
         status=Scan.Status.RUNNING,
-        progress_stage="Running Semgrep AST",
+        progress_stage="Response" if kind == Scan.ScanType.URL else "Code checks",
     )
     page = client.get(reverse("scan_detail", args=[scan.id]))
     assert page.status_code == 200
     html = page.content.decode("utf-8")
     assert 'id="vs-scan-progress"' in html
+    assert f'data-motion="{visual}"' in html
+    assert html.count('data-state="active"') == 1
+    assert ("Code checks" in html) == (kind != Scan.ScanType.URL)
+    assert ("Site review" in html) == (kind == Scan.ScanType.URL)
     assert 'id="vs-scan-status-body"' in html
     assert "vs-scan-beam" in html
     assert "motion-safe:animate-inspect-sweep" in html
@@ -199,7 +213,23 @@ def test_active_scan_progress_wrapper_separated_from_polled_body(client, user):
     assert 'id="vs-scan-status-body"' in poll_html
     assert 'id="vs-scan-progress"' not in poll_html
     assert "vs-scan-beam" not in poll_html
+    assert 'data-motion=' not in poll_html
     assert "animate-inspect-sweep" not in poll_html
+    if kind != Scan.ScanType.URL:
+        scan.progress_stage = "Triage"
+        scan.summary_json = {"preliminary_count": 2}
+        scan.save()
+        updated = client.get(reverse("scan_status_partial", args=[scan.id])).content.decode()
+        assert 'data-preliminary="2"' in updated
+        assert "2 preliminary findings" in updated
+        scan.status = Scan.Status.COMPLETED
+        scan.summary_json = {"open_count": 2}
+        scan.save()
+        final = client.get(reverse("scan_status_partial", args=[scan.id]))
+        assert "HX-Refresh" not in final.headers
+        assert b'data-complete="true" data-preliminary="2"' in final.content
+        assert b'View results' in final.content
+        assert b'hx-trigger' not in final.content
 
 
 @pytest.mark.django_db
@@ -250,6 +280,7 @@ def test_verify_page_pop_only_on_verification_action(client, user):
     assert get_resp.status_code == 200
     get_html = re.sub(r"<!--[\s\S]*?-->", "", get_resp.content.decode("utf-8"))
     assert "vs-verify-pop-once" not in get_html
+    assert 'data-motion="flaps"' in get_html
 
     fake_ok = VerificationResult(verified=True, method="meta", detail="Matched meta tag.")
     with patch("apps.web.views.verify_project_domain", return_value=fake_ok):
@@ -257,7 +288,33 @@ def test_verify_page_pop_only_on_verification_action(client, user):
     assert post_resp.status_code == 200
     post_html = post_resp.content.decode("utf-8")
     assert "vs-verify-pop-once" in post_html
+    assert 'data-verification="verified"' in post_html
+    assert 'Start website scan' in get_html
+    assert 'Start website scan' in post_html
+    assert 'id="vs-scan-launch" hx-swap-oob="innerHTML"' in post_html
     assert 'id="vs-verify-badge-area" hx-swap-oob="outerHTML"' in post_html
+
+
+@pytest.mark.django_db
+def test_result_charts_group_open_sources_and_use_recent_history(client, user):
+    client.force_login(user)
+    project = Project.objects.create(user=user, name="Chart sample")
+    start = timezone.now() - timedelta(days=11)
+    for score in range(90, 101):
+        scan = Scan.objects.create(user=user, project=project, status=Scan.Status.COMPLETED,
+                                   readiness_score=score)
+        Scan.objects.filter(pk=scan.pk).update(created_at=start + timedelta(days=score-90))
+    for source, severity in zip(["DEP", "SLOPSQUAT", "SAST", "SECRET", "SECRET"], Finding.Severity.values):
+        Finding.objects.create(scan=scan, source=source, severity=severity, title=source)
+    Finding.objects.create(scan=scan, source="SAST", title="Fixed", status="VERIFIED_FIXED")
+    Finding.objects.create(scan=scan, source="SECRET", title="Hidden", is_suppressed_fp=True)
+    response = client.get(reverse("scan_detail", args=[scan.id]), {"severity": "HIGH"})
+    assert response.context["matrix_totals"] == [1, 1, 1, 1, 1]
+    assert dict(response.context["matrix_rows"]) == {
+        "Packages": [1, 1, 0, 0, 0], "Code": [0, 0, 1, 0, 0], "Secrets": [0, 0, 0, 1, 1],
+    }
+    assert [s.readiness_score for s in response.context["history"]] == list(range(91, 101))
+    assert response.context["score_digits"] == "100"
 
 
 @pytest.mark.django_db
@@ -274,7 +331,40 @@ def test_report_page_has_kill_switch_and_no_ambient_or_animations(client, user):
     assert resp.status_code == 200
     html = re.sub(r"<!--[\s\S]*?-->", "", resp.content.decode("utf-8"))
     assert "vs-report-page" in html
+    assert 'id="vs-severity-ring" class="vs-no-print"' in html
     assert "vs-ambient-layer" not in html
     assert "animate-inspect-sweep" not in html
     assert "animate-fade-up" not in html
     assert "animate-aurora" not in html
+
+
+@pytest.mark.django_db
+def test_first_website_scan_requires_verified_project(client, user):
+    client.force_login(user)
+    project = Project.objects.create(user=user, name="Site", website_url="https://example.com")
+    page = client.get(reverse("project_verify", args=[project.pk]))
+    assert b"Start website scan" not in page.content
+    api = reverse("project_scan_create_api", args=[project.pk])
+    with patch("apps.web.views.run_url_scan_task.delay") as enqueue:
+        blocked = client.post(api, {"scan_type": "URL"}, content_type="application/json")
+        assert blocked.status_code == 403
+        enqueue.assert_not_called()
+        assert not Scan.objects.filter(project=project).exists()
+        project.is_domain_verified = True
+        project.save()
+        response = client.post(api, {"scan_type": "URL"}, content_type="application/json")
+        assert response.status_code == 202
+        enqueue.assert_called_once_with(response.json()["id"])
+
+
+@pytest.mark.django_db
+def test_logout_uses_confirmation_and_post(client, user):
+    client.force_login(user)
+    page = client.get(reverse("dashboard"))
+    assert b'id="vs-logout-link"' in page.content
+    assert b'<dialog id="vs-logout"' in page.content
+    url = reverse("account_logout")
+    assert client.get(url).status_code == 200
+    assert "_auth_user_id" in client.session
+    assert client.post(url).status_code == 302
+    assert "_auth_user_id" not in client.session

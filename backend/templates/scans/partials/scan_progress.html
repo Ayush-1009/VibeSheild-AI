@@ -1,13 +1,18 @@
 <!-- Stable outer wrapper: inspection beam NEVER restarts on htmx polls.
-     Only #vs-scan-status-body swaps inside! When scan completes or fails, HX-Refresh removes this entire wrapper. -->
+     Only #vs-scan-status-body swaps inside! Terminal responses show results after any new finding markers. -->
 <div id="vs-scan-progress" class="vs-panel p-6 sm:p-8 space-y-6">
+  {% if scan.scan_type != "URL" %}
+    <canvas data-motion="layers" aria-hidden="true"></canvas>
+  {% else %}
+    <canvas data-motion="web" aria-hidden="true"></canvas>
+  {% endif %}
   <div class="space-y-3">
     <div class="flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="w-2 h-2 rounded-[1px] bg-brand motion-safe:animate-pulse" aria-hidden="true"></span>
         <h2 class="font-display font-bold text-lg text-ink">Inspection in progress</h2>
       </div>
-      <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Isolated container</span>
+      <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{% if scan.scan_type == "URL" %}Live website{% else %}Isolated container{% endif %}</span>
     </div>
 
     <!-- Thin amber horizontal inspection sweep (zero fake percentage; GPU translate3d only) -->

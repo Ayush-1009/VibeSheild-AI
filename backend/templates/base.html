@@ -45,12 +45,7 @@
           >Projects</a>
           <span class="hidden sm:inline-block w-px h-4 bg-border-hairline mx-1" aria-hidden="true"></span>
           <span class="hidden md:inline font-mono text-[11px] text-ink-muted truncate max-w-[160px]" title="{{ user.email|default:user.username }}">{{ user.email|default:user.username }}</span>
-          <form method="post" action="{% url 'account_logout' %}" class="inline">
-            {% csrf_token %}
-            <button type="submit" class="vs-btn-secondary px-3 py-1.5 text-xs">
-              Sign out
-            </button>
-          </form>
+          <a id="vs-logout-link" href="{% url 'account_logout' %}" class="vs-btn-secondary px-3 py-1.5 text-xs">Sign out</a>
         {% else %}
           <a href="{% url 'home' %}#workflow" class="hidden sm:inline px-2.5 py-1.5 rounded-md text-ink-secondary hover:text-ink transition-colors">Workflow</a>
           <a href="{% url 'home' %}#benchmarks" class="hidden sm:inline px-2.5 py-1.5 rounded-md text-ink-secondary hover:text-ink transition-colors">Benchmarks</a>
@@ -117,6 +112,19 @@
     {% endblock %}
   </div>
 
+  {% if user.is_authenticated %}
+    <dialog id="vs-logout" aria-labelledby="vs-logout-title" aria-describedby="vs-logout-description" class="vs-panel p-7">
+      <p class="vs-eyebrow">Session</p>
+      <h2 id="vs-logout-title" class="font-display font-bold text-xl text-ink mt-2">Sign out?</h2>
+      <p id="vs-logout-description" class="text-sm text-ink-secondary mt-2">Your saved projects and scan history remain available when you return.</p>
+      <form action="{% url 'account_logout' %}" method="post" class="flex gap-3 mt-5 pt-4 border-t border-border-hairline">
+        {% csrf_token %}
+        <button autofocus type="button" class="vs-btn-secondary px-4 py-2 text-xs">Cancel</button>
+        <button type="submit" class="vs-btn-danger px-4 py-2 text-xs text-sev-critical border-sev-critical/40">Sign out</button>
+      </form>
+    </dialog>
+  {% endif %}
+
   <!-- Neutral Copy Toast (Warm elevated surface + amber icon, NO emerald) -->
   <div id="vs-global-toast" class="vs-toast vs-no-print" data-open="false" role="status" aria-live="polite">
     <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i>
@@ -135,6 +143,7 @@
   <script nonce="{{ csp_nonce }}" src="{% static 'js/chat_drawer.js' %}"></script>
   <script nonce="{{ csp_nonce }}" src="{% static 'js/pages_ui.js' %}"></script>
   <script nonce="{{ csp_nonce }}" src="{% static 'js/inspection_demo.js' %}"></script>
+  <script nonce="{{ csp_nonce }}" src="{% static 'js/motion.js' %}"></script>
   <script nonce="{{ csp_nonce }}" defer src="https://cdn.jsdelivr.net/npm/@alpinejs/csp@3.14.8/dist/cdn.min.js" integrity="sha384-ToFwPnlRgZIoDDSatKvWLkecUR4Py5dma633TT4TVBQfs4nHKXXexI3v72xi5LnC" crossorigin="anonymous"></script>
   {% block extra_js %}{% endblock %}
 </body>

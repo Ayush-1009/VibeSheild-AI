@@ -19,7 +19,7 @@
         {% elif scan.status == "FAILED" %}
           <span class="vs-pill-critical">Failed</span>
         {% else %}
-          <span class="vs-pill-low">{{ scan.status|title }}</span>
+          <span data-scan-badge class="vs-pill-low">{{ scan.status|title }}</span>
         {% endif %}
         {% if partial_warnings %}
           <span class="vs-pill-medium">Partial Results</span>
@@ -135,74 +135,7 @@
 
   <!-- Completed Workspace -->
   {% if scan.status == "COMPLETED" %}
-    <!-- Top Analytics Row (3-card layout in warm editorial palette) -->
-    <div class="grid gap-5 lg:grid-cols-3">
-      <!-- Launch-Readiness Half-Doughnut Gauge -->
-      <div class="vs-panel p-5 sm:p-6 flex flex-col items-center justify-between">
-        <div class="w-full flex items-center justify-between mb-2">
-          <h2 class="font-display font-semibold text-sm text-ink">Launch-Readiness Score</h2>
-          <span class="font-mono text-[11px] text-ink-muted">0–100</span>
-        </div>
-        <div class="relative w-56 h-32 flex items-end justify-center">
-          <canvas
-            data-vs-gauge
-            data-score="{{ scan.readiness_score|default:0 }}"
-            data-score-target="vs-score-num"
-            aria-label="Launch-Readiness Score Gauge"
-          ></canvas>
-          <div class="absolute bottom-1 inset-x-0 text-center pointer-events-none">
-            <span id="vs-score-num" class="font-mono text-4xl font-bold tracking-tight tabular-nums text-ink">0</span>
-            <span class="font-mono text-[11px] text-ink-muted block">
-              {% if scan.readiness_score is None %}Not scored{% elif scan.readiness_score >= 80 %}Launch ready{% elif scan.readiness_score >= 50 %}Needs review{% else %}High risk{% endif %}
-            </span>
-          </div>
-        </div>
-        <div class="w-full grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-border-hairline text-center text-xs">
-          <div>
-            <p id="vs-stat-open" class="font-mono font-semibold text-ink tabular-nums">{{ summary_stats.open_count }}</p>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Open</p>
-          </div>
-          <div>
-            <p id="vs-stat-fixed" class="font-mono font-semibold text-verified tabular-nums">{{ summary_stats.fixed_count }}</p>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Fixed</p>
-          </div>
-          <div title="Findings hidden as false positives by ML triage or your manual feedback">
-            <p id="vs-stat-suppressed" class="font-mono font-semibold text-ink-secondary tabular-nums">{{ summary_stats.suppressed_count }}</p>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Filtered FP</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Open Severity Breakdown Bar Chart -->
-      <div class="vs-panel p-5 sm:p-6 flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="font-display font-semibold text-sm text-ink">Open Severity Breakdown</h2>
-          <span class="font-mono text-[11px] text-ink-muted tabular-nums">{{ summary_stats.open_count }} open</span>
-        </div>
-        <div class="relative flex-1 min-h-[168px]">
-          <canvas
-            data-vs-severity-chart
-            data-counts="{{ severity_counts_json }}"
-            aria-label="Severity Breakdown Bar Chart"
-          ></canvas>
-        </div>
-      </div>
-
-      <!-- Readiness Trend Line Chart -->
-      <div class="vs-panel p-5 sm:p-6 flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="font-display font-semibold text-sm text-ink">Readiness Trend</h2>
-          <span class="font-mono text-[11px] text-ink-muted">History</span>
-        </div>
-        <div class="relative flex-1 min-h-[168px]">
-          <canvas
-            data-vs-history-chart
-            data-points="{{ history_points_json }}"
-            aria-label="Readiness Trend Line Chart"
-          ></canvas>
-        </div>
-      </div>
-    </div>
+    {% include "scans/partials/result_charts.html" %}
 
     <!-- Sticky Filter Tabs & Dropdowns -->
     <div class="space-y-4">

@@ -12,6 +12,7 @@ import stat
 import tarfile
 import tempfile
 import zipfile
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
@@ -549,14 +550,19 @@ def scan_local_directory(
     *,
     image: str | None = None,
     cleanup_dir: bool = False,
+    on_stage: Callable[[str], None] | None = None,
 ) -> CodeAuditResult:
     """Scan an extracted local code directory in the ephemeral sandbox and clean up."""
     result = CodeAuditResult()
     try:
         result.dependencies = parse_dependency_manifests(source_dir)
+        if on_stage:
+            on_stage("Code checks")
         reports, status = run_sandbox_container(source_dir, image=image)
         result.sandbox_status = status
         if status == "completed":
+            if on_stage:
+                on_stage("Read reports")
             _validate_reports(reports)
             result.no_package_sources = bool(json.loads(reports["osv.json"]).get("no_package_sources"))
             result.findings.extend(parse_semgrep_json(reports.get("semgrep.json", ""), workspace_root=source_dir))
@@ -581,13 +587,14 @@ def scan_github_repo(
     max_mb: int = 20,
     image: str | None = None,
     transport: httpx.BaseTransport | None = None,
+    on_stage: Callable[[str], None] | None = None,
 ) -> CodeAuditResult:
     """Download public GitHub tarball to temp dir, scan offline, and delete temp dir."""
     tmp_dir = Path(tempfile.mkdtemp(prefix="vibeshield_gh_"))
     result = CodeAuditResult()
     try:
         download_github_tarball(repo_url, tmp_dir, max_mb=max_mb, transport=transport)
-        inner = scan_local_directory(tmp_dir, image=image, cleanup_dir=False)
+        inner = scan_local_directory(tmp_dir, image=image, cleanup_dir=False, on_stage=on_stage)
         result.findings = inner.findings
         result.dependencies = inner.dependencies
         result.sandbox_status = inner.sandbox_status
@@ -608,13 +615,14 @@ def scan_zip_file(
     max_mb: int = 50,
     image: str | None = None,
     delete_zip: bool = True,
+    on_stage: Callable[[str], None] | None = None,
 ) -> CodeAuditResult:
     """Extract uploaded ZIP safely, scan offline, and delete all temp files."""
     tmp_dir = Path(tempfile.mkdtemp(prefix="vibeshield_zip_"))
     result = CodeAuditResult()
     try:
         safe_extract_zip(zip_path, tmp_dir, max_uncompressed_mb=max_mb * 4)
-        inner = scan_local_directory(tmp_dir, image=image, cleanup_dir=False)
+        inner = scan_local_directory(tmp_dir, image=image, cleanup_dir=False, on_stage=on_stage)
         result.findings = inner.findings
         result.dependencies = inner.dependencies
         result.sandbox_status = inner.sandbox_status

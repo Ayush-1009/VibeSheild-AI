@@ -1,4 +1,5 @@
 import logging
+from functools import partial
 from pathlib import Path
 
 from celery import shared_task
@@ -19,6 +20,11 @@ MAX_AUTO_REMEDIATIONS_USER = 15
 MAX_AUTO_REMEDIATIONS_GUEST = 1
 
 
+def _report_stage(scan: Scan, stage: str) -> None:
+    scan.progress_stage = stage
+    scan.save(update_fields=["progress_stage", "updated_at"])
+
+
 def _enrich_with_ai(raw_findings: list[dict], *, is_guest: bool, scan: Scan | None = None) -> list[dict]:
     """Run ML false-positive triage and RAG-grounded remediation safely (fails open)."""
     if not raw_findings:
@@ -27,7 +33,8 @@ def _enrich_with_ai(raw_findings: list[dict], *, is_guest: bool, scan: Scan | No
     # 1. Batch ML triage
     if scan is not None:
         scan.progress_stage = "Triage"
-        scan.save(update_fields=["progress_stage", "updated_at"])
+        scan.summary_json = {**(scan.summary_json or {}), "preliminary_count": len(raw_findings)}
+        scan.save(update_fields=["progress_stage", "summary_json", "updated_at"])
 
     triage_input = [
         {
@@ -128,6 +135,7 @@ def _persist_findings_and_score(
 
     score = compute_readiness_score(raw_findings)
     summary = dict(scan.summary_json or {})
+    summary.pop("preliminary_count", None)
     summary.update(summarize_findings(raw_findings))
     summary.update(extra_summary)
 
@@ -159,10 +167,10 @@ def run_url_scan_task(scan_id: str) -> dict:
         logger.warning("run_url_scan_task skipped: scan %s not found", scan_id)
         return {"scan_id": str(scan_id), "status": "MISSING"}
     scan.status = Scan.Status.RUNNING
-    scan.progress_stage = "Headers & CSP"
+    scan.progress_stage = "Connect"
     scan.save(update_fields=["status", "progress_stage", "updated_at"])
 
-    audit = scan_live_url(scan.target_url)
+    audit = scan_live_url(scan.target_url, on_stage=partial(_report_stage, scan))
     if audit.error:
         scan.status = Scan.Status.FAILED
         scan.progress_stage = "Failed"
@@ -195,15 +203,15 @@ def run_code_scan_task(scan_id: str, zip_path: str | None = None) -> dict:
             Path(zip_path).unlink(missing_ok=True)
         return {"scan_id": str(scan_id), "status": "MISSING"}
     scan.status = Scan.Status.RUNNING
-    scan.progress_stage = "Semgrep AST"
+    scan.progress_stage = "Prepare"
     scan.readiness_score = None
     scan.save(update_fields=["status", "progress_stage", "readiness_score", "updated_at"])
 
     max_mb = settings.GUEST_MAX_REPO_MB if scan.is_guest else settings.USER_MAX_REPO_MB
     if zip_path:
-        audit = scan_zip_file(Path(zip_path), max_mb=max_mb, delete_zip=True)
+        audit = scan_zip_file(Path(zip_path), max_mb=max_mb, delete_zip=True, on_stage=partial(_report_stage, scan))
     else:
-        audit = scan_github_repo(scan.target_url, max_mb=max_mb)
+        audit = scan_github_repo(scan.target_url, max_mb=max_mb, on_stage=partial(_report_stage, scan))
 
     if audit.error or audit.sandbox_status != "completed":
         audit.error = audit.error or "Incomplete sandbox scan."

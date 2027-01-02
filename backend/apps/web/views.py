@@ -969,6 +969,8 @@ def project_scan_create_api(request, pk: int):
     if scan_type == Scan.ScanType.URL:
         if not project.website_url:
             return JsonResponse({"error": "Project has no website_url configured."}, status=400)
+        if not project.is_domain_verified:
+            return JsonResponse({"detail": "Verify domain ownership before scanning."}, status=403)
         target_url = project.website_url
     else:
         if not project.github_repo_url:
@@ -1185,26 +1187,20 @@ def _detect_partial_warnings(scan: Scan) -> list[str]:
 
 
 def _build_stage_ticks(scan: Scan) -> list[dict]:
-    stages = [
-        ("Headers & CSP", "Checking HTTPS, headers, CORS, and cookies"),
-        ("Semgrep AST", "Scanning source patterns for vibe-coding flaws"),
-        ("Secret Entropy", "Detecting and masking exposed credentials"),
-        ("Slopsquatting", "Inspecting dependency manifests"),
-        ("Triage", "Scoring findings with ML models"),
-    ]
-    current = (scan.progress_stage or "").lower()
-    active_idx = 0
-    if scan.status == Scan.Status.COMPLETED:
-        active_idx = len(stages)
-    elif "semgrep" in current or "ast" in current:
-        active_idx = 1
-    elif "secret" in current:
-        active_idx = 2
-    elif "slop" in current or "dep" in current:
-        active_idx = 3
-    elif "triage" in current:
-        active_idx = 4
-
+    if scan.scan_type == Scan.ScanType.URL:
+        stages = [
+            ("Connect", "Fetch the page and follow allowed redirects"),
+            ("Response", "Review headers, cookies and CORS"),
+            ("Site review", "Check public resources and site reputation"),
+        ]
+    else:
+        stages = [
+            ("Prepare", "Extract archive and read package manifests"),
+            ("Code checks", "Source, secrets and dependencies"),
+            ("Read reports", "Validate and combine scanner results"),
+        ]
+    stages += [("Triage", "Review potential false positives"), ("Generating Fixes", "Prepare repair guidance")]
+    active_idx = next((i for i, (label, _) in enumerate(stages) if label == scan.progress_stage), -1)
     result = []
     for i, (label, desc) in enumerate(stages):
         if scan.status == Scan.Status.COMPLETED or i < active_idx:
@@ -1251,44 +1247,46 @@ def _filter_findings(scan: Scan, query_params) -> tuple[list[dict], dict]:
     return items, filters
 
 
+def _result_charts(scan, rows, stats):
+    """Build the scan-wide matrix independently of the findings list filters."""
+    if scan.status != Scan.Status.COMPLETED:
+        return {}
+    levels = Finding.Severity.values
+    groups = {"DEP": "Packages", "SLOPSQUAT": "Packages", "SAST": "Code",
+              "SECRET": "Secrets", "URL": "Web"}
+    labels = ["Web"] if scan.scan_type == Scan.ScanType.URL else ["Packages", "Code", "Secrets"]
+    counts = {label: [0] * len(levels) for label in labels}
+    for row in rows:
+        if row["is_suppressed_fp"] or row["status"] != Finding.Status.OPEN:
+            continue
+        if row["severity"] in levels:
+            label = groups.get(row["source"], "Other")
+            counts.setdefault(label, [0] * len(levels))[levels.index(row["severity"])] += 1
+
+    recent = [scan] if scan.readiness_score is not None else []
+    if scan.project_id:
+        recent = list(Scan.objects.filter(
+            project_id=scan.project_id, user_id=scan.user_id,
+            status=Scan.Status.COMPLETED, readiness_score__isnull=False,
+        ).only("created_at", "readiness_score").order_by("-created_at", "-pk")[:10])
+        recent.reverse()
+    return {
+        "matrix_rows": counts.items(),
+        "matrix_totals": [stats["by_severity"][level] for level in levels],
+        "score_digits": str(scan.readiness_score) if scan.readiness_score is not None else "—",
+        "history": recent,
+    }
+
+
 @require_GET
 def scan_detail_view(request, pk):
     """Render Stage 1 Scan Detail & Guided Fix Workspace."""
     scan = _get_accessible_scan_or_404(request, pk)
-    all_raw = list(scan.findings.all())
-    summary_stats = summarize_findings(
-        [
-            {
-                "severity": f.severity,
-                "source": f.source,
-                "status": f.status,
-                "is_suppressed_fp": f.is_suppressed_fp,
-            }
-            for f in all_raw
-        ]
-    )
+    all_raw = list(scan.findings.values("severity", "source", "status", "is_suppressed_fp"))
+    summary_stats = summarize_findings(all_raw)
     findings, filters = _filter_findings(scan, request.GET)
     finding_clusters = cluster_findings(findings)
     partial_warnings = _detect_partial_warnings(scan)
-
-    # Historical score points for Chart.js line chart
-    history_points = []
-    if scan.project_id:
-        recent = list(
-            Scan.objects.filter(
-                project=scan.project,
-                user=scan.user,
-                status=Scan.Status.COMPLETED,
-                readiness_score__isnull=False,
-            )
-            .order_by("created_at")[:10]
-        )
-        history_points = [
-            {"label": s.created_at.strftime("%b %d"), "score": int(s.readiness_score or 0)}
-            for s in recent
-        ]
-    elif scan.readiness_score is not None:
-        history_points = [{"label": scan.created_at.strftime("%b %d"), "score": int(scan.readiness_score)}]
 
     return render(
         request,
@@ -1301,8 +1299,7 @@ def scan_detail_view(request, pk):
             "total_occurrences": len(findings),
             "filters": filters,
             "summary_stats": summary_stats,
-            "severity_counts_json": json.dumps(summary_stats["by_severity"]),
-            "history_points_json": json.dumps(history_points),
+            **_result_charts(scan, all_raw, summary_stats),
             "partial_warnings": partial_warnings,
             "stage_ticks": _build_stage_ticks(scan),
             "guest_locked": bool((scan.summary_json or {}).get("chat_locked")) and not request.user.is_authenticated,
@@ -1325,7 +1322,10 @@ def scan_status_partial(request, pk):
             "stage_ticks": _build_stage_ticks(scan),
         },
     )
-    if scan.status in {Scan.Status.COMPLETED, Scan.Status.FAILED}:
+    if scan.status == Scan.Status.FAILED or (
+        scan.status == Scan.Status.COMPLETED and
+        (scan.scan_type == Scan.ScanType.URL or not scan.summary_json.get("open_count"))
+    ):
         resp["HX-Refresh"] = "true"
     return resp
 
@@ -1400,7 +1400,7 @@ def finding_feedback_partial(request, pk, finding_id: int):
             "can_feedback": True,
             "just_updated": label,
             "oob_stats": new_stats,
-            "oob_score": new_score,
+            **_result_charts(scan, all_rows, new_stats),
             "auto_expand_snippet": True,
         },
     )
@@ -1501,7 +1501,7 @@ def finding_reverify_partial(request, pk, finding_id: int):
             "can_feedback": True,
             "reverify_note": reverify_note,
             "oob_stats": oob_stats,
-            "oob_score": oob_score,
+            **(_result_charts(scan, all_rows, oob_stats) if score_changed else {}),
             "auto_expand_snippet": True,
         },
     )

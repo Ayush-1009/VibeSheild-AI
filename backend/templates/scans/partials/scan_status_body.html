@@ -1,19 +1,33 @@
 <div
   id="vs-scan-status-body"
+  {% if scan.status == "RUNNING" and scan.summary_json.preliminary_count %}
+    data-preliminary="{{ scan.summary_json.preliminary_count }}"
+  {% endif %}
+  {% if scan.status == "COMPLETED" %}
+    data-complete="true" data-preliminary="{{ scan.summary_json.open_count|default:0 }}"
+  {% endif %}
   class="space-y-4"
   {% if scan.status == "PENDING" or scan.status == "RUNNING" %}
     hx-get="{% url 'scan_status_partial' scan.id %}"
-    hx-trigger="every 2.5s"
+    hx-trigger="every 1s"
     hx-swap="outerHTML"
   {% endif %}
 >
-  <p class="font-mono text-xs text-ink-secondary">
+  {% if scan.status == "COMPLETED" %}
+    <a class="vs-btn-primary px-4 py-2 text-sm" href="{% url 'scan_detail' scan.id %}">
+      View results · {{ scan.summary_json.open_count }} open finding{{ scan.summary_json.open_count|pluralize }}
+    </a>
+  {% else %}
+  <p class="font-mono text-xs text-ink-secondary" role="status">
     Active stage: <span class="text-ink">{{ scan.progress_stage|default:"Queued" }}</span>
+    {% if scan.status == "RUNNING" and scan.summary_json.preliminary_count %}
+      · {{ scan.summary_json.preliminary_count }} preliminary finding{{ scan.summary_json.preliminary_count|pluralize }}
+    {% endif %}
   </p>
 
   <ol class="grid gap-0 sm:grid-cols-5 border border-border-hairline rounded-[8px] divide-y sm:divide-y-0 sm:divide-x divide-border-hairline overflow-hidden bg-canvas">
     {% for tick in stage_ticks %}
-      <li class="p-3 text-xs transition-opacity {% if tick.state == 'done' %}text-emerald-300 bg-verified/5{% elif tick.state == 'active' %}text-ink bg-brand-soft{% else %}text-ink-muted opacity-65{% endif %}">
+      <li data-state="{{ tick.state }}" class="p-3 text-xs transition-opacity {% if tick.state == 'done' %}text-emerald-300 bg-verified/5{% elif tick.state == 'active' %}text-ink bg-brand-soft{% else %}text-ink-muted opacity-65{% endif %}">
         <div class="flex items-center gap-1.5 font-mono text-[11px] font-medium">
           {% if tick.state == "done" %}
             <i data-lucide="check" class="w-3.5 h-3.5 shrink-0 text-verified"></i>
@@ -28,4 +42,5 @@
       </li>
     {% endfor %}
   </ol>
+  {% endif %}
 </div>

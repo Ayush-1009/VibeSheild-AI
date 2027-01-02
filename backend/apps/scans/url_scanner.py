@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlparse
 
@@ -459,6 +460,7 @@ def scan_live_url(
     inspect_js_bundles: bool = True,
     max_js_bundles: int = 5,
     safe_browsing_api_key: str | None = None,
+    on_stage: Callable[[str], None] | None = None,
 ) -> UrlAuditResult:
     """Run an SSRF-guarded Live URL Posture Audit and return redacted findings."""
     result = UrlAuditResult(target_url=target_url)
@@ -481,6 +483,8 @@ def scan_live_url(
         return result
 
     result.checks_run["homepage"] = f"http_{response.status_code}"
+    if on_stage:
+        on_stage("Response")
     result.findings.extend(_check_headers_and_cookies(response, target_url))
     result.checks_run["headers_csp_cookies"] = "completed"
 
@@ -520,6 +524,8 @@ def scan_live_url(
         )
     result.checks_run["cors_reflection"] = "completed"
 
+    if on_stage:
+        on_stage("Site review")
     parsed = urlparse(target_url)
     origin = f"{parsed.scheme}://{parsed.netloc}"
 
