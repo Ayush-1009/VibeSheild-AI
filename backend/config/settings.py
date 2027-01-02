@@ -10,7 +10,15 @@ load_dotenv(BASE_DIR.parent / ".env")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "0") == "1"
 
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or (
+def _credential(name, file_path, default=""):
+    value = os.getenv(name)
+    if value:
+        return value
+    path = Path(file_path)
+    return path.read_text().strip() if path.is_file() else default
+
+
+SECRET_KEY = _credential("DJANGO_SECRET_KEY", "/run/django/key") or (
     "django-insecure-vibeshield-dev-only-change-in-production"
     if DEBUG
     else ""
@@ -107,7 +115,7 @@ else:
             "ENGINE": "django.db.backends.postgresql",
             "NAME": os.getenv("POSTGRES_DB", "vibeshield"),
             "USER": os.getenv("POSTGRES_USER", "vibeshield"),
-            "PASSWORD": os.getenv("POSTGRES_PASSWORD", "vibeshield_dev_only_pw"),
+            "PASSWORD": _credential("POSTGRES_PASSWORD", "/run/postgres/password", "vibeshield_dev_only_pw"),
             "HOST": os.getenv("POSTGRES_HOST", "db"),
             "PORT": os.getenv("POSTGRES_PORT", "5432"),
         }
@@ -212,7 +220,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = Path(os.getenv("STATIC_ROOT", BASE_DIR / "staticfiles"))
 _built_static = BASE_DIR / "static_built"
 _local_static = BASE_DIR.parent / "frontend" / "static"
 STATICFILES_DIRS = [p for p in (_built_static, _local_static) if p.exists()]
@@ -221,7 +229,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # VibeShield AI operational settings
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://ai_service:8001")
-INTERNAL_SERVICE_KEY = os.getenv("INTERNAL_SERVICE_KEY", "")
+INTERNAL_SERVICE_KEY = _credential("INTERNAL_SERVICE_KEY", "/run/internal/key")
 SCANNER_IMAGE = os.getenv("SCANNER_IMAGE", "vibeshield-scanner:latest")
 GUEST_MAX_REPO_MB = int(os.getenv("GUEST_MAX_REPO_MB", "20"))
 USER_MAX_REPO_MB = int(os.getenv("USER_MAX_REPO_MB", "50"))
