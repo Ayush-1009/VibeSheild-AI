@@ -83,6 +83,7 @@ def seed():
                 raise RuntimeError("No OWASP sheets found")
             os.environ["OWASP_DIR"] = folder
             import ingest_owasp_rag
+            print("Indexing OWASP sheets on CPU. The first run may take several minutes.")
             if ingest_owasp_rag.main():
                 raise RuntimeError("OWASP ingestion failed")
         db.execute("INSERT INTO vibeshield_seed SELECT %s, count(*) FROM owasp_knowledge_chunks "
@@ -94,9 +95,13 @@ if __name__ == "__main__":
         if not os.getenv(key):
             os.environ[key] = Path(path).read_text().strip()
     models = Path(os.environ["ML_ARTIFACTS_DIR"])
+    expected = {"creddata_secrets_model.joblib", "cvefixes_triage_model.joblib", "slopsquatting_model.joblib"}
     for line in (models / "SHA256SUMS").read_text().splitlines():
         checksum, filename = line.split()
+        expected.remove(filename)
         if digest(models / filename) != checksum:
             raise RuntimeError(f"Invalid ML artifact: {filename}")
+    if expected:
+        raise RuntimeError(f"Missing model checksums: {sorted(expected)}")
     seed()
     os.execvp("uvicorn", ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"])

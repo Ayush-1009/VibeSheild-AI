@@ -37,7 +37,7 @@ async def lifespan(app: FastAPI):
     registry = MLModelRegistry(artifacts_dir)
     app.state.model_load_status = registry.load_all()
     app.state.ml_registry = registry
-    app.state.models_loaded = registry.is_loaded
+    app.state.models_loaded = all(app.state.model_load_status.values())
     app.state.rag_service = OwaspRagService()
     yield
 

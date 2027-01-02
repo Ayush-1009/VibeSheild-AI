@@ -102,52 +102,36 @@ Raw Semgrep CE missed the hardcoded API credentials (`07`, `08`) and unregistere
 
 ## Quick Start (Docker Compose)
 
-### Prerequisites
-- Docker Desktop (with WSL2 backend on Windows)
-- Node.js 18+ (only if rebuilding Tailwind CSS v4)
+Use Docker Desktop with Linux containers on x86-64, or Docker Engine with a current Docker Compose v2+ plugin. Windows users can use the WSL2 backend. Internet access is needed for the first build, model downloads and browser libraries. No host Python, Node, prebuilt scanner, or `.env` file is required.
 
-### 1. Configure Environment
-```powershell
-Copy-Item .env.example .env
-# Generate local secrets for DJANGO_SECRET_KEY, POSTGRES_PASSWORD, INTERNAL_SERVICE_KEY
-# Optional LLM keys (falls back cleanly to deterministic OWASP-RAG guidance if unset):
-#   GEMINI_API_KEY=...
-#   GROQ_API_KEY=...
-# Optional GitHub OAuth:
-#   GITHUB_CLIENT_ID=...
-#   GITHUB_CLIENT_SECRET=...
+```sh
+git clone https://github.com/Ayush-1009/VibeSheild-AI.git
+cd VibeSheild-AI
+docker compose up --build
 ```
 
-### 2. Build the Ephemeral Scanner Sandbox Image
-```powershell
-docker build --build-arg OSV_REFRESH=$(Get-Date -Format yyyyMMdd) -t vibeshield-scanner:latest ./scanner_sandbox
-```
+Open **https://localhost:8000** after the web service starts. The development certificate is self-signed. The first start can take several minutes to download dependencies and build the OWASP index. Use `docker compose logs -f ai_service` in a second terminal to follow it. The setup container should exit with code 0. Use `docker compose ps` and **http://localhost:8001/health** to check the long-running services and the three model statuses.
 
-The scanner build checks the Go 1.27.5 toolchain archive against the official SHA-256 digest, builds Gitleaks 8.30.1 with updated libraries and OSV-Scanner 2.8.1 from Go modules, and verifies both module trees. The compiler stays in the build stage. It downloads npm and PyPI advisories and checks both against known vulnerable versions. Standalone Docker scans use that snapshot, so rebuild before it reaches seven days old.
+### What Compose provisions
 
-### 3. Start All Services
-```powershell
-docker compose up --build -d
-docker compose ps
-```
-Open **https://localhost:8000** (Django app) and **http://localhost:8001/health** (FastAPI AI microservice).
+- The setup container compiles Tailwind from the committed templates and frontend sources with the locked Node dependencies. Run `docker compose up --build` again after styling changes.
+- New installations generate separate database, session-signing and internal API credentials in persistent Docker volumes. Keep these volumes with the data. Changing the database password in a config file alone cannot rotate an initialized database password.
+- The scanner is built with the other services. Django and Celery share the upload directory. Only scan projects and websites you have permission to test.
+- The AI service verifies the three fitted classifiers in `ml/bundled` before loading them. Raw training data and local experiments stay outside Git. First startup downloads the pinned MiniLM model and OWASP archive, verifies checksums and indexes 146 sheets. Subsequent starts reuse the model cache and database index. If a download fails, check connectivity to Hugging Face and GitHub and retry. Do not disable checksum checks.
+- Stop with Ctrl+C or `docker compose down`. Keep named volumes to retain accounts, projects and the index.
 
-The local web service generates a self-signed certificate in the local_tls volume. Browsers may warn about it. For public deployment provide a trusted certificate chain at /tls/cert.pem and its private key at /tls/key.pem, disable LOCAL_TLS, and set the public hostname and HTTPS origins in .env. Update GitHub OAuth callbacks to HTTPS if configured. Code changes require restarting the affected services.
+### Optional integrations
+
+To configure a new installation, copy `.env.example` to `.env` and fill in only the settings you need. Keep existing installation secrets and never commit `.env`. Email/password accounts work locally. The default email backend prints messages in web logs. GitHub sign-in needs a GitHub OAuth client and callback at `https://localhost:8000/accounts/github/login/callback/`. Live website scans require a domain you control.
+
+The local classifiers and OWASP guidance work without a hosted provider. For generative chat, configure `GEMINI_API_KEY`, `GROQ_API_KEY` or a running Ollama model with `ENABLE_OLLAMA_FALLBACK=1`. Safe Browsing needs its own API key. For a second stack, choose a separate project name and override `WEB_HOST_PORT`, `AI_HOST_PORT`, `REDIS_HOST_PORT`, `POSTGRES_HOST_PORT` and `SCANNER_IMAGE`.
 
 Only the network-isolated scanner_broker has Docker daemon access. Treat this service as host-privileged. It accepts plain file archives over a private Unix socket and controls the image, mounts, command and resource limits. Keep the Docker host dedicated to scanning in production.
 
 The osv_refresh service checks hourly and refreshes npm and PyPI databases after 24 hours using synthetic manifests. Scanners read the shared cache without network access. A failed refresh preserves the previous database. Scans stop if it exceeds seven days. Inspect docker compose logs osv_refresh if this happens. Unsupported ecosystems may require additional offline databases. A repository without supported manifests cannot verify a dependency fix.
 
-### 4. Rebuild Tailwind CSS v4 (After Style Changes)
-```powershell
-cd frontend
-npm install
-npm run build:css
-cd ..
-docker compose restart web
-```
+### Run tests after the stack is ready
 
-### 5. Run Tests & Benchmarks
 ```powershell
 # Django + security + UI + Option A + Phase 7 test suite (against real Postgres 16)
 docker compose -f docker-compose.yml -f compose.tests.yml build web ai_service
@@ -170,9 +154,9 @@ python benchmarks/run_benchmarks.py
 ├── ai_service/         # FastAPI inference, pgvector RAG, LiteLLM gateway, SSE chat
 ├── scanner_sandbox/    # --network none Dockerfile (Semgrep CE, Gitleaks, OSV-Scanner)
 ├── frontend/           # Tailwind CSS v4 source (src/input.css) + static JS/CSS
-├── ml/                 # Data scripts, EDA plots (21 PNGs), trained .joblib artifacts
+├── ml/                 # Data scripts, EDA plots, bundled classifiers and checksums
 ├── benchmarks/         # 10-pair Vibe-Code Eval Suite + run_benchmarks.py + results
-└── docker-compose.yml  # Full 6-service stack
+└── docker-compose.yml  # Local Docker stack
 ```
 
 ---

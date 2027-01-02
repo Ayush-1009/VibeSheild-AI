@@ -10,6 +10,7 @@ load_dotenv(BASE_DIR.parent / ".env")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "0") == "1"
 
+
 def _credential(name, file_path, default=""):
     value = os.getenv(name)
     if value:

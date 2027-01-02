@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -25,12 +26,16 @@ class OwaspRagService:
         import psycopg
         from pgvector.psycopg import register_vector
 
+        password = os.getenv("POSTGRES_PASSWORD")
+        password_file = Path("/run/postgres/password")
+        if not password and password_file.is_file():
+            password = password_file.read_text().strip()
         conn = psycopg.connect(
             host=os.getenv("POSTGRES_HOST", "db"),
             port=int(os.getenv("POSTGRES_PORT", "5432")),
             dbname=os.getenv("POSTGRES_DB", "vibeshield"),
             user=os.getenv("POSTGRES_USER", "vibeshield"),
-            password=os.getenv("POSTGRES_PASSWORD", ""),
+            password=password,
             connect_timeout=5,
         )
         register_vector(conn)
