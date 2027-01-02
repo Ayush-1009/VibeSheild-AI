@@ -65,10 +65,29 @@
       {% endif %}
 
       {% if scan.status == "COMPLETED" %}
-        <a href="{% url 'scan_report' scan.id %}" class="vs-btn-primary px-3 py-1.5 text-xs">
+        {% url 'scan_report' scan.id as report_url %}
+        <a href="{{ report_url }}" id="vs-report-link" aria-haspopup="dialog" aria-controls="vs-report-choice" class="vs-btn-primary px-3 py-1.5 text-xs">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
           Printable report
         </a>
+        <dialog id="vs-report-choice" aria-labelledby="vs-report-heading" class="vs-panel vs-confirm-dialog p-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h2 id="vs-report-heading" class="font-display font-bold text-lg">Choose a report</h2>
+            <button type="button" class="vs-btn-secondary p-2" aria-label="Close report chooser">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid gap-3">
+            <a href="{{ report_url }}?format=detailed" class="block rounded-[8px] border border-brand/40 hover:border-brand p-4">
+              <strong class="flex items-center gap-2 text-sm"><i data-lucide="file-text" class="w-4 h-4 text-brand"></i>Detailed security report</strong>
+              <p class="mt-2 text-xs text-ink-secondary">Review evidence, affected locations and full fix prompts for each issue.</p>
+            </a>
+            <a href="{{ report_url }}?format=summary" class="block rounded-[8px] border border-border-interactive hover:border-brand p-4">
+              <strong class="flex items-center gap-2 text-sm"><i data-lucide="list-checks" class="w-4 h-4 text-brand"></i>Executive summary</strong>
+              <p class="mt-2 text-xs text-ink-secondary">Share the score breakdown and a short action list for open issues.</p>
+            </a>
+          </div>
+        </dialog>
       {% endif %}
     </div>
   </div>

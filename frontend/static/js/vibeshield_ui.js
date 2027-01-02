@@ -228,14 +228,17 @@
     });
   }
 
-  const logout = document.getElementById("vs-logout");
-  if (logout?.showModal) {
-    document.getElementById("vs-logout-link")?.addEventListener("click", (event) => {
+  function bindDialog(linkId, dialogId) {
+    const dialog = document.getElementById(dialogId);
+    if (!dialog?.showModal) return;
+    document.getElementById(linkId)?.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      logout.showModal();
+      dialog.showModal();
     });
   }
+  bindDialog("vs-logout-link", "vs-logout");
+  bindDialog("vs-report-link", "vs-report-choice");
   document.querySelectorAll(".vs-confirm-dialog").forEach((dialog) => {
     dialog.querySelector('button[type="button"]')?.addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (event) => {

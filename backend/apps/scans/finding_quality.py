@@ -91,6 +91,7 @@ _SEVERITY_RANK = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "INFO": 4}
 # Centralized rule -> (plain_english_impact, technical_hint, tool_hint, fix_instruction)
 _RULE_CATALOG: dict[str, dict[str, str]] = {
     "vibeshield-js-innerhtml-assignment": {
+        "action": "Display untrusted content as plain text or sanitize it before rendering.",
         "title": "JS innerHTML Assignment",
         "plain_english": (
             "Text is being placed on the page in a way that can run it as code. If any of it comes "
@@ -109,6 +110,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         ),
     },
     "vibeshield-cors-wildcard-credentials": {
+        "action": "Allow only trusted websites to make authenticated requests.",
         "title": "Wildcard CORS With Credentials",
         "plain_english": (
             "Your sharing settings contradict each other. Browsers currently block this, "
@@ -125,6 +127,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         ),
     },
     "vibeshield-cors-reflected-origin-credentials": {
+        "action": "Check each requesting website against a list of trusted origins.",
         "title": "Permissive CORS With Credentials",
         "plain_english": (
             "Your server tells browsers that any other website may send logged-in requests to it. "
@@ -142,6 +145,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         ),
     },
     "vibeshield-python-cors-allow-all-credentials": {
+        "action": "Limit authenticated requests to explicitly trusted websites.",
         "title": "Permissive CORS With Credentials",
         "plain_english": (
             "Your server tells browsers that any other website may send logged-in requests to it. "
@@ -159,6 +163,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         ),
     },
     "vibeshield-supabase-service-role-frontend": {
+        "action": "Rotate the exposed key and move privileged operations to the server.",
         "title": "Exposed Supabase service_role Key",
         "plain_english": (
             "Your database's master key is in code that visitors' browsers can download. Anyone who "
@@ -177,6 +182,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         ),
     },
     "vibeshield-django-missing-owner-filter": {
+        "action": "Check that each record belongs to the signed-in user before granting access.",
         "title": "Missing IDOR Ownership Check",
         "plain_english": (
             "This code looks up a record by its number, and we couldn't see a check for who owns it. "
@@ -195,6 +201,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         ),
     },
     "vibeshield-python-debug-true": {
+        "action": "Turn off debug mode in production and verify that errors hide internal details.",
         "title": "Debug Mode Enabled",
         "plain_english": (
             "Troubleshooting mode is switched on. On a live website, an error could show visitors your "
@@ -213,6 +220,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
     },
     # URL scanner rules
     "url-missing-csp": {
+        "action": "Define which sources the browser may load.",
         "title": "Missing CSP",
         "plain_english": (
             "Your website does not give browsers a list of trusted places to load code from. "
@@ -285,6 +293,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         "fix": "Enable TLS/HTTPS on your host and permanently redirect all `http://` traffic to `https://`.",
     },
     "url-missing-hsts": {
+        "action": "Require HTTPS for future visits once secure access is confirmed.",
         "title": "Missing HSTS",
         "plain_english": (
             "Your site does not tell browsers to always insist on a secure, encrypted connection. "
@@ -296,6 +305,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         "fix": "Add `Strict-Transport-Security: max-age=31536000; includeSubDomains` to HTTPS responses.",
     },
     "url-missing-xfo": {
+        "action": "Restrict which websites can embed this page.",
         "title": "Missing Framing Protection",
         "plain_english": (
             "Other websites could place your app invisibly inside their own page to trick users into clicking buttons they never meant to press. "
@@ -306,6 +316,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         "fix": "Add `X-Frame-Options: DENY` and/or CSP `frame-ancestors 'none'` (unless framing is intentionally needed).",
     },
     "url-missing-nosniff": {
+        "action": "Tell browsers to respect the declared file type.",
         "title": "Missing nosniff Header",
         "plain_english": (
             "Browsers are allowed to guess what type of file your server sent instead of following the label. "
@@ -317,6 +328,7 @@ _RULE_CATALOG: dict[str, dict[str, str]] = {
         "fix": "Set `X-Content-Type-Options: nosniff` on all HTTP responses.",
     },
     "url-missing-referrer-policy": {
+        "action": "Limit URL details sent to other websites.",
         "title": "Missing Referrer Policy",
         "plain_english": (
             "When users click a link leaving your app, the browser may share the full page address with the other website. "
@@ -581,6 +593,19 @@ def recommend_best_tool(source: str, rule_id: str = "", cwe_id: str = "", title:
     if any(k in f"{title} {cwe_id} {rule_id}".lower() for k in ("idor", "639", "auth", "cors", "csrf")):
         return "Cursor / Claude Code (Multi-file refactor)"
     return "Lovable / Bolt (Targeted fix prompt)"
+
+
+def report_action(rule_id: str, source: str) -> str:
+    """Use the curated rule guidance without embedding evidence or AI prompts."""
+    rule = _RULE_CATALOG.get(_normalize_rule_slug(rule_id))
+    if rule:
+        return rule.get("action", rule["fix"]).replace("`", "")
+    return {
+        "DEP": "Review the affected dependency and test a patched version.",
+        "SECRET": "Check whether the credential is active and rotate it if exposed.",
+        "SLOPSQUAT": "Confirm the package name and publisher before installation.",
+        "URL": "Review the affected page and verify the change with another website scan.",
+    }.get(source, "Review the affected code in the detailed report and re-verify the fix.")
 
 
 def build_unified_fix_prompt(

@@ -1,0 +1,143 @@
+.report {
+  --line: var(--color-border-hairline);
+  --muted: var(--color-ink-secondary);
+  --paper: var(--color-surface);
+  --accent: var(--color-brand);
+  max-width: 960px;
+  margin: auto;
+  padding: 28px 20px 56px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.report-tools, .report-line, .report-labels, .report-stats, .report-brand strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.report-tools { margin-bottom: 32px; }
+.report-tools a:first-child { margin-right: auto; }
+.report-line, .report-labels, .report-location, .report h4, .report-overview, .report-stats {
+  color: var(--muted);
+  font: 500 12px/1.5 var(--font-mono);
+}
+.report-line { justify-content: space-between; margin-top: 5px; }
+.report h1, .report h2, .report h3, .report-brand strong {
+  color: var(--color-ink);
+  font: 800 21px/1.25 var(--font-display);
+  letter-spacing: -.035em;
+}
+.report-brand { border-bottom: 2px solid var(--color-ink); padding-bottom: 14px; }
+.report-brand span, .report h4, .report-overview h2, .report-score span {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.report h1 { font-size: 32px; margin: 22px 0 10px; }
+.report h3 { font-size: 17px; margin-bottom: 5px; }
+.report h4 { font-size: 11px; margin: 10px 0 4px; }
+.report-overview {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: center;
+  padding: 20px 0;
+  margin-top: 20px;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+.report-score { text-align: center; border-right: 1px solid var(--line); }
+.report-gauge { width: 78%; max-width: 190px; margin: 0 auto 6px; }
+.report-severity {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 18px;
+  padding: 0 28px;
+}
+.report-overview h2 { font: inherit; color: inherit; }
+.report-bars { grid-column: 1; width: 100%; max-height: 190px; }
+.report-severity #vs-severity-ring { grid-column: 2; grid-row: 1 / 3; }
+.report-stats { justify-content: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.report-stats b, .report-stats strong { color: var(--color-ink); }
+.report-section { margin-top: 26px; padding-bottom: 10px; border-bottom: 2px solid var(--color-ink); }
+.report article { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.report-labels { margin-bottom: 8px; }
+.report-labels span:last-child { margin-left: auto; }
+.report-location { padding: 5px 0; }
+.report-location b { color: var(--color-ink); margin-right: 6px; }
+.report-location em { display: block; font: 400 12px/1.4 var(--font-sans); }
+.report pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 12px/1.5 var(--font-mono);
+  tab-size: 2;
+}
+.report-callout, .report-breakdown {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-left: 3px solid var(--color-brand);
+}
+.report-callout h4 { color: var(--accent); margin-top: 0; }
+.report-callout pre span { display: block; }
+.report-callout pre span:empty { height: .65em; }
+.report-shared { color: var(--muted); font-size: 12px; margin: 8px 0; break-after: avoid; }
+.report-action { display: grid; grid-template-columns: 1fr 120px; gap: 16px; }
+.report-action .report-labels { grid-column: 2; grid-row: 1; justify-content: flex-end; align-content: center; }
+.report-action p, .report-breakdown p { color: var(--muted); }
+.report-breakdown .report-stats { justify-content: flex-start; margin-bottom: 10px; }
+.report-breakdown strong { margin-left: auto; font-size: 16px; }
+@media screen and (max-width: 760px) {
+  .report-overview, .report-action { display: block; }
+  .report-score { border: none; margin-bottom: 24px; }
+  .report-severity { display: block; padding: 0 16px; }
+  .report-severity #vs-severity-ring { margin: 12px auto; }
+  .report-action .report-labels { justify-content: flex-start; }
+  .report-tools { gap: 8px; }
+  .report h1 { font-size: 26px; }
+}
+
+/* Let long prompts and evidence flow across sheets. Only short groups stay together. */
+@page {
+  size: A4;
+  margin: 12mm 14mm 14mm;
+  @bottom-left { content: "VibeShield AI   /   Launch readiness"; font: 9pt sans-serif; color: #50544e; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt monospace; color: #50544e; }
+}
+@media print {
+  html { color-scheme: light; }
+  body.vs-report-page { display: block; min-height: 0; }
+  .report {
+    --color-ink: #151713;
+    --line: #d5d7d1;
+    --muted: #4e544e;
+    --accent: #784b00;
+    --paper: #f7f7f3;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.4;
+    print-color-adjust: exact;
+  }
+  .report-header, .report-action, .report-breakdown, .report-labels, .report-location { break-inside: avoid; }
+  .report-section, .report-labels, .report h3, .report h4 { break-after: avoid; }
+  .report-line, .report-labels, .report-stats, .report-overview { font-size: 8.5pt; }
+  .report h1 { font-size: 22pt; margin: 12px 0 6px; }
+  .report h3 { font-size: 12pt; }
+  .report h4 { font-size: 8pt; margin: 6px 0 2px; }
+  .report-overview { margin-top: 10px; padding: 8px 0; }
+  .report-score .report-gauge { max-width: 164px; }
+  .report-header .report-stats { padding: 7px 0; }
+  .report-severity { display: block; }
+  .report-bars { height: 120px; }
+  .report-section { margin-top: 12px; }
+  .report article { padding: 12px 0; }
+  .report-labels { margin-bottom: 5px; }
+  .report-location, .report pre { font-size: 8.5pt; line-height: 1.38; }
+  .report pre { orphans: 3; widows: 3; }
+  .report-callout { margin-top: 6px; padding: 7px 12px; box-decoration-break: clone; }
+  .report-callout h4 { margin-top: 0; }
+  .report-callout pre { font: 400 9pt/1.32 var(--font-sans); }
+  .report-callout pre span:empty { display: none; }
+  .report-callout pre span { break-inside: avoid; }
+  .report-callout pre span:last-child { break-before: avoid; }
+}

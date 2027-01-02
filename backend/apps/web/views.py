@@ -30,10 +30,11 @@ from apps.scans.finding_quality import (
     get_plain_english_impact,
     is_placeholder_evidence,
     recommend_best_tool,
+    report_action,
 )
 from apps.scans.models import Finding, FindingFeedback, RemediationChat, Scan
 from apps.scans.redactor import redact_snippet, redact_text
-from apps.scans.scoring import compute_readiness_score, summarize_findings
+from apps.scans.scoring import SEVERITY_CAPS, SEVERITY_PENALTIES, compute_readiness_score, summarize_findings
 from apps.scans.tasks import run_code_scan_task, run_url_scan_task
 
 
@@ -491,9 +492,10 @@ def _compute_svg_bars(by_severity: dict[str, int]) -> list[dict]:
 
 @require_GET
 def scan_report_view(request, pk):
-    """Stage 4 Printable Executive Launch-Readiness Report (inline SVGs, @media print white)."""
+    """Render either print layout from the same authorized scan snapshot."""
     scan = _get_accessible_scan_or_404(request, pk)
-    raw_findings = list(scan.findings.filter(is_suppressed_fp=False))
+    executive = request.GET.get("format") == "summary"
+    all_findings = list(scan.findings.all())
     stats = summarize_findings(
         [
             {
@@ -502,20 +504,44 @@ def scan_report_view(request, pk):
                 "status": f.status,
                 "is_suppressed_fp": f.is_suppressed_fp,
             }
-            for f in scan.findings.all()
+            for f in all_findings
         ]
     )
     sev_rank = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "INFO": 4}
     findings = sorted(
-        [_redact_finding_for_display(f) for f in raw_findings],
+        [_redact_finding_for_display(f) for f in all_findings
+         if not f.is_suppressed_fp and f.status != Finding.Status.FALSE_POSITIVE
+         and (not executive or f.status == Finding.Status.OPEN)],
         key=lambda x: (1 if x["status"] == "VERIFIED_FIXED" else 0, sev_rank.get(x["severity"], 5), x["id"]),
     )
     score = int(scan.readiness_score if scan.readiness_score is not None else 0)
     finding_clusters = cluster_findings(findings)
+    # Header findings often repeat the same URL and missing-evidence notice.
+    shared_target = (
+        not executive and scan.scan_type == Scan.ScanType.URL and len(findings) > 1
+        and all(f["file_path"] == scan.target_url and not f["line_number"]
+                and f["has_missing_evidence"] and f["status"] == Finding.Status.OPEN
+                for f in findings)
+    )
+    deductions = []
+    if executive:
+        for cluster in finding_clusters:
+            cluster["action"] = report_action(cluster["rule_id"], cluster["source"])
+        for level, count in stats["by_severity"].items():
+            if count:
+                raw = count * SEVERITY_PENALTIES[level]
+                deductions.append({
+                    "label": level.lower(), "count": count,
+                    "points": min(raw, SEVERITY_CAPS[level]), "capped": raw > SEVERITY_CAPS[level],
+                })
     return render(
         request,
         "scans/report.html",
         {
+            "executive": executive,
+            "shared_target": shared_target,
+            "deductions": deductions,
+            "score_matches": score == max(0, 100 - sum(d["points"] for d in deductions)),
             "scan": scan,
             "findings": findings,
             "finding_clusters": finding_clusters,

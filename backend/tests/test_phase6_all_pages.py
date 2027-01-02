@@ -117,6 +117,7 @@ def test_printable_report_uses_inline_svg_no_canvas_and_redacts_secrets(client, 
 
     client.force_login(stranger)
     assert client.get(reverse("scan_report", args=[scan.id])).status_code == 404
+    assert client.get(reverse("scan_report", args=[scan.id]), {"format": "summary"}).status_code == 404
 
     client.force_login(owner)
     resp = client.get(reverse("scan_report", args=[scan.id]))
@@ -128,6 +129,62 @@ def test_printable_report_uses_inline_svg_no_canvas_and_redacts_secrets(client, 
     assert fake_tok not in html
     assert "sk_live_****" in html
     assert "Print / Save as PDF" in html
+    brief = client.get(reverse("scan_report", args=[scan.id]), {"format": "summary"})
+    assert fake_tok not in brief.content.decode()
+    assert b"Executive summary" in brief.content
+
+
+@pytest.mark.django_db
+def test_report_formats_share_score_and_keep_evidence_in_details(client, owner):
+    client.force_login(owner)
+    scan = Scan.objects.create(user=owner, status=Scan.Status.COMPLETED, readiness_score=76)
+    for line in range(5):
+        Finding.objects.create(
+            scan=scan, title="Sample issue", source="SAST", severity="MEDIUM",
+            rule_id="rules.vibeshield-python-debug-true", file_path="private.py",
+            line_number=line + 1, redacted_snippet="example evidence",
+        )
+    Finding.objects.create(scan=scan, title="Resolved issue", severity="HIGH", status="VERIFIED_FIXED")
+    Finding.objects.create(scan=scan, title="Hidden issue", severity="HIGH", is_suppressed_fp=True)
+    page = client.get(reverse("scan_detail", args=[scan.pk])).content.decode()
+    url = reverse("scan_report", args=[scan.pk])
+    assert 'id="vs-report-choice"' in page
+    assert f'{url}?format=summary' in page and f'{url}?format=detailed' in page
+    for params in [{}, {"format": "detailed"}, {"format": "unknown"}]:
+        detailed = client.get(url, params).content.decode()
+        assert "Recommended fix prompt" in detailed and "Resolved issue" in detailed
+        assert "private.py:5" in detailed and "example evidence" in detailed
+        assert "Hidden issue" not in detailed
+        assert "Launch-Readiness Score 76 out of 100" in detailed
+    brief = client.get(url, {"format": "summary"}).content.decode()
+    assert "1 issue type · 5 total occurrences" in brief
+    assert "−24" in brief and "5 medium (capped)" in brief and "76/100" in brief
+    assert "Sample issue" in brief and "Score breakdown" in brief
+    for text in ("Resolved issue", "Hidden issue", "private.py", "example evidence", "Recommended fix prompt"):
+        assert text not in brief
+
+
+@pytest.mark.django_db
+def test_report_shares_only_identical_website_locations_without_evidence(client, owner):
+    client.force_login(owner)
+    scan = Scan.objects.create(user=owner, status="COMPLETED", scan_type="URL",
+                               target_url="https://example.test", readiness_score=88)
+    url = reverse("scan_report", args=[scan.pk])
+    for rule in ("url-missing-hsts", "url-missing-csp"):
+        finding = Finding.objects.create(scan=scan, rule_id=rule, source="URL", title=rule,
+                                         severity="MEDIUM", file_path=scan.target_url)
+    detailed = client.get(url).content.decode()
+    assert detailed.count("All findings apply to the URL above") == 1
+    assert detailed.count("Recommended fix prompt") == 2
+    brief = client.get(url, {"format": "summary"}).content.decode()
+    assert "Define which sources the browser may load" in brief
+    assert "−12" in brief and "88/100" in brief
+    finding.redacted_snippet = "Captured response"
+    finding.save()
+    detailed = client.get(url).content.decode()
+    assert "All findings apply" not in detailed
+    assert "Captured response" in detailed
+    assert detailed.count('class="report-location"') == 2
 
 
 @pytest.mark.django_db
