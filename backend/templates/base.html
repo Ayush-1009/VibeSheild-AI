@@ -1,4 +1,4 @@
-{% load static %}
+{% load static tz %}
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -81,7 +81,7 @@
   {% endif %}
 
   <main class="flex-1">
-    {% block content %}{% endblock %}
+    {% timezone "Asia/Kolkata" %}{% block content %}{% endblock %}{% endtimezone %}
   </main>
 
   <footer class="border-t border-border-hairline vs-no-print">

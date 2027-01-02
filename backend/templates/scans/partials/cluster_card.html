@@ -1,5 +1,6 @@
 <article
   id="cluster-card-{{ cluster.cluster_id }}"
+  {% if initial_results %}data-spotlight{% endif %}
   class="vs-panel overflow-hidden {% if cluster.status == 'VERIFIED_FIXED' %}vs-rail-verified{% elif cluster.severity == 'CRITICAL' %}vs-rail-critical{% elif cluster.severity == 'HIGH' %}vs-rail-high{% elif cluster.severity == 'MEDIUM' %}vs-rail-medium{% else %}vs-rail-low{% endif %} {% if cluster.is_suppressed_fp %}opacity-75{% endif %} {% if forloop.counter and forloop.counter <= 6 %}motion-safe:animate-row-enter vs-stagger-{{ forloop.counter }}{% endif %}"
 >
   <!-- Cluster Header -->

@@ -331,11 +331,31 @@ def test_report_page_has_kill_switch_and_no_ambient_or_animations(client, user):
     assert resp.status_code == 200
     html = re.sub(r"<!--[\s\S]*?-->", "", resp.content.decode("utf-8"))
     assert "vs-report-page" in html
-    assert 'id="vs-severity-ring" class="vs-no-print"' in html
+    assert 'id="vs-severity-ring"' not in html
     assert "vs-ambient-layer" not in html
     assert "animate-inspect-sweep" not in html
     assert "animate-fade-up" not in html
     assert "animate-aurora" not in html
+
+
+@pytest.mark.django_db
+def test_scan_ist_rollover_report_ring_and_initial_spotlight(client, user):
+    client.force_login(user)
+    scan = Scan.objects.create(user=user, status=Scan.Status.COMPLETED, readiness_score=76)
+    stamp = datetime(2026, 12, 31, 18, 45, tzinfo=dt_timezone.utc)
+    Scan.objects.filter(pk=scan.pk).update(created_at=stamp, updated_at=stamp)
+    Finding.objects.create(scan=scan, source="SAST", severity="HIGH", title="Test finding")
+    detail = client.get(reverse("scan_detail", args=[scan.pk])).content.decode()
+    assert "Jan 01, 2027 00:15 IST" in detail
+    assert "Jan 01, 2027 00:15:00 IST" in detail
+    assert "data-spotlight" in detail
+    filtered = client.get(reverse("scan_findings_partial", args=[scan.pk]), {"severity": "HIGH"})
+    assert b"cluster-card-" in filtered.content
+    assert b"data-spotlight" not in filtered.content
+    report = client.get(reverse("scan_report", args=[scan.pk])).content.decode()
+    assert "2027-01-01 00:15 IST" in report
+    assert 'id="vs-severity-ring"' in report
+    assert 'data-count="1"' in report
 
 
 @pytest.mark.django_db

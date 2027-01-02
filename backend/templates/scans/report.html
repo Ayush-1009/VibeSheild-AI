@@ -29,7 +29,7 @@
       <div class="text-[11px] text-ink-muted sm:text-right font-mono space-y-0.5 tabular-nums shrink-0">
         <p>Scan ID: {{ scan.id }}</p>
         <p>Type: {{ scan.get_scan_type_display }}</p>
-        <p>Generated: {{ scan.updated_at|date:"Y-m-d H:i" }} UTC</p>
+        <p>Generated: {{ scan.updated_at|date:"Y-m-d H:i T" }}</p>
       </div>
     </div>
 
@@ -71,10 +71,12 @@
 
       <div>
         <h2 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-3">Open findings by severity</h2>
+        {% if summary_stats.open_count %}
         <svg id="vs-severity-ring" class="vs-no-print" viewBox="0 0 110 110" aria-hidden="true" hidden>
           <circle cx="55" cy="55" r="45" fill="none" stroke="#30312b" stroke-width="9"/>
           <text x="55" y="62" text-anchor="middle" fill="#f2f0ea" font-size="20"></text>
         </svg>
+        {% endif %}
         <svg viewBox="0 0 380 175" class="w-full h-auto" role="img" aria-label="Open findings severity breakdown">
           {% for bar in svg_bars %}
             <text x="0" y="{{ bar.y|add:12 }}" font-family="Inter, sans-serif" font-size="12" fill="#919387">{{ bar.label }}</text>

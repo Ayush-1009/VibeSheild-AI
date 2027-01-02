@@ -1066,7 +1066,7 @@ canvas[data-motion="layers"] { height:clamp(190px,24vw,280px); }
   .vs-code-sequence b:last-child { animation-delay:.32s; }
   article[id^="cluster-card-"] { animation-duration:760ms; }
   article[id^="cluster-card-"] > div:first-child { position:relative; overflow:hidden; }
-  article[id^="cluster-card-"] > div:first-child::after {
+  article[data-spotlight] > div:first-child::after {
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(110deg,transparent 30%,#e5a93c21,transparent 70%);
     animation:vs-spotlight 2.4s linear both;

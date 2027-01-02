@@ -167,15 +167,19 @@
 
   function initDeleteDialog() {
     const dialog = document.getElementById("vs-delete");
-    if (!dialog) return;
+    if (!dialog?.showModal) return;
     const form = dialog.querySelector("form");
-    const submit = form.querySelector('[type="submit"]');
+    const submit = form?.querySelector('[type="submit"]');
+    const heading = dialog.querySelector("h2");
+    const description = dialog.querySelector("#vs-delete-description");
+    if (!submit || !heading || !description) return;
     document.querySelectorAll("[data-delete-url]").forEach((button) => {
       button.addEventListener("click", () => {
         const { projectName, scanLabel, deleteUrl } = button.dataset;
         const action = projectName ? "Delete project" : "Delete scan";
-        dialog.querySelector("h2").textContent = action + "?";
-        dialog.querySelector("#vs-delete-description").textContent = projectName
+        if (!deleteUrl || (!projectName && !scanLabel)) return;
+        heading.textContent = action + "?";
+        description.textContent = projectName
           ? "This will permanently delete “" + projectName + "” and all its scans, findings and chats. This cannot be undone."
           : "This will permanently delete the scan for “" + scanLabel + "” and its findings. This cannot be undone.";
         form.action = deleteUrl;
@@ -190,7 +194,10 @@
 
   function initScoreTips() {
     const tip = document.getElementById("vs-score-tip");
-    if (!tip) return;
+    const scoreLabel = tip?.querySelector("strong");
+    const timeLabel = tip?.querySelector("span");
+    const delta = tip?.querySelector("small");
+    if (!scoreLabel || !timeLabel || !delta) return;
     let active = null;
     let pinned = null;
 
@@ -207,19 +214,19 @@
     }
 
     function show(point) {
-      if (active === point) return;
+      const marker = point.querySelector(".vs-spark-dot");
+      if (active === point || !marker) return;
       hide();
       active = point;
       point.classList.add("is-active");
       const { score, time, change } = point.dataset;
-      tip.querySelector("strong").textContent = "Readiness " + score + "/100";
-      tip.querySelector("span").textContent = time;
-      const delta = tip.querySelector("small");
+      scoreLabel.textContent = "Readiness " + score + "/100";
+      timeLabel.textContent = time;
       delta.hidden = change === "";
       delta.textContent = change === "0" ? "Unchanged since previous scan"
         : (Number(change) > 0 ? "+" : "") + change + " since previous scan";
       tip.hidden = false;
-      const dot = point.querySelector(".vs-spark-dot").getBoundingClientRect();
+      const dot = marker.getBoundingClientRect();
       const left = (dot.left + dot.right - tip.offsetWidth) / 2;
       const top = dot.top - tip.offsetHeight - 9;
       tip.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - tip.offsetWidth - 8)) + "px";

@@ -1,10 +1,8 @@
 {% extends "base.html" %}
-{% load tz %}
 
 {% block title %}Projects — VibeShield AI{% endblock %}
 
 {% block content %}
-{% timezone "Asia/Kolkata" %}
 <section x-data="newProjectModal" @keydown.escape.window="hide" class="relative isolate">
   <!-- Static warm atmospheric backdrop: faint dot-grid + low-opacity top-left amber wash (no background motion) -->
   <div class="vs-ambient-layer pointer-events-none select-none overflow-hidden absolute inset-0 z-0" aria-hidden="true">
@@ -390,5 +388,4 @@
     <button type="submit" class="vs-btn-danger px-4 py-2 text-xs text-sev-critical border-sev-critical/40"></button>
   </form>
 </dialog>
-{% endtimezone %}
 {% endblock %}

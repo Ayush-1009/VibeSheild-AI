@@ -66,10 +66,6 @@ def normalize_public_github_url(raw_url: str) -> str | None:
     return f"https://github.com/{owner}/{repo}"
 
 
-def _is_valid_public_github_url(raw_url: str) -> bool:
-    return normalize_public_github_url(raw_url) is not None
-
-
 def _parse_json_body(request) -> dict:
     if request.content_type and "application/json" in request.content_type:
         try:

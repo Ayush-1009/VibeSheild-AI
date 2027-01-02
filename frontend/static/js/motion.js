@@ -35,6 +35,94 @@
     }
   }
 
+  // Tall, high-density heroes make 125 overlapping gradient strokes expensive.
+  // Draw the same 171 samples per thread as instanced, antialiased strips.
+  function satinGPU(canvas,redraw) {
+    const surface=canvas.cloneNode(false);
+    const gl=surface.getContext('webgl2',{antialias:false,depth:false,failIfMajorPerformanceCaveat:true});
+    if(!gl)return null;
+    const program=gl.createProgram();
+    if(!program)return null;
+    function shader(type,source){
+      const part=gl.createShader(type);
+      if(!part)return;
+      gl.shaderSource(part,source);
+      gl.compileShader(part);
+      gl.attachShader(program,part);
+      gl.deleteShader(part);
+    }
+    shader(gl.VERTEX_SHADER,`#version 300 es
+      uniform vec2 size, cursor;
+      uniform float t, sweep, ratio;
+      out float edge, gradient;
+      flat out float stopAt, opacity;
+      float square(float x){return x*x;}
+      vec2 point(float u,float v){
+        float y=.56+.1*cos(u*9.-t*.2)
+          +.19*(cursor.y-.5)*exp(-14.*square(u-cursor.x))
+          -.08*exp(-280.*square(u-sweep))
+          +.29*sin(u*6.8+t*.42+v*2.2)+.32*(v-.5);
+        return vec2(u,y)*size;
+      }
+      void main(){
+        float u=float(gl_VertexID/2)/170., v=float(gl_InstanceID)/124.;
+        vec2 p=point(u,v);
+        vec2 tangent=normalize(point(u+1./170.,v)-point(u-1./170.,v));
+        edge=(gl_VertexID%2==0 ? -1. : 1.)*(.4*ratio+.5);
+        p+=vec2(-tangent.y,tangent.x)*edge/ratio;
+        vec2 axis=size*vec2(1.,.2);
+        gradient=clamp(dot(p,axis)/dot(axis,axis),0.,1.);
+        stopAt=.48+.33*sin(t*.32+v);
+        opacity=.14+.48*pow(.5+.5*sin(v*14.+t*.52),5.);
+        gl_Position=vec4((p/size*2.-1.)*vec2(1.,-1.),0.,1.);
+      }`);
+    shader(gl.FRAGMENT_SHADER,`#version 300 es
+      precision highp float;
+      uniform float ratio;
+      in float edge, gradient;
+      flat in float stopAt, opacity;
+      out vec4 color;
+      void main(){
+        vec3 gold=vec3(255,218,148);
+        vec3 ink=gradient<stopAt ? mix(vec3(112,81,52),gold,gradient/stopAt)
+          : mix(gold,vec3(170,105,39),(gradient-stopAt)/(1.-stopAt));
+        float alpha=opacity*clamp(.4*ratio+.5-abs(edge),0.,1.);
+        color=vec4(ink/255.*alpha,alpha);
+      }`);
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+      gl.deleteProgram(program);
+      return null;
+    }
+    gl.useProgram(program);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    const [size,cursor,time,sweep,ratio]=['size','cursor','t','sweep','ratio'].map(
+      key=>gl.getUniformLocation(program,key));
+    // Keep the original canvas as the layout anchor and 2D fallback.
+    surface.setAttribute('aria-hidden','true');
+    canvas.after(surface);
+    surface.addEventListener('webglcontextlost',()=>{
+      surface.remove();
+      redraw();
+    });
+    return ({w,h,t,x,y,pulse})=>{
+      if(!surface.isConnected || gl.isContextLost())return false;
+      if(surface.width!==canvas.width || surface.height!==canvas.height){
+        surface.width=canvas.width; surface.height=canvas.height;
+        gl.viewport(0,0,surface.width,surface.height);
+      }
+      gl.uniform2f(size,w,h);
+      gl.uniform2f(cursor,x/w,y/h);
+      gl.uniform1f(time,t);
+      gl.uniform1f(sweep,(t-pulse)*.5-.25);
+      gl.uniform1f(ratio,surface.width/w);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,342,125);
+      return true;
+    };
+  }
+
   function weave({g,w,h,t,x,y}){
     const columns=min(220,Math.ceil(w/5));
     for(let j=-6;j<35;j++){
@@ -52,7 +140,7 @@
 
   function glass({g,w,h,t,x,y,canvas}){
     const step=max(15,w/38);
-    const focus=canvas.closest('section').matches(':focus-within');
+    const focus=canvas.closest('section')?.matches(':focus-within');
     g.transform(1,0,-.14,1,h*.07,0);
     for(let px=-h*.1;px<w+h*.1;px+=step){
       const u=px/w, center=h*(.5+.29*sin(u*5.5+t*.58)+.12*cos(u*8-t*.43))+.23*(y-h/2);
@@ -111,12 +199,15 @@
   }
 
   function ring(svg){
-    const bars=[...svg.parentElement.querySelectorAll('rect[data-count]')];
+    const bars=[...svg.parentElement.querySelectorAll('rect[data-count]')]
+      .filter(bar=>Number(bar.dataset.count)>0);
     const total=bars.reduce((sum,bar)=>sum+Number(bar.dataset.count),0);
-    svg.querySelector('text').textContent=total;
+    const label=svg.querySelector('text'), track=svg.querySelector('circle');
+    if(!total || !Number.isFinite(total) || !label || !track)return;
+    label.textContent=total;
     let angle=-90;
     for(const bar of bars){
-      const arc=svg.querySelector('circle').cloneNode();
+      const arc=track.cloneNode();
       const span=360*Number(bar.dataset.count)/total;
       const size=span-(bars.length>1?min(3,span*.2):0);
       arc.setAttribute('pathLength','360');
@@ -127,7 +218,7 @@
       angle+=span;
     }
     svg.removeAttribute('hidden');
-    if(!reduced.matches)new IntersectionObserver(([entry],observer)=>{
+    if(!reduced.matches && window.IntersectionObserver && track.animate)new IntersectionObserver(([entry],observer)=>{
       if(!entry.isIntersecting)return;
       observer.disconnect();
       if(!reduced.matches)svg.querySelectorAll('[stroke-dasharray]').forEach(arc=>{
@@ -193,14 +284,24 @@
 
   const renderers={satin,weave,glass,layers,flaps,web};
   function mount(canvas){
-    const g=canvas.getContext('2d');
-    if(!g)return;
     const kind=canvas.dataset.motion;
+    if(!Object.hasOwn(renderers,kind))return;
+    const g=canvas.getContext('2d');
+    const canDraw=g && window.ResizeObserver && window.IntersectionObserver;
+    let gpu;
     const state={canvas,g,t:0,x:0,y:0,pulse:-5,timer:0,word:'CHECKING'};
     let visible=false,frame=0,last=0,tx=0,ty=0;
     function draw(){
-      g.clearRect(0,0,state.w,state.h);
-      g.save(); renderers[kind](state); g.restore();
+      if(kind==='satin' && gpu===undefined && !reduced.matches &&
+         devicePixelRatio>1 && state.h>state.w){
+        gpu=satinGPU(canvas,()=>{gpu=null; start()});
+        // The 2D fallback may already hold a frame after a resize.
+        if(gpu)g.clearRect(0,0,state.w,state.h);
+      }
+      if(!gpu || !gpu(state)){
+        g.clearRect(0,0,state.w,state.h);
+        g.save(); renderers[kind](state); g.restore();
+      }
       canvas.classList.add('is-painted');
     }
     function tick(now){
@@ -217,18 +318,7 @@
       }
       start();
     }
-    function start(){ if(!frame)frame=requestAnimationFrame(tick); }
-    new ResizeObserver(()=>{
-      const w=canvas.clientWidth,h=canvas.clientHeight;
-      if(!w||!h)return;
-      const ratio=min(devicePixelRatio,1.75);
-      canvas.width=w*ratio; canvas.height=h*ratio; g.setTransform(ratio,0,0,ratio,0,0);
-      state.w=w; state.h=h; state.x=tx=w*.5; state.y=ty=h*.5;
-      start();
-    }).observe(canvas);
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start()}).observe(canvas);
-    document.addEventListener('visibilitychange',start);
-    reduced.addEventListener('change',start);
+    function start(){ if(canDraw && !frame)frame=requestAnimationFrame(tick); }
     if(kind==='layers' || kind==='web'){
       state.markersSince=0;
       let firstMarker, finishing=false;
@@ -242,19 +332,39 @@
         if(body.dataset.complete){
           finishing=true;
           const panel=canvas.closest('#vs-scan-progress');
-          panel.querySelector('h2').textContent='Inspection complete';
-          panel.querySelector('.vs-scan-beam').hidden=true;
-          document.querySelector('[data-scan-badge]').textContent='Completed';
+          const heading=panel?.querySelector('h2');
+          const beam=panel?.querySelector('.vs-scan-beam');
+          const badge=document.querySelector('[data-scan-badge]');
+          if(heading)heading.textContent='Inspection complete';
+          if(beam)beam.hidden=true;
+          if(badge){
+            badge.textContent='Completed';
+            badge.classList.remove('vs-pill-low');
+            badge.classList.add('vs-pill-verified');
+          }
           const elapsed=performance.now()-(firstMarker ?? performance.now());
-          setTimeout(()=>location.reload(), reduced.matches?0:max(0,3500-elapsed));
+          setTimeout(()=>location.reload(), !canDraw || reduced.matches?0:max(0,3500-elapsed));
         }
         start();
       }
       syncProgress();
       document.addEventListener('htmx:afterSwap',syncProgress);
     }
+    if(!canDraw)return;
+    new ResizeObserver(()=>{
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      if(!w||!h)return;
+      const ratio=min(devicePixelRatio,1.75);
+      canvas.width=w*ratio; canvas.height=h*ratio; g.setTransform(ratio,0,0,ratio,0,0);
+      state.w=w; state.h=h; state.x=tx=w*.5; state.y=ty=h*.5;
+      start();
+    }).observe(canvas);
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start()}).observe(canvas);
+    document.addEventListener('visibilitychange',start);
+    reduced.addEventListener('change',start);
     if(['weave','satin','glass'].includes(kind)){
       const area=canvas.closest('section');
+      if(!area)return;
       area.addEventListener('pointermove',e=>{
         const r=canvas.getBoundingClientRect(); tx=e.clientX-r.left; ty=e.clientY-r.top;
       });
@@ -263,17 +373,18 @@
     }
     if(kind==='flaps'){
       const result=document.getElementById('vs-verify-result');
+      if(!result)return;
       let pending;
       function show(word){
         state.word=word; state.timer=state.t;
         canvas.hidden=false; start();
       }
       document.addEventListener('htmx:beforeRequest',({detail})=>{
-        if(detail.target!==result)return;
+        if(detail?.target!==result)return;
         pending=detail.xhr; result.replaceChildren(); show('CHECKING');
       });
       document.addEventListener('htmx:afterRequest',({detail})=>{
-        if(!pending || detail.xhr!==pending)return;
+        if(!pending || detail?.xhr!==pending)return;
         pending=null;
         if(!detail.successful && !result.textContent.trim()){
           result.textContent='Verification could not finish. Please try again.';
@@ -286,7 +397,7 @@
   function resultCharts(row) {
     const trend = row.querySelector('.vs-trend-scroll');
     if (trend) trend.scrollLeft = trend.scrollWidth;
-    if (reduced.matches) return;
+    if (reduced.matches || !window.IntersectionObserver || !row.animate) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -294,7 +405,7 @@
         observer.unobserve(card);
         if (reduced.matches) continue;
         const play = (el, frames, duration, delay = 0) =>
-          el.animate(frames, {duration, delay, easing: 'ease-in-out', fill: 'backwards'});
+          el?.animate(frames, {duration, delay, easing: 'ease-in-out', fill: 'backwards'});
         const pointer = card.querySelector('.vs-draft-pointer');
         if (pointer) {
           const score = Number(pointer.dataset.score);

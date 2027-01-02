@@ -195,12 +195,21 @@ services:
       context: ./ai_service
       dockerfile: Dockerfile
     restart: unless-stopped
-    env_file:
-      - path: .env
-        required: false
+    # The bootstrap reads the database password from the mounted secret.
+    # Keep Django, OAuth and scanner settings out of the model process.
     environment:
       POSTGRES_HOST: db
       POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-vibeshield}
+      POSTGRES_USER: ${POSTGRES_USER:-vibeshield}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-}
+      PRIMARY_MODEL: ${PRIMARY_MODEL-gemini/gemini-2.5-flash}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      BACKUP_MODEL: ${BACKUP_MODEL-groq/llama-3.3-70b-versatile}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      ENABLE_OLLAMA_FALLBACK: ${ENABLE_OLLAMA_FALLBACK:-0}
+      OLLAMA_MODEL: ${OLLAMA_MODEL-ollama/qwen2.5-coder:7b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
       ML_ARTIFACTS_DIR: /ml/bundled
       OMP_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"

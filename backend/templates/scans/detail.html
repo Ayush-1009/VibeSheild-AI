@@ -33,7 +33,7 @@
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-ink-muted">
         <span class="truncate max-w-full">{{ scan.target_url|default:"Uploaded ZIP archive" }}</span>
         <span class="text-border-hairline" aria-hidden="true">·</span>
-        <span class="tabular-nums">{{ scan.created_at|date:"M d, Y H:i" }} UTC</span>
+        <span class="tabular-nums">{{ scan.created_at|date:"M d, Y H:i T" }}</span>
       </div>
     </div>
 
@@ -206,7 +206,7 @@
         </form>
       </div>
 
-      {% include "scans/partials/findings_list.html" %}
+      {% include "scans/partials/findings_list.html" with initial_results=True %}
     </div>
   {% endif %}
 </section>
