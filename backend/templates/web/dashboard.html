@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load tz %}
 
 {% block title %}Projects — VibeShield AI{% endblock %}
 
 {% block content %}
+{% timezone "Asia/Kolkata" %}
 <section x-data="newProjectModal" @keydown.escape.window="hide" class="relative isolate">
   <!-- Static warm atmospheric backdrop: faint dot-grid + low-opacity top-left amber wash (no background motion) -->
   <div class="vs-ambient-layer pointer-events-none select-none overflow-hidden absolute inset-0 z-0" aria-hidden="true">
@@ -94,15 +96,20 @@
                 {% else %}
                   <span class="font-mono text-xs text-ink-muted min-w-[60px]">No score</span>
                 {% endif %}
-                {% if card.sparkline_json != "[]" %}
-                  <div class="h-7 w-24 shrink-0">
-                    <canvas
-                      data-vs-history-chart
-                      data-spark="1"
-                      data-points="{{ card.sparkline_json }}"
-                      aria-label="Readiness history sparkline for {{ card.project.name }}"
-                    ></canvas>
-                  </div>
+                {% if card.spark_points %}
+                  <svg class="vs-spark" viewBox="0 0 144 40" role="group" aria-label="Readiness history for {{ card.project.name }}">
+                    <polyline points="{% for point in card.spark_points %}{{ point.x }},{{ point.y }} {% endfor %}" />
+                    {% for point in card.spark_points %}
+                      <g class="vs-spark-point" transform="translate({{ point.x }} {{ point.y }})"
+                         role="button" tabindex="0" aria-pressed="false"
+                         aria-label="Readiness {{ point.score }} out of 100, {{ point.time|date:'M j, Y H:i:s T' }}"
+                         data-score="{{ point.score }}" data-time="{{ point.time|date:'M j, Y · H:i:s T' }}"
+                         data-change="{{ point.change|default_if_none:'' }}">
+                        <circle r="12" fill="transparent" />
+                        <circle class="vs-spark-dot" r="3" />
+                      </g>
+                    {% endfor %}
+                  </svg>
                 {% endif %}
               </div>
 
@@ -151,22 +158,14 @@
                   </a>
                 {% endif %}
 
-                <form
-                  method="post"
-                  action="{% url 'project_delete' card.project.id %}"
-                  data-vs-confirm="Delete project '{{ card.project.name }}' and all its scans? This cannot be undone."
-                  class="ml-auto md:ml-1 md:pl-2 md:border-l md:border-border-hairline"
-                >
-                  {% csrf_token %}
-                  <button
-                    type="submit"
-                    aria-label="Delete project {{ card.project.name }}"
-                    title="Delete project"
-                    class="vs-btn-danger p-1.5"
-                  >
+                <div class="ml-auto md:ml-1 md:pl-2 md:border-l md:border-border-hairline">
+                  <button type="button" data-delete-url="{% url 'project_delete' card.project.id %}"
+                          data-project-name="{{ card.project.name }}" aria-haspopup="dialog"
+                          aria-label="Delete project {{ card.project.name }}" title="Delete project"
+                          class="vs-btn-danger p-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
-                </form>
+                </div>
               </div>
             </div>
           </li>
@@ -250,22 +249,19 @@
                     Open
                     <i data-lucide="arrow-right" class="w-3 h-3"></i>
                   </a>
-                  <form
-                    method="post"
-                    action="{% url 'scan_delete' scan.id %}"
-                    data-vs-confirm="{% if scan.project %}Delete project '{{ scan.project.name }}' and all its scans? This cannot be undone.{% else %}Delete this scan and all its findings? This cannot be undone.{% endif %}"
-                    class="pl-2 border-l border-border-hairline"
-                  >
-                    {% csrf_token %}
-                    <button
-                      type="submit"
-                      aria-label="Delete scan"
-                      title="Delete scan"
-                      class="vs-btn-danger p-1"
-                    >
+                  <div class="pl-2 border-l border-border-hairline">
+                    <button type="button" data-delete-url="{% url 'scan_delete' scan.id %}" aria-haspopup="dialog"
+                            {% if scan.project %}
+                              data-project-name="{{ scan.project.name }}" title="Delete project and all scans"
+                              aria-label="Delete project {{ scan.project.name }} and all scans"
+                            {% else %}
+                              data-scan-label="{{ scan.target_url|default:'ZIP upload' }} · {{ scan.created_at|date:'M j, Y H:i T' }}"
+                              aria-label="Delete scan" title="Delete scan"
+                            {% endif %}
+                            class="vs-btn-danger p-1">
                       <i data-lucide="trash-2" class="w-3 h-3"></i>
                     </button>
-                  </form>
+                  </div>
                 </div>
               </div>
             </li>
@@ -377,4 +373,22 @@
   </div>
   </div>
 </section>
+
+<div id="vs-score-tip" role="tooltip" hidden>
+  <strong></strong>
+  <span></span>
+  <small></small>
+</div>
+
+<dialog id="vs-delete" class="vs-panel vs-confirm-dialog p-7" aria-labelledby="vs-delete-title" aria-describedby="vs-delete-description">
+  <p class="vs-eyebrow">Workspace</p>
+  <h2 id="vs-delete-title" class="font-display font-bold text-xl text-ink mt-2"></h2>
+  <p id="vs-delete-description" class="text-sm text-ink-secondary mt-2"></p>
+  <form method="post" class="flex flex-wrap gap-3 mt-5 pt-4 border-t border-border-hairline">
+    {% csrf_token %}
+    <button autofocus type="button" class="vs-btn-secondary px-4 py-2 text-xs">Cancel</button>
+    <button type="submit" class="vs-btn-danger px-4 py-2 text-xs text-sev-critical border-sev-critical/40"></button>
+  </form>
+</dialog>
+{% endtimezone %}
 {% endblock %}

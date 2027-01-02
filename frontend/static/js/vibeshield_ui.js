@@ -3,8 +3,7 @@
  *
  * Rules:
  *  - Uses htmx.onLoad() so swapped fragments AND their root element initialize cleanly.
- *  - Strictly idempotent via WeakMap / dataset guards.
- *  - Destroys prior Chart.js instances before recreating.
+ *  - Strictly idempotent via dataset guards.
  *  - Sets dynamic bar widths & SVG offsets via element.style (zero inline style="" in HTML).
  *  - Auto-attaches X-CSRFToken to every htmx and fetch mutation.
  *  - Score gauge animates once per completed result view (never replays on filter swaps).
@@ -12,7 +11,6 @@
 (function () {
   "use strict";
 
-  const chartRegistry = new WeakMap();
   let toastTimer = null;
 
   function prefersReducedMotion() {
@@ -91,75 +89,10 @@
     return nodes;
   }
 
-  function destroyChartIfExists(canvas) {
-    if (typeof window.Chart === "undefined") return;
-    const prev = chartRegistry.get(canvas) || window.Chart.getChart(canvas);
-    if (prev && typeof prev.destroy === "function") {
-      prev.destroy();
-    }
-    chartRegistry.delete(canvas);
-  }
-
   function initSeverityDistributionBars(root) {
     querySelfAndAll(root, "[data-vs-bar-pct]").forEach((el) => {
       const pct = Math.max(0, Math.min(100, Number(el.dataset.vsBarPct) || 0));
       el.style.width = `${pct}%`;
-    });
-  }
-
-  function initHistoryCharts(root) {
-    if (typeof window.Chart === "undefined") return;
-    querySelfAndAll(root, "canvas[data-vs-history-chart]").forEach((canvas) => {
-      let points = [];
-      try {
-        points = JSON.parse(canvas.dataset.points || "[]");
-      } catch (_e) {
-        points = [];
-      }
-      if (!points.length) return;
-      const isSpark = canvas.dataset.spark === "1";
-      destroyChartIfExists(canvas);
-      const chart = new window.Chart(canvas, {
-        type: "line",
-        data: {
-          labels: points.map((p) => p.label),
-          datasets: [
-            {
-              label: "Readiness Score",
-              data: points.map((p) => p.score),
-              borderColor: "#E5A93C",
-              backgroundColor: "rgba(229, 169, 60, 0.12)",
-              borderWidth: isSpark ? 1.5 : 2,
-              tension: 0.3,
-              fill: !isSpark,
-              pointRadius: isSpark ? 2 : 3,
-              pointBackgroundColor: "#F2F0EA",
-              pointBorderColor: "#E5A93C",
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: { duration: prefersReducedMotion() ? 0 : 450 },
-          plugins: { legend: { display: false }, tooltip: { enabled: !isSpark } },
-          scales: {
-            x: {
-              display: !isSpark,
-              grid: { display: false },
-              ticks: { color: "#919387", font: { family: "JetBrains Mono, monospace", size: 11 } },
-            },
-            y: {
-              display: !isSpark,
-              min: 0,
-              max: 100,
-              ticks: { color: "#919387", font: { family: "JetBrains Mono, monospace", size: 11 } },
-              grid: { color: "#2A2C27" },
-            },
-          },
-        },
-      });
-      chartRegistry.set(canvas, chart);
     });
   }
 
@@ -302,14 +235,16 @@
       event.preventDefault();
       logout.showModal();
     });
-    logout.querySelector('button[type="button"]').addEventListener("click", () => logout.close());
-    logout.addEventListener("click", (event) => {
-      if (event.target !== logout) return;
-      const rect = logout.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) logout.close();
-    });
   }
+  document.querySelectorAll(".vs-confirm-dialog").forEach((dialog) => {
+    dialog.querySelector('button[type="button"]').addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  });
 
   window.addEventListener("pageshow", () => {
     document.querySelectorAll("[data-vs-rescan-url][aria-busy]").forEach((btn) => {
@@ -389,7 +324,6 @@
     const scope = rootEl && rootEl.nodeType === 1 ? rootEl : document.body;
     if (!scope) return;
     initSeverityDistributionBars(scope);
-    initHistoryCharts(scope);
     initDiffs(scope);
     initCodeHighlighting(scope);
     initCopyButtons(scope);

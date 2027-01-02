@@ -14,7 +14,8 @@ def test_external_scripts_have_integrity_and_cors(client):
 
     page = BeautifulSoup(client.get("/").content, "html.parser")
     assets = page.select('script[src^="https://"], link[href^="https://cdn.jsdelivr.net"]')
-    assert len(assets) == 10
+    assert len(assets) == 9
+    assert not page.select('script[src*="chart.js@"]')
     for tag in assets:
         assert tag["crossorigin"] == "anonymous"
         algorithm, digest = tag["integrity"].split("-", 1)

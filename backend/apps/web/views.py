@@ -145,17 +145,26 @@ def dashboard_view(request):
         completed = [s for s in scans_for_proj if s.status == Scan.Status.COMPLETED and s.readiness_score is not None]
         latest_scan = scans_for_proj[0] if scans_for_proj else None
         latest_score = completed[0].readiness_score if completed else None
-        spark_points = [
-            {"label": s.created_at.strftime("%b %d"), "score": int(s.readiness_score or 0)}
-            for s in reversed(completed[:6])
-        ]
+        history = list(reversed(completed[:6]))
+        flat = len({scan.readiness_score for scan in history}) == 1
+        spark_points = []
+        for i, scan in enumerate(history):
+            score = scan.readiness_score
+            # Keep even 0 and 100 clear of the edges and center constant histories.
+            spark_points.append({
+                "x": 72 if len(history) == 1 else 12 + round(120 * i / (len(history) - 1)),
+                "y": 20 if flat else 31 - round(22 * score / 100),
+                "score": score,
+                "time": scan.created_at,
+                "change": score - history[i - 1].readiness_score if i else None,
+            })
         project_cards.append(
             {
                 "project": project,
                 "latest_scan": latest_scan,
                 "latest_score": latest_score,
                 "scan_count": len(scans_for_proj),
-                "sparkline_json": json.dumps(spark_points),
+                "spark_points": spark_points,
             }
         )
 

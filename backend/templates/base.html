@@ -113,7 +113,7 @@
   </div>
 
   {% if user.is_authenticated %}
-    <dialog id="vs-logout" aria-labelledby="vs-logout-title" aria-describedby="vs-logout-description" class="vs-panel p-7">
+    <dialog id="vs-logout" aria-labelledby="vs-logout-title" aria-describedby="vs-logout-description" class="vs-panel vs-confirm-dialog p-7">
       <p class="vs-eyebrow">Session</p>
       <h2 id="vs-logout-title" class="font-display font-bold text-xl text-ink mt-2">Sign out?</h2>
       <p id="vs-logout-description" class="text-sm text-ink-secondary mt-2">Your saved projects and scan history remain available when you return.</p>
@@ -131,9 +131,8 @@
     <span id="vs-global-toast-label">Copied to clipboard</span>
   </div>
 
-  <!-- Pinned Frontend Libraries (htmx 2.x, CSP-safe Alpine, Chart.js, highlight.js, diff2html, marked, DOMPurify, Lucide) -->
+  <!-- Pinned Frontend Libraries (htmx 2.x, CSP-safe Alpine, highlight.js, diff2html, marked, DOMPurify, Lucide) -->
   <script nonce="{{ csp_nonce }}" src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
-  <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
   <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" integrity="sha384-GdEWAbCjn+ghjX0gLx7/N1hyTVmPAjdC2OvoAA0RyNcAOhqwtT8qnbCxWle2+uJX" crossorigin="anonymous"></script>
   <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/diff2html@3.4.51/bundles/js/diff2html-ui.min.js" integrity="sha384-ZfUgCQ5nDmqyzTrOvgM5FJEYXzdtWqL4LcBa1/+07S5i9JnJDmrrZfIoJQN5uWSh" crossorigin="anonymous"></script>
   <script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR" crossorigin="anonymous"></script>

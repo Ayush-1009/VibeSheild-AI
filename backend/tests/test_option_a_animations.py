@@ -1,5 +1,5 @@
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone as dt_timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -368,3 +368,39 @@ def test_logout_uses_confirmation_and_post(client, user):
     assert "_auth_user_id" in client.session
     assert client.post(url).status_code == 302
     assert "_auth_user_id" not in client.session
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("scores", [[100], [100, 100], [76] * 5, [0, 100, 50]])
+def test_dashboard_score_points_have_padding_and_scan_details(client, user, scores):
+    project = Project.objects.create(user=user, name="History")
+    for index, score in enumerate(scores):
+        scan = Scan.objects.create(
+            user=user, project=project, scan_type=Scan.ScanType.ZIP,
+            status=Scan.Status.COMPLETED, readiness_score=score,
+        )
+        Scan.objects.filter(pk=scan.pk).update(created_at=timezone.now() - timedelta(hours=len(scores) - index))
+    client.force_login(user)
+    response = client.get(reverse("dashboard"))
+    points = response.context["project_cards"][0]["spark_points"]
+    assert [pt["score"] for pt in points] == scores
+    assert all(12 <= pt["x"] <= 132 and 9 <= pt["y"] <= 31 for pt in points)
+    assert [pt["change"] for pt in points] == [None] + [b - a for a, b in zip(scores, scores[1:])]
+    if len(set(scores)) == 1:
+        assert all(pt["y"] == 20 for pt in points)
+    assert response.content.count(b'class="vs-spark-point"') == len(scores)
+    assert b'id="vs-score-tip"' in response.content
+
+
+@pytest.mark.django_db
+def test_dashboard_readiness_time_rolls_over_in_india(client, user):
+    project = Project.objects.create(user=user, name="Time check")
+    scan = Scan.objects.create(
+        user=user, project=project, scan_type=Scan.ScanType.ZIP,
+        status=Scan.Status.COMPLETED, readiness_score=100,
+    )
+    Scan.objects.filter(pk=scan.pk).update(created_at=datetime(2026, 12, 31, 18, 45, tzinfo=dt_timezone.utc))
+    client.force_login(user)
+    html = client.get(reverse("dashboard")).content.decode()
+    assert 'data-time="Jan 1, 2027 · 00:15:00 IST"' in html
+    assert 'Readiness 100 out of 100, Jan 1, 2027 00:15:00 IST' in html

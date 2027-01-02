@@ -135,6 +135,9 @@ def test_delete_scan_and_delete_project_and_strict_isolation(client, owner, stra
     assert f'/projects/{project.id}/delete/' in dash_html
     assert f'/scans/{s1.id}/delete/' in dash_html
     assert "onsubmit=" not in dash_html.lower()
+    assert 'id="vs-delete"' in dash_html
+    assert 'data-project-name="DeleteMe"' in dash_html
+    assert 'data-vs-confirm' not in dash_html
 
     # Deleting a linked scan from Recent Scans removes the entire Project AND all its scans/findings
     r_del_scan = client.post(reverse("scan_delete", args=[s1.id]), follow=False)

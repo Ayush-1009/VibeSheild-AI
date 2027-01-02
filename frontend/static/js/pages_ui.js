@@ -165,17 +165,97 @@
     });
   }
 
-  function initConfirmForms() {
-    document.querySelectorAll("form[data-vs-confirm]").forEach((form) => {
-      if (form.dataset.vsConfirmBound === "1") return;
-      form.dataset.vsConfirmBound = "1";
-      form.addEventListener("submit", (event) => {
-        const msg = form.dataset.vsConfirm || "Are you sure?";
-        if (!window.confirm(msg)) {
-          event.preventDefault();
+  function initDeleteDialog() {
+    const dialog = document.getElementById("vs-delete");
+    if (!dialog) return;
+    const form = dialog.querySelector("form");
+    const submit = form.querySelector('[type="submit"]');
+    document.querySelectorAll("[data-delete-url]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const { projectName, scanLabel, deleteUrl } = button.dataset;
+        const action = projectName ? "Delete project" : "Delete scan";
+        dialog.querySelector("h2").textContent = action + "?";
+        dialog.querySelector("#vs-delete-description").textContent = projectName
+          ? "This will permanently delete “" + projectName + "” and all its scans, findings and chats. This cannot be undone."
+          : "This will permanently delete the scan for “" + scanLabel + "” and its findings. This cannot be undone.";
+        form.action = deleteUrl;
+        submit.textContent = action;
+        submit.disabled = false;
+        dialog.showModal();
+      });
+    });
+    form.addEventListener("submit", () => { submit.disabled = true; });
+    window.addEventListener("pageshow", () => dialog.close());
+  }
+
+  function initScoreTips() {
+    const tip = document.getElementById("vs-score-tip");
+    if (!tip) return;
+    let active = null;
+    let pinned = null;
+
+    function hide() {
+      active?.classList.remove("is-active");
+      active = null;
+      tip.hidden = true;
+    }
+
+    function dismiss() {
+      pinned?.setAttribute("aria-pressed", "false");
+      pinned = null;
+      hide();
+    }
+
+    function show(point) {
+      if (active === point) return;
+      hide();
+      active = point;
+      point.classList.add("is-active");
+      const { score, time, change } = point.dataset;
+      tip.querySelector("strong").textContent = "Readiness " + score + "/100";
+      tip.querySelector("span").textContent = time;
+      const delta = tip.querySelector("small");
+      delta.hidden = change === "";
+      delta.textContent = change === "0" ? "Unchanged since previous scan"
+        : (Number(change) > 0 ? "+" : "") + change + " since previous scan";
+      tip.hidden = false;
+      const dot = point.querySelector(".vs-spark-dot").getBoundingClientRect();
+      const left = (dot.left + dot.right - tip.offsetWidth) / 2;
+      const top = dot.top - tip.offsetHeight - 9;
+      tip.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - tip.offsetWidth - 8)) + "px";
+      tip.style.top = (top >= 8 ? top : dot.bottom + 9) + "px";
+    }
+
+    function toggle(point) {
+      const wasPinned = point === pinned;
+      dismiss();
+      if (wasPinned) return;
+      pinned = point;
+      point.setAttribute("aria-pressed", "true");
+      show(point);
+    }
+
+    document.querySelectorAll(".vs-spark-point").forEach((point) => {
+      point.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "touch") show(point);
+      });
+      point.addEventListener("pointerleave", () => pinned ? show(pinned) : hide());
+      point.addEventListener("focus", () => show(point));
+      point.addEventListener("blur", dismiss);
+      point.addEventListener("click", () => toggle(point));
+      point.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle(point);
         }
       });
     });
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest(".vs-spark-point")) dismiss();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") dismiss(); });
+    window.addEventListener("scroll", dismiss, { passive: true });
+    window.addEventListener("resize", dismiss);
   }
 
   function initSaveProjectModal() {
@@ -231,7 +311,8 @@
 
   function bootPageHelpers() {
     initGuestScanForm();
-    initConfirmForms();
+    initDeleteDialog();
+    initScoreTips();
     initSaveProjectModal();
   }
 
